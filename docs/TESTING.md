@@ -29,6 +29,6 @@ Start both dev servers, open http://localhost:5173, then:
    rows 10 and 15 highlighted in the preview table.
 2. Choose a `.txt` or `.xlsx` file. Expect: "Please choose a .csv file...".
 3. Make an empty file named `empty.csv`. Expect: "That file is empty.".
-4. Stop the server (Ctrl+C) and upload again. Expect: "Could not reach the server. Is it running?".
+4. Stop the server (Ctrl+C) and upload again. Expect: "Could not reach the server. Is it running? (Start it with: npm run dev:server)". (In development the Vite proxy returns an empty HTTP 500 when the API is down; the client turns that into this message.)
 5. Re-save the sample in Excel as plain "CSV" (not UTF-8) if you can; if the ₦ symbols turn into
    garbage, expect an encoding warning.

@@ -12,7 +12,7 @@ export default function App() {
   useEffect(() => {
     fetch("/api/health")
       .then((res) => {
-        if (!res.ok) throw new Error(`Server responded with ${res.status}`);
+        if (!res.ok) throw new Error(res.status >= 500 ? "no response" : `status ${res.status}`);
         return res.json() as Promise<{ status: string; service: string }>;
       })
       .then((data) => {
@@ -36,7 +36,7 @@ export default function App() {
         >
           {health.kind === "loading" && "Checking API…"}
           {health.kind === "ok" && `API status: ok (${health.service})`}
-          {health.kind === "error" && `API unreachable: ${health.message}. Is the server running?`}
+          {health.kind === "error" && `API unreachable (${health.message}). Is the server running? Start it with: npm run dev:server`}
         </p>
       </header>
       <p className="mt-1 text-slate-600">Turn messy product spreadsheets into sales-ready catalogues.</p>

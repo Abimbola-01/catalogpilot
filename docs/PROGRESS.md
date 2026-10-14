@@ -18,6 +18,10 @@ Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0, Linux):
 - NOT tested: the upload screen in a real browser. Owner must run the manual steps in `docs/TESTING.md`.
 - `npm audit` now reports 7 dev-tooling findings from Tailwind 3 (DECISIONS R3, accepted for now).
 
+Owner's Mac, Phase 1a: `npm test` 25/25 passed; commit e974087 pushed. Browser screenshot showed Tailwind styling
+working. It also showed raw "HTTP 500" messages when the API server was not running (Vite proxy behaviour);
+fixed by mapping empty 5xx responses to a clear "server not running" message. Awaiting browser re-check.
+
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
 - Initial Node 18 assumption was wrong for this machine (see DECISIONS D1).
