@@ -1,0 +1,64 @@
+# CatalogPilot
+
+AI-powered e-commerce catalogue improvement tool. It helps online stores turn messy product
+spreadsheets into accurate, consistent, SEO-friendly and sales-ready catalogues.
+First market: Nigerian gadget retailers and online sellers.
+
+**Status: Phase 0 (foundation) complete and verified on the owner's machine.** Only a health-checked API and a placeholder page exist.
+No CSV, AI, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
+
+## Requirements
+
+- **Node.js 24** (see `.nvmrc`; minimum 20.19). Verified working on macOS 10.15.7 with Node 24.18.0
+  and npm 11.16.0. See `docs/DECISIONS.md`.
+- npm 11 (ships with Node 24)
+- Git
+
+## Setup
+
+```bash
+# from the repository root
+npm install
+cp server/.env.example server/.env   # optional: defaults work without it
+```
+
+## Commands (run from the repository root)
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev:server` | Starts the API on http://localhost:3001 (auto-restarts on changes) |
+| `npm run dev:client` | Starts the web app on http://localhost:5173 |
+| `npm test` | Runs the server tests (Vitest + Supertest) |
+| `npm run typecheck` | Type-checks server and client |
+| `npm run build` | Builds server (`server/dist`) and client (`client/dist`) |
+
+Run `dev:server` and `dev:client` in **two separate terminal tabs**.
+
+Tip: when pasting commands into zsh (the macOS default shell), do not paste trailing `# comments`;
+zsh passes them to the command and breaks it.
+
+## Verify it works
+
+1. Start both dev commands.
+2. Open http://localhost:5173 - you should see "API status: ok (catalogpilot-api)".
+3. Open http://localhost:3001/api/health - you should see JSON with `"status":"ok"`.
+
+## Project structure
+
+```
+catalogpilot/
+  client/   React + TypeScript + Vite web app
+  server/   Node + TypeScript + Express API
+  docs/     product, architecture, testing, deployment and decision docs
+```
+
+## Security basics
+
+- Secrets live only in `server/.env` (git-ignored). Never commit `.env` files.
+- Only `server/.env.example` (no real values) is committed.
+- AI provider keys, when added, stay on the server and never reach the browser bundle.
+
+## Documentation
+
+`docs/PRODUCT_SPEC.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`, `docs/ARCHITECTURE.md`,
+`docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/DECISIONS.md`

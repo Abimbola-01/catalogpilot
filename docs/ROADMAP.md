@@ -1,0 +1,18 @@
+# Roadmap
+
+Commercial goal: first $1,000 gross revenue via a service-first approach (a target, not a guarantee).
+Customer outreach runs in parallel with development and does not wait for the software.
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 0 | Environment check, repo confirmation, minimal client + API foundation | Verified on owner's Mac (commit pending) |
+| 1 | CSV upload, parse, preview, column mapping, validation (sample data) | Not started |
+| 2 | Cleanup, missing-field warnings, duplicate candidates, safe transforms | Not started |
+| 3 | Editable content generator, structured output, replaceable AI provider | Not started |
+| 4 | Review, approval, CSV export, validation report | Not started |
+| 5 | Repeatable paid-service workflow, package limits, samples, feedback | Not started |
+| 6 | Usability, reliability, secure MVP deployment | Not started |
+| 7 | Supabase persistence, accounts, brand profiles (when usage requires) | Not started |
+| 8 | Paid plans, payments, usage tracking (after willingness to pay shown) | Not started |
+| 9 | Onboarding, monitoring, backups, privacy, hardening | Not started |
+| 10 | Shopify/WooCommerce integrations (only on customer evidence) | Not started |
