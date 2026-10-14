@@ -1,6 +1,8 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import { csvRouter } from "./routes/csv";
 import { healthRouter } from "./routes/health";
+import { mappingRouter } from "./routes/mapping";
+import { validationRouter } from "./routes/validation";
 
 /** Builds the Express app without starting a server, so tests can use it directly. */
 export function createApp() {
@@ -11,6 +13,8 @@ export function createApp() {
 
   app.use("/api", healthRouter);
   app.use("/api", csvRouter);
+  app.use("/api", mappingRouter);
+  app.use("/api", validationRouter);
 
   app.use("/api", (_req: Request, res: Response) => {
     res.status(404).json({ error: "not_found" });

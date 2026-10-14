@@ -34,3 +34,22 @@ This costs search visibility and sales, and fixing it by hand is slow.
 - [ ] Structural issues are listed with spreadsheet-style row numbers: rows with too many/few values, empty or duplicate headers, unreadable characters
 - [ ] Non-CSV files, empty files, files over 2 MB, more than 5,000 product rows or more than 50 columns are rejected with a clear message
 - [ ] Nothing is saved or logged server-side, and file contents are never echoed in error responses
+
+## Acceptance criteria - Phase 1b (column mapping)
+- [ ] After upload, each CSV column shows example values and a choice of CatalogPilot field (or "Ignore this column")
+- [ ] Suggestions are rule-based and flagged: "Suggested" (exact header match) or "Check this" (partial match)
+- [ ] A cost, wholesale, purchase or discount column is never suggested as the selling price
+- [ ] A field can be assigned to only one column; choosing it for another column moves it
+- [ ] Product name is required: the mapping cannot be confirmed without it
+- [ ] Confirmed mapping shows the preview under CatalogPilot field names, with original values unchanged
+- [ ] Only column headers (never product rows) are sent to the mapping endpoint
+
+## Acceptance criteria - Phase 1c (data check)
+Scope note: near-duplicate detection, broader missing-field warnings and safe cleanup belong to Phase 2.
+- [ ] After confirming the mapping, "Check my data" shows counts of Ready, Need review and Blocked rows
+- [ ] Rows with the wrong number of values are Blocked and their contents are not checked
+- [ ] An empty product name is an error; a missing, unclear or zero price is a warning; a repeated SKU is a warning
+- [ ] Prices written as 585000, 585,000, ₦585,000, N585,000 or NGN 585,000 are accepted; ambiguous ones (1.150.000, 12,50) are flagged, never "fixed"
+- [ ] Each problem shows the spreadsheet row number, the column name, a plain message and the original value
+- [ ] The check never changes, repairs or guesses any value
+- [ ] The server re-validates the mapping (right column count, no repeated field, product name present)

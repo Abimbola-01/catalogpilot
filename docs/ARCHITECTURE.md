@@ -14,7 +14,9 @@ The proxy means no CORS setup is needed in development.
 - `src/index.ts` - loads `.env`, validates config, starts listening
 - `src/config.ts` - Zod-validated environment
 - `src/routes/` - one file per route group (`health.ts`, `csv.ts`)
-- `src/csv/` - `limits.ts`, `types.ts`, `parseCsv.ts`
+- `src/csv/` - `limits.ts`, `types.ts`, `parseCsv.ts`, `requestBody.ts`
+- `src/mapping/` - field rules, suggestions, mapping validation
+- `src/validation/` - row checks and price reading
 
 ## CSV preview flow (Phase 1a)
 Browser reads the chosen file as text -> `POST /api/csv/preview` (`Content-Type: text/csv`, raw body) ->
@@ -23,7 +25,23 @@ Express `text` body parser enforces the 2 MB limit -> `parseCsvPreview()` (Papa 
 `server/src/csv/parseCsv.ts`, unit-tested without HTTP. Nothing is stored. The client imports only
 *types* from `server/src/csv/types.ts` (erased at build time; verified no server code in the bundle).
 
-Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`.
+## Column mapping flow (Phase 1b)
+After a successful preview, `MappingPanel` sends only the column headers to `POST /api/mapping/suggest`.
+The server (`server/src/mapping/`) normalises each header, matches it against per-field rules
+(`fields.ts`: exact names, partial terms and blocked terms) and returns the field list plus one suggestion
+per column (`suggestMapping.ts`). Each field is suggested for at most one column. The person adjusts the
+mapping in the browser; for now the confirmed mapping lives in client state. Phase 1c will send it to the
+server, which will re-validate it (required field, no duplicates) before using it.
+
+## Data check flow (Phase 1c)
+After the mapping is confirmed, the browser sends the original CSV text (body, `text/csv`) and the confirmed
+mapping (query string, e.g. `?mapping=sku,productName,,price`; empty = ignored column) to
+`POST /api/validation/report`. The server re-parses the whole file (`parseCsvDocument`), re-validates the mapping
+(`mapping/validateMapping.ts`), then `validation/validate.ts` checks each row and returns counts, a per-type
+summary and the first 500 issues. `validation/parsePrice.ts` reads prices only to check them; values are never
+rewritten. Nothing is stored.
+
+Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`.
 
 ## Planned (not built)
 CSV pipeline -> validation -> cleanup -> AI adapter (server-side, swappable) -> review -> export.

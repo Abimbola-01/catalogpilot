@@ -64,3 +64,31 @@ Mitigation: only build code you trust. Re-check before Phase 6 deployment, and t
 ## Future note - CSV formula injection (Phase 4)
 When exporting CSV, cells starting with `=`, `+`, `-` or `@` can run as formulas in Excel. Phase 4 must
 neutralise these on export without silently altering legitimate values; decide the exact rule then.
+
+## D10 - Column suggestions are deterministic rules, not AI (Phase 1b)
+Header matching uses exact names first, then curated partial terms; longer partial matches win; generic words
+("name", "product", "item", "type", "code") only count when they are the whole header. Reasons: predictable,
+free, testable, and no data leaves the server. AI can be considered later only if real files defeat the rules.
+
+## D11 - Never suggest a cost-like column as the selling price (Phase 1b)
+Headers containing cost, wholesale, purchase, buying, supplier, discount, compare or margin are blocked from the
+price field. Mixing up cost and selling price silently would break the "never change prices" rule. The person can
+still map such a column manually, since they are in control.
+
+## D12 - Suggestion engine lives on the server, sends headers only (Phase 1b)
+One implementation (unit-tested) instead of duplicating rules in the browser. Only header text is sent, never rows.
+The mapping is client-state only for now; Phase 1c re-validates it server-side.
+
+## D13 - Phase 1c scope follows the build order (Phase 1c)
+1c validates whether a row is usable: product name present, price present and a clear amount, misaligned rows,
+repeated SKU. Near-duplicate detection, broader missing-field warnings (brand, condition, warranty) and
+inconsistent-spelling detection are Phase 2 per the roadmap, so they are not built yet.
+
+## D14 - Mapping travels in the query string, CSV in the body (Phase 1c)
+Reuses the existing `text/csv` body parser and its 2 MB limit instead of a larger JSON limit with escaped CSV.
+The server parses and re-validates the mapping itself (browser checks are convenience only).
+
+## D15 - Price reading is for checking only (Phase 1c)
+Accepts 585000, 585,000, ₦585,000, N585,000, NGN 585,000 and decimals with up to 2 places. Comma groups must be
+3 digits. Anything ambiguous (1.150.000, 12,50, 100k, negatives) is flagged for a person, never interpreted.
+Rows that are entirely blank are skipped, as in the upload preview.

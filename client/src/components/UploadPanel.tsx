@@ -1,18 +1,20 @@
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import type { CsvPreviewResponse } from "../../../server/src/csv/types";
 import { MAX_UPLOAD_BYTES, previewCsv } from "../api";
+import MappingPanel from "./MappingPanel";
 import PreviewTable from "./PreviewTable";
 
 type State =
   | { kind: "idle" }
   | { kind: "working"; fileName: string }
   | { kind: "error"; message: string }
-  | { kind: "done"; fileName: string; result: CsvPreviewResponse };
+  | { kind: "done"; uploadId: number; fileName: string; result: CsvPreviewResponse; text: string };
 
 const delimiterNames: Record<string, string> = { ",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe" };
 
 export default function UploadPanel() {
   const [state, setState] = useState<State>({ kind: "idle" });
+  const uploadCounter = useRef(0); // new id per upload so the mapping screen resets for each file
 
   async function onFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -36,7 +38,8 @@ export default function UploadPanel() {
     try {
       const text = await file.text();
       const result = await previewCsv(text);
-      setState({ kind: "done", fileName: file.name, result });
+      uploadCounter.current += 1;
+      setState({ kind: "done", uploadId: uploadCounter.current, fileName: file.name, result, text });
     } catch (err) {
       setState({ kind: "error", message: err instanceof Error ? err.message : "Something went wrong." });
     }
@@ -101,6 +104,14 @@ export default function UploadPanel() {
           </div>
         </div>
       )}
+      <MappingGate state={state} />
     </section>
+  );
+}
+
+function MappingGate({ state }: { state: State }) {
+  if (state.kind !== "done") return null;
+  return (
+    <MappingPanel key={state.uploadId} headers={state.result.headers} rows={state.result.previewRows} csvText={state.text} />
   );
 }

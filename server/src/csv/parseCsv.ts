@@ -1,6 +1,6 @@
 import Papa from "papaparse";
 import { CSV_LIMITS } from "./limits";
-import type { CsvIssue, CsvPreviewResponse } from "./types";
+import type { CsvIssue, CsvPreviewResponse, CsvPreviewRow } from "./types";
 
 export type CsvLimitCode = "empty_file" | "no_data_rows" | "too_many_rows" | "too_many_columns";
 
@@ -16,11 +16,20 @@ export class CsvLimitError extends Error {
   }
 }
 
+/** The whole parsed file: every data row, with spreadsheet-style row numbers. */
+export interface ParsedCsv {
+  delimiter: string;
+  headers: string[];
+  rows: CsvPreviewRow[];
+  issues: CsvIssue[];
+  totalIssueCount: number;
+}
+
 /**
- * Parses CSV text for preview and structural checks.
+ * Parses CSV text and runs structural checks.
  * Never modifies cell values: what comes back is what was in the file.
  */
-export function parseCsvPreview(rawText: string): CsvPreviewResponse {
+export function parseCsvDocument(rawText: string): ParsedCsv {
   const text = rawText.charCodeAt(0) === 0xfeff ? rawText.slice(1) : rawText; // strip UTF-8 BOM
   if (text.trim() === "") {
     throw new CsvLimitError("empty_file", "The file is empty.");
@@ -128,10 +137,22 @@ export function parseCsvPreview(rawText: string): CsvPreviewResponse {
   return {
     delimiter: parsed.meta.delimiter,
     headers,
-    rowCount: dataRecords.length,
-    columnCount: headers.length,
-    previewRows: dataRecords.slice(0, CSV_LIMITS.previewRows),
+    rows: dataRecords,
     issues,
     totalIssueCount,
+  };
+}
+
+/** The first rows plus counts and structural issues, for the upload preview. */
+export function parseCsvPreview(rawText: string): CsvPreviewResponse {
+  const doc = parseCsvDocument(rawText);
+  return {
+    delimiter: doc.delimiter,
+    headers: doc.headers,
+    rowCount: doc.rows.length,
+    columnCount: doc.headers.length,
+    previewRows: doc.rows.slice(0, CSV_LIMITS.previewRows),
+    issues: doc.issues,
+    totalIssueCount: doc.totalIssueCount,
   };
 }

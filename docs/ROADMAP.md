@@ -6,7 +6,7 @@ Customer outreach runs in parallel with development and does not wait for the so
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Environment check, repo confirmation, minimal client + API foundation | Done (verified on owner's Mac) |
-| 1 | CSV upload, parse, preview, column mapping, validation (sample data). 1a upload + preview, 1b column mapping, 1c validation report | 1a built, awaiting Mac verification |
+| 1 | CSV upload, parse, preview, column mapping, validation (sample data). 1a upload + preview, 1b column mapping, 1c validation report | 1a and 1b verified on Mac; 1c (data check) built, awaiting Mac verification |
 | 2 | Cleanup, missing-field warnings, duplicate candidates, safe transforms | Not started |
 | 3 | Editable content generator, structured output, replaceable AI provider | Not started |
 | 4 | Review, approval, CSV export, validation report | Not started |

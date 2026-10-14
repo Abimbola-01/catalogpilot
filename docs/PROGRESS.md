@@ -22,6 +22,29 @@ Owner's Mac, Phase 1a: `npm test` 25/25 passed; commit e974087 pushed. Browser s
 working. It also showed raw "HTTP 500" messages when the API server was not running (Vite proxy behaviour);
 fixed by mapping empty 5xx responses to a clear "server not running" message. Awaiting browser re-check.
 
+## Phase 1a - verified on the owner's Mac
+Owner's screenshot confirmed: API banner ok, sample uploaded as 16 rows / 10 columns, issues on rows 10 and 15,
+`₦585,000` correct, row 10 highlighted, Tailwind styling working. Not yet reported: non-CSV rejection,
+stopped-server message, git identity check, and the commit of the "server down" message fix.
+
+## Phase 1b - column mapping: verified in the browser on the owner's Mac (screenshot)
+Owner's screenshot of `mapping-test.csv` showed Title = Product name (Suggested), Brand Name = Brand (Check this),
+Cost Price = ignored, Selling Price = Selling price (Suggested). Phone Storage and Mystery rows were out of frame.
+Owner's git user.name is set correctly. Still unreported: `npm test` count on the Mac for 1b, the non-CSV and
+stopped-server checks, whether the "server down" message fix was committed, and the stray `~/catalogpilot` folder.
+
+Original 1b sandbox notes:
+Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 43 tests pass, typecheck and build pass;
+real servers via the Vite proxy returned the expected suggestions for the sample headers and for the cost-price
+safety case; no server code in the browser bundle. NOT tested: the mapping screen in a real browser.
+
+## Phase 1c - data check: BUILT, awaiting verification on the owner's Mac
+Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 65 tests pass, typecheck and build pass; real servers
+via the Vite proxy returned Ready 12 / Review 2 / Blocked 2 for the sample file; bad mapping rejected with 400; no
+server code in the browser bundle. Three of my own tests initially failed because of bad test data (unquoted comma
+in a price, a fully blank row); the code was right and the tests were corrected. NOT tested: the Data check screen
+in a real browser.
+
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
 - Initial Node 18 assumption was wrong for this machine (see DECISIONS D1).
@@ -30,7 +53,7 @@ fixed by mapping empty 5xx responses to a clear "server not running" message. Aw
 - None.
 
 ## Next step
-1. Owner applies the Phase 1a zip, runs the checks and the manual browser steps, then commits.
-2. Phase 1b: column mapping (map CSV columns to CatalogPilot fields).
-3. Phase 1c: validation report (missing and invalid values, with original data untouched).
+1. Owner applies the Phase 1c zip, runs the checks and manual steps in docs/TESTING.md, then commits.
+2. Phase 2: cleanup, missing-field warnings, duplicate candidates, safe transformations.
+3. Alongside: outreach to Nigerian gadget sellers (no code needed).
 3. In parallel: begin customer outreach to Nigerian gadget sellers (no code needed).

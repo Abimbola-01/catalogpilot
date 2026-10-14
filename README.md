@@ -4,8 +4,8 @@ AI-powered e-commerce catalogue improvement tool. It helps online stores turn me
 spreadsheets into accurate, consistent, SEO-friendly and sales-ready catalogues.
 First market: Nigerian gadget retailers and online sellers.
 
-**Status: Phase 0 verified. Phase 1 in progress: step 1a (CSV upload and preview) built.**
-No column mapping, AI, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
+**Status: Phase 0 verified. Phase 1 in progress: 1a (upload/preview) and 1b (column mapping) verified; 1c (data check) built.**
+No cleanup, duplicate detection, export, AI, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
 
 ## Requirements
 
@@ -46,7 +46,8 @@ zsh passes them to the command and breaks it.
 ## Try it with sample data
 
 With both dev servers running, open http://localhost:5173, click **Choose CSV file** and pick
-`sample-data/messy-gadgets.csv` (synthetic, deliberately messy; see `sample-data/README.md`).
+`sample-data/messy-gadgets.csv` (synthetic, deliberately messy; see `sample-data/README.md`). Then review the
+column mapping below the preview, confirm it, and press **Check my data**. `sample-data/mapping-test.csv` shows the mapping safety checks.
 
 ## Project structure
 

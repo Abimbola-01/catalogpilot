@@ -10,3 +10,11 @@ It is deliberately messy. Expected result when uploaded in Phase 1a:
 
 Content problems (inconsistent casing, missing prices, near-duplicate rows, mixed price formats like
 `₦585,000` vs `585000`) are intentionally NOT flagged yet. Those are Phase 1c and Phase 2 features.
+
+`mapping-test.csv` is also synthetic. It tests column-mapping safety. Expected suggestions in Phase 1b:
+- `Title` -> Product name (Suggested)
+- `Brand Name` -> Brand (**Check this**; it is not mistaken for the product name)
+- `Cost Price` -> not suggested (a cost is never offered as the selling price)
+- `Selling Price` -> Selling price (Suggested)
+- `Phone Storage` -> Storage (**Check this**)
+- `Mystery` -> not suggested
