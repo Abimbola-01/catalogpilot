@@ -4,8 +4,8 @@ AI-powered e-commerce catalogue improvement tool. It helps online stores turn me
 spreadsheets into accurate, consistent, SEO-friendly and sales-ready catalogues.
 First market: Nigerian gadget retailers and online sellers.
 
-**Status: Phase 0 (foundation) complete and verified on the owner's machine.** Only a health-checked API and a placeholder page exist.
-No CSV, AI, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
+**Status: Phase 0 verified. Phase 1 in progress: step 1a (CSV upload and preview) built.**
+No column mapping, AI, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
 
 ## Requirements
 
@@ -43,12 +43,18 @@ zsh passes them to the command and breaks it.
 2. Open http://localhost:5173 - you should see "API status: ok (catalogpilot-api)".
 3. Open http://localhost:3001/api/health - you should see JSON with `"status":"ok"`.
 
+## Try it with sample data
+
+With both dev servers running, open http://localhost:5173, click **Choose CSV file** and pick
+`sample-data/messy-gadgets.csv` (synthetic, deliberately messy; see `sample-data/README.md`).
+
 ## Project structure
 
 ```
 catalogpilot/
   client/   React + TypeScript + Vite web app
   server/   Node + TypeScript + Express API
+  sample-data/  synthetic CSV files for testing
   docs/     product, architecture, testing, deployment and decision docs
 ```
 

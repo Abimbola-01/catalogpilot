@@ -27,3 +27,10 @@ This costs search visibility and sales, and fixing it by hand is slow.
 - [x] `GET /api/health` returns `{"status":"ok", ...}` (confirmed by owner)
 - [x] Web page shows API status (confirmed by owner)
 - [x] Tests, typecheck and build pass on the owner's own machine (confirmed by owner)
+
+## Acceptance criteria - Phase 1a (CSV upload and preview)
+- [ ] User can choose a `.csv` file and see row count, column count, detected delimiter and a preview of the first 20 rows
+- [ ] Preview shows original values exactly as uploaded (no trimming, case changes or reformatting)
+- [ ] Structural issues are listed with spreadsheet-style row numbers: rows with too many/few values, empty or duplicate headers, unreadable characters
+- [ ] Non-CSV files, empty files, files over 2 MB, more than 5,000 product rows or more than 50 columns are rejected with a clear message
+- [ ] Nothing is saved or logged server-side, and file contents are never echoed in error responses

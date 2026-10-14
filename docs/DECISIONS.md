@@ -15,9 +15,10 @@ TypeScript 7.x was avoided as an unverified compatibility risk), tsx 4.23.15, @t
 Versions are pinned exactly. Vite 7 needs Node 20.19+ and is now possible but not required; upgrade
 deliberately, not as a side effect.
 
-## D3 - Tailwind CSS deferred to Phase 1
-Not needed for a health page. Tailwind 3.4.x supports Node 18; Tailwind 4 engine requirements
-were not confirmed, so check before adding.
+## D3 - Tailwind CSS 3.4.19 (added in Phase 1a)
+Chosen over Tailwind 4 because 3.x is pure JavaScript, while 4.x ships native Rust binaries
+(oxide, lightningcss) whose behaviour on macOS 10.15 could not be verified. Upgrade later as a
+deliberate, separately tested change. See R3.
 
 ## D4 - npm workspaces, no extra tooling
 One install, no Docker, no monorepo tool.
@@ -38,3 +39,28 @@ Vitest 3.2.7 carried 3 audit findings (dev tooling only). Upgrading to Vitest 4.
 npm 11 gives 0 vulnerabilities and all tests pass (verified in the assistant's sandbox; owner to confirm
 on the Mac). `npm audit fix --force` must NOT be used: it downgrades Vitest.
 Note: npm 10.9.7 crashed on this upgrade (internal "edgesOut" error); use npm 11.
+
+## D7 - CSV sent as a raw `text/csv` body, not multipart (Phase 1a)
+Files are capped at 2 MB, so the browser reads the file as text and POSTs it. This avoids a multipart
+dependency and keeps validation simple. Revisit if we need larger files, binary formats (xlsx) or streaming.
+
+## D8 - Upload limits (Phase 1a)
+2 MB, 5,000 product rows, 50 columns, 20-row preview, 100 issues returned (all counted). Enforced on the
+server; mirrored in the client for quick feedback. Chosen for typical small-seller catalogues; adjust with evidence.
+
+## D9 - The parser never alters data (Phase 1a)
+Cells are returned exactly as uploaded: no trimming or case changes. Only trailing line breaks at the very
+end of the file and a leading BOM are removed, because they are never data. Row numbers match a spreadsheet
+(header = row 1; blank rows are skipped but still counted).
+
+## R3 - npm audit findings from Tailwind 3 build tooling (OPEN, accepted for now, found 2026-10-14)
+After adding Tailwind 3.4.19, `npm audit` reports 7 findings (2 moderate, 5 high) in transitive build-time
+packages: `braces` (deeply nested glob patterns can exhaust the stack) and `postcss-selector-parser`
+(slow on pathological selectors). Scope: development/build tooling that processes our own source files; not
+shipped to browsers or used by the running server. No patched `braces` was available per npm's report; the
+offered fix is a jump to Tailwind 4 (see D3). Do NOT run `npm audit fix --force`.
+Mitigation: only build code you trust. Re-check before Phase 6 deployment, and test Tailwind 4 then.
+
+## Future note - CSV formula injection (Phase 4)
+When exporting CSV, cells starting with `=`, `+`, `-` or `@` can run as formulas in Excel. Phase 4 must
+neutralise these on export without silently altering legitimate values; decide the exact rule then.
