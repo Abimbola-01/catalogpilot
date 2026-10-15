@@ -3,6 +3,7 @@ import type { CsvPreviewRow } from "../../../server/src/csv/types";
 import type { FieldId, MappingSuggestResponse } from "../../../server/src/mapping/types";
 import { suggestMapping } from "../api";
 import PreviewTable from "./PreviewTable";
+import ReviewPanel from "./ReviewPanel";
 import ValidationPanel from "./ValidationPanel";
 
 interface Props {
@@ -118,7 +119,12 @@ export default function MappingPanel({ headers, rows, csvText }: Props) {
             Edit mapping
           </button>
         </div>
-        {checking && <ValidationPanel csvText={csvText} mapping={assignment} />}
+        {checking && (
+          <>
+            <ValidationPanel csvText={csvText} mapping={assignment} />
+            <ReviewPanel csvText={csvText} mapping={assignment} />
+          </>
+        )}
       </section>
     );
   }

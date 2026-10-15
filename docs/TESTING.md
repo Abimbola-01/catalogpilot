@@ -7,7 +7,7 @@ npm run typecheck   # server and client
 npm run build       # server and client
 ```
 
-Current tests (65):
+Current tests (82):
 - `health.test.ts` (5): health ok, no `x-powered-by`, JSON 404, config defaults, invalid PORT
 - `csv/parseCsv.test.ts` (14): exact cell preservation, BOM, quoted commas/newlines, semicolon and CRLF files,
   blank rows keep spreadsheet numbering, empty/duplicate headers, wrong row lengths, encoding warning,
@@ -21,6 +21,10 @@ Current tests (65):
   one row counted once, issue cap with full counts, blank rows skipped, data never altered
 - `mapping/validateMapping.test.ts` (5) and `validation.route.test.ts` (5): mapping parsing/validation, 400/415
   errors, no echo of file contents
+- `review/review.test.ts` (14): both sample files with hand-computed expectations (missing counts and rows, spelling
+  groups, unrecognised condition, extra spaces), shifted rows skipped, no auto-grouping of different words, original
+  text kept, row-list cap with full counts, whitespace-only cells treated as blank
+- `review.route.test.ts` (3): review returned, 400/415 errors, no echo of file contents
 - `csv.route.test.ts` (6): sample file result, 415 wrong type, 400 empty, 413 too large, 422 too many rows,
   contents never echoed in errors
 
@@ -66,3 +70,18 @@ Start both dev servers, open http://localhost:5173, then:
 3. Upload `sample-data/mapping-test.csv`, confirm the suggested mapping and check. Expect: all 2 rows Ready,
    "No problems found by these checks."
 4. Stop the API server and press **Check my data** again. Expect the "Could not reach the server" message.
+
+## Manual (Phase 2a)
+Start both servers. Upload a file, confirm the mapping, press **Check my data**. Section "4. Catalogue review" appears
+below the data check.
+1. `sample-data/messy-gadgets.csv`: "14 rows reviewed; 2 skipped because their cells may be shifted".
+   Missing information: Brand Complete, Category Complete, Condition Review 1 (row 16), Storage Note 4 (rows 11, 12, 13, 16),
+   Warranty Note 4 (rows 5, 8, 9, 12), Description Note 5 (rows 3, 5, 9, 16, 17). Note: "No column was matched to: Model number".
+   Same value, different spelling: Brand Apple x3 / apple x1 and Samsung x2 / SAMSUNG x1; Category Phones x5 / phones x1;
+   Condition UK used x2 / uk used x1 and Brand new x6 / brand new x1; Storage 128GB x3 / 128gb x1.
+   "Values you use" for Condition shows both "new" and "Brand new" (they are listed, not merged).
+2. `sample-data/review-test.csv` (new): Brand Review 1 (row 5); Model number Note 3 (rows 4, 5, 6); spelling groups for Brand
+   (Samsung / samsung), Model number (SM-A145F / sm-a145f) and Storage (64GB / 64 GB); "Condition wording to check":
+   "Mint condition" x1 (row 3); "Extra spaces": Product name, 1 cell (row 4).
+3. Confirm nothing in the preview or mapped tables changed: values stay exactly as uploaded.
+4. Stop the API server and press **Check my data**: both sections should show the "Could not reach the server" message.

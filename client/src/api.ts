@@ -2,6 +2,7 @@
 import type { CsvPreviewResponse } from "../../server/src/csv/types";
 import type { ApiError } from "../../server/src/csv/types";
 import type { FieldId, MappingSuggestResponse } from "../../server/src/mapping/types";
+import type { ReviewReportResponse } from "../../server/src/review/types";
 import type { ValidationReportResponse } from "../../server/src/validation/types";
 
 /** Mirrors the server limit for fast feedback. The server remains the authority. */
@@ -48,12 +49,20 @@ export function suggestMapping(headers: string[]): Promise<MappingSuggestRespons
   });
 }
 
-/** Sends the CSV text and the confirmed mapping (empty entry = ignored column) and returns the validation report. */
-export function validateCatalogue(text: string, mapping: (FieldId | null)[]): Promise<ValidationReportResponse> {
+/** Sends the CSV text and the confirmed mapping (empty entry = ignored column) to a report endpoint. */
+function postCatalogue<T>(path: string, text: string, mapping: (FieldId | null)[]): Promise<T> {
   const query = encodeURIComponent(mapping.map((field) => field ?? "").join(","));
-  return requestJson<ValidationReportResponse>(`/api/validation/report?mapping=${query}`, {
+  return requestJson<T>(`${path}?mapping=${query}`, {
     method: "POST",
     headers: { "Content-Type": "text/csv; charset=utf-8" },
     body: text,
   });
+}
+
+export function validateCatalogue(text: string, mapping: (FieldId | null)[]): Promise<ValidationReportResponse> {
+  return postCatalogue<ValidationReportResponse>("/api/validation/report", text, mapping);
+}
+
+export function reviewCatalogue(text: string, mapping: (FieldId | null)[]): Promise<ReviewReportResponse> {
+  return postCatalogue<ReviewReportResponse>("/api/review/report", text, mapping);
 }

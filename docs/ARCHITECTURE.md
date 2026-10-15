@@ -17,6 +17,7 @@ The proxy means no CORS setup is needed in development.
 - `src/csv/` - `limits.ts`, `types.ts`, `parseCsv.ts`, `requestBody.ts`
 - `src/mapping/` - field rules, suggestions, mapping validation
 - `src/validation/` - row checks and price reading
+- `src/review/` - quality review (missing fields, spellings, values in use)
 
 ## CSV preview flow (Phase 1a)
 Browser reads the chosen file as text -> `POST /api/csv/preview` (`Content-Type: text/csv`, raw body) ->
@@ -41,7 +42,14 @@ mapping (query string, e.g. `?mapping=sku,productName,,price`; empty = ignored c
 summary and the first 500 issues. `validation/parsePrice.ts` reads prices only to check them; values are never
 rewritten. Nothing is stored.
 
-Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`.
+## Catalogue review flow (Phase 2a)
+Same request as the data check (`POST /api/review/report`, CSV body + `?mapping=`; shared parsing and mapping
+re-validation in `routes/catalogueRequest.ts`). `review/review.ts` skips shifted rows, then reports blank cells for
+mapped fields, spelling groups (same value after lowercasing and collapsing spaces; storage and model also ignore
+spaces), the distinct values in use, unrecognised condition wording and extra spaces. It only reports. Row lists are
+capped (20 per finding, 5 per variant) while counts are complete.
+
+Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`.
 
 ## Planned (not built)
 CSV pipeline -> validation -> cleanup -> AI adapter (server-side, swappable) -> review -> export.

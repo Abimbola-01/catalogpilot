@@ -18,3 +18,10 @@ Content problems (inconsistent casing, missing prices, near-duplicate rows, mixe
 - `Selling Price` -> Selling price (Suggested)
 - `Phone Storage` -> Storage (**Check this**)
 - `Mystery` -> not suggested
+
+`review-test.csv` is also synthetic. It demonstrates the Phase 2a catalogue review (map `Model` and the other columns as suggested):
+- Missing: Brand 1 (row 5), Model number 3 (rows 4, 5, 6), Storage 1 (row 6), Warranty 2 (rows 4, 6), Description 2 (rows 3, 5)
+- Spelling groups: Brand `Samsung` / `samsung`, Model `SM-A145F` / `sm-a145f`, Storage `64GB` / `64 GB`
+- Condition wording to check: `Mint condition` (row 3)
+- Extra spaces: Product name in row 4
+- `Phone` vs `Phones` (row 5 vs the rest) is NOT grouped automatically; you will see both under "Values you use"

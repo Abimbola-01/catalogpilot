@@ -92,3 +92,18 @@ The server parses and re-validates the mapping itself (browser checks are conven
 Accepts 585000, 585,000, ₦585,000, N585,000, NGN 585,000 and decimals with up to 2 places. Comma groups must be
 3 digits. Anything ambiguous (1.150.000, 12,50, 100k, negatives) is flagged for a person, never interpreted.
 Rows that are entirely blank are skipped, as in the upload preview.
+
+## D16 - Catalogue review is separate from the data check (Phase 2a)
+The data check (1c) answers "is this row usable?". The review (2a) answers "how consistent and complete is the
+catalogue?". Mixing them would bury real blockers under many optional notes (a blank storage cell is normal for
+accessories). Brand, category and condition are marked "Review"; the rest are "Note".
+
+## D17 - The review reports; it never decides or merges (Phase 2a)
+Spelling groups only combine values that differ by capitalisation or spacing. "new" and "Brand new", or "Phone" and
+"Phones", are NOT declared equal; they appear side by side under "Values you use" for a person to judge. Unrecognised
+condition wording is listed, not rejected. This protects the rule that condition, model, storage, warranty and prices
+are never silently changed. Ties in counts keep first-appearance order (no locale-dependent sorting).
+
+## D18 - Pure view components for checking (Phase 2a)
+`ReviewReportView` is a pure display of a report. It was rendered to HTML in the sandbox with real report data to check
+the screen without a browser. This is a smoke check, not a replacement for the owner's browser verification.

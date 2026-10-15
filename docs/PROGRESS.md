@@ -38,12 +38,25 @@ Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 43 tests pass, 
 real servers via the Vite proxy returned the expected suggestions for the sample headers and for the cost-price
 safety case; no server code in the browser bundle. NOT tested: the mapping screen in a real browser.
 
-## Phase 1c - data check: BUILT, awaiting verification on the owner's Mac
+## Phase 1c - data check: VERIFIED on the owner's Mac (Phase 1 complete)
+Owner's results: `npm test` 65/65 passed on the Mac (paths under Projects), typecheck and build passed, screenshot showed
+Ready 12 / Need review 2 / Blocked 2 with rows 5, 7, 10 and 15 listed. Owner reports it is committed and pushed.
+
+Original 1c sandbox notes:
 Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 65 tests pass, typecheck and build pass; real servers
 via the Vite proxy returned Ready 12 / Review 2 / Blocked 2 for the sample file; bad mapping rejected with 400; no
 server code in the browser bundle. Three of my own tests initially failed because of bad test data (unquoted comma
 in a price, a fully blank row); the code was right and the tests were corrected. NOT tested: the Data check screen
 in a real browser.
+
+## Phase 2a - catalogue review: BUILT, awaiting verification on the owner's Mac
+Scope: missing-field flags, same-value-different-spelling groups, values in use, unrecognised condition wording, extra
+spaces. Flags only; nothing is changed.
+Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 82 tests pass (17 new), typecheck and build pass; real
+servers via the Vite proxy returned the expected findings for both sample files; the review view was rendered to HTML with
+real data and 14 checks passed; no server code in the browser bundle. One real issue was found and fixed: ties between
+equally common spellings were ordered with a locale-dependent sort; now first-appearance order. NOT tested: the review
+screen in a real browser.
 
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
@@ -53,7 +66,7 @@ in a real browser.
 - None.
 
 ## Next step
-1. Owner applies the Phase 1c zip, runs the checks and manual steps in docs/TESTING.md, then commits.
-2. Phase 2: cleanup, missing-field warnings, duplicate candidates, safe transformations.
+1. Owner applies the Phase 2a zip, runs the checks and manual steps in docs/TESTING.md, then commits.
+2. Phase 2b: duplicate candidates (grouped for human decision). Phase 2c: opt-in, previewed tidy-ups (never prices, models, warranty, condition, stock).
 3. Alongside: outreach to Nigerian gadget sellers (no code needed).
 3. In parallel: begin customer outreach to Nigerian gadget sellers (no code needed).

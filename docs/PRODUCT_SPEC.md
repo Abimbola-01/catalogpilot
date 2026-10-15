@@ -53,3 +53,12 @@ Scope note: near-duplicate detection, broader missing-field warnings and safe cl
 - [ ] Each problem shows the spreadsheet row number, the column name, a plain message and the original value
 - [ ] The check never changes, repairs or guesses any value
 - [ ] The server re-validates the mapping (right column count, no repeated field, product name present)
+
+## Acceptance criteria - Phase 2a (catalogue review)
+- [ ] After "Check my data", a "Catalogue review" shows blank cells per mapped field (brand, category and condition are marked "Review"; others "Note") with row numbers
+- [ ] Fields with no matching column are listed as "not matched", not as problems
+- [ ] Values that differ only by capitalisation or spacing (for example Apple / apple, 128GB / 128gb) are shown as groups with counts and rows; CatalogPilot never picks one for you
+- [ ] "Values you use" lists every distinct brand, category, condition, storage and warranty wording with counts, so differences like "new" and "Brand new" are visible without CatalogPilot claiming they are equal
+- [ ] Condition wordings CatalogPilot does not recognise are listed for checking, not rejected
+- [ ] Cells with extra spaces are counted; cells are never trimmed or changed
+- [ ] Rows with shifted cells are skipped and the review says how many
