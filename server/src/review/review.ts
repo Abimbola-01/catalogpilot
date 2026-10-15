@@ -1,6 +1,7 @@
 import type { ParsedCsv } from "../csv/parseCsv";
 import { FIELD_RULES } from "../mapping/fields";
 import type { FieldId } from "../mapping/types";
+import { clean, variantKey } from "../text/normalize";
 import type {
   MissingFinding,
   ReviewReportResponse,
@@ -59,15 +60,6 @@ const KNOWN_CONDITIONS = new Set([
 ]);
 
 const label = (fieldId: FieldId) => FIELD_RULES[fieldId].label;
-
-/** Extra spaces collapsed, for display and grouping only. The file itself is never changed. */
-const clean = (raw: string) => raw.trim().replace(/\s+/g, " ");
-
-/** Values that differ only by capitalisation (or, for storage/model, spaces) share a key. */
-function variantKey(fieldId: FieldId, raw: string): string {
-  const lower = clean(raw).toLowerCase();
-  return fieldId === "storage" || fieldId === "model" ? lower.replace(/\s/g, "") : lower;
-}
 
 const addRow = (rows: number[], row: number, cap: number) => {
   if (rows.length < cap) rows.push(row);

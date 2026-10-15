@@ -64,13 +64,29 @@ real data and 14 checks passed; no server code in the browser bundle. One real i
 equally common spellings were ordered with a locale-dependent sort; now first-appearance order. NOT tested: the review
 screen in a real browser.
 
-## Phase 2b - possible duplicates: BUILT, awaiting verification on the owner's Mac
+## Phase 2b - possible duplicates: VERIFIED on the owner's Mac (committed as 3eeb33f)
+Owner's screenshot showed "11 rows compared", "4 groups of possible duplicates (8 rows)", Same title rows 2 and 4 with the price note,
+Very likely Same SKU rows 11 and 12, Possible rows 5 and 6 with condition and price notes, Possible Similar titles for the Anker
+charger, and highlighted differing cells. The 8 grouped rows mean rows 3, 7 and 8 were correctly left out. The owner's `npm test`
+output for 2b was not pasted (the commit exists and the feature behaves correctly).
+
+Original 2b sandbox notes:
 Scope: groups of rows that might be the same product, with reasons, notes (different conditions or prices) and highlighted
 differences. Flags only; nothing is merged or deleted.
 Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 106 tests pass (24 new), typecheck and build pass; real
 servers via the Vite proxy returned the expected four groups for `duplicates-test.csv`; the screen was rendered to HTML with
 real data and 15 checks passed; no server code in the browser bundle. Two of my own tests failed first because of my test
 data/expectations (an unquoted comma; a price note I forgot); the code was right. NOT tested: the screen in a real browser.
+
+## Phase 2c - optional tidy-ups (preview only): BUILT, awaiting verification on the owner's Mac
+Scope: extra-space fixes and make-the-same-value-match fixes for product name, brand, category, storage and description. Nothing
+ticked by default, every change previewed before/after, the file never modified, risky fields (price, model, SKU, condition,
+warranty, stock) rejected by the server.
+Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 130 tests pass (24 new), typecheck and build pass; real servers via
+the Vite proxy returned the expected suggestions and previews, rejected `spaces=price` and an unknown fix with 400, and changed
+nothing when nothing was chosen; the screen was rendered to HTML with real data and 19 checks passed; no server code in the browser
+bundle. My first render check run showed 5 FAILs caused by my own tag-stripping (it inserted and collapsed spaces); the second run
+used a faithful extraction. NOT tested: the screen in a real browser.
 
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
@@ -80,7 +96,7 @@ data/expectations (an unquoted comma; a price note I forgot); the code was right
 - None.
 
 ## Next step
-1. Owner applies the Phase 2b zip, runs the checks and manual steps in docs/TESTING.md, then commits.
-2. Phase 2c: opt-in, previewed tidy-ups (never prices, models, warranty, condition, stock).
+1. Owner applies the Phase 2c zip, runs the checks and manual steps in docs/TESTING.md, then commits. That completes Phase 2.
+2. Before Phase 3, agree the AI provider, key handling, cost limits and whether the owner's card can pay the provider (decision for the owner).
 3. Alongside: outreach to Nigerian gadget sellers (no code needed).
 3. In parallel: begin customer outreach to Nigerian gadget sellers (no code needed).

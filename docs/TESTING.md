@@ -7,7 +7,7 @@ npm run typecheck   # server and client
 npm run build       # server and client
 ```
 
-Current tests (106):
+Current tests (130):
 - `health.test.ts` (5): health ok, no `x-powered-by`, JSON 404, config defaults, invalid PORT
 - `csv/parseCsv.test.ts` (14): exact cell preservation, BOM, quoted commas/newlines, semicolon and CRLF files,
   blank rows keep spreadsheet numbering, empty/duplicate headers, wrong row lengths, encoding warning,
@@ -30,6 +30,11 @@ Current tests (106):
   spacing ignored, weakest-link confidence, shifted rows skipped, original text kept, group cap, 300 identical rows,
   5,000 rows finish in under 4 seconds
 - `duplicates.route.test.ts` (3): groups returned, 400/415 errors, no echo of file contents
+- `tidy/tidy.test.ts` (18): space tidying (descriptions keep line breaks), spelling suggestions and ids for both sample files,
+  condition/model/price/SKU/warranty/stock never offered, nothing changes until chosen, only chosen groups applied, spaces and
+  spelling combine with the right reason labels, original text kept in "before", shifted rows skipped, blank cells untouched,
+  forbidden fields and unknown fixes rejected, 300 changes listed as 200 but fully counted
+- `tidy.route.test.ts` (6): suggest, preview, nothing chosen, 400 for price/condition/model/unknown ids, 400/415 errors, no echo
 - `csv.route.test.ts` (6): sample file result, 415 wrong type, 400 empty, 413 too large, 422 too many rows,
   contents never echoed in errors
 
@@ -103,3 +108,17 @@ Upload a file, confirm the mapping, press **Check my data**. Section "5. Possibl
    Rows 3 (iPhone 13 256GB), 7 and 8 (Tecno) must NOT appear in any group.
 3. Confirm the preview and mapped tables are unchanged, and that there are no merge or delete buttons.
 4. Stop the API server and press **Check my data**: sections 3, 4 and 5 should each show "Could not reach the server".
+
+## Manual (Phase 2c)
+Upload a file, confirm the mapping, press **Check my data**. Section "6. Optional tidy-ups" appears after the duplicates.
+1. `sample-data/messy-gadgets.csv`: no "Extra spaces" part. "Make the same value match" lists: Brand: use "Apple" everywhere
+   (changes 1 cell), Brand: use "Samsung" (1 cell), Category: use "Phones" (1 cell), Storage: use "128GB" (1 cell). No box is ticked and
+   "What would change" says "Tick a tidy-up above...". Condition, price, SKU and the other fields never appear.
+2. Tick only Brand "Apple": "1 cell in 1 row would change": row 3, Brand, apple -> Apple, "Matching spelling".
+   Tick all four: "4 cells in 2 rows would change": row 3 (brand, category, storage) and row 5 (SAMSUNG -> Samsung).
+   Untick everything: the message returns to "Tick a tidy-up above...".
+3. `sample-data/review-test.csv`: "Extra spaces": Product name, 1 cell (row 4: "  Redmi 12 " -> "Redmi 12" with the spaces visible).
+   Spelling: Brand "Samsung" (1 cell) and Storage "64GB" (1 cell). No fix is offered for the model number (sm-a145f stays as written).
+   Tick all three: "3 cells in 2 rows would change".
+4. Confirm the uploaded-data tables above still show the original values (for example `apple`, `128gb`), and that there is no download or save button.
+5. Upload another file: the ticks reset. Stop the API server and press **Check my data**: section 6 shows "Could not reach the server".

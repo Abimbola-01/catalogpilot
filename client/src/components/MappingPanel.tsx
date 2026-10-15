@@ -5,6 +5,7 @@ import { suggestMapping } from "../api";
 import DuplicatePanel from "./DuplicatePanel";
 import PreviewTable from "./PreviewTable";
 import ReviewPanel from "./ReviewPanel";
+import TidyPanel from "./TidyPanel";
 import ValidationPanel from "./ValidationPanel";
 
 interface Props {
@@ -125,6 +126,7 @@ export default function MappingPanel({ headers, rows, csvText }: Props) {
             <ValidationPanel csvText={csvText} mapping={assignment} />
             <ReviewPanel csvText={csvText} mapping={assignment} />
             <DuplicatePanel csvText={csvText} mapping={assignment} />
+            <TidyPanel csvText={csvText} mapping={assignment} />
           </>
         )}
       </section>

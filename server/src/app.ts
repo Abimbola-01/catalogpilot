@@ -4,6 +4,7 @@ import { duplicatesRouter } from "./routes/duplicates";
 import { healthRouter } from "./routes/health";
 import { mappingRouter } from "./routes/mapping";
 import { reviewRouter } from "./routes/review";
+import { tidyRouter } from "./routes/tidy";
 import { validationRouter } from "./routes/validation";
 
 /** Builds the Express app without starting a server, so tests can use it directly. */
@@ -19,6 +20,7 @@ export function createApp() {
   app.use("/api", validationRouter);
   app.use("/api", reviewRouter);
   app.use("/api", duplicatesRouter);
+  app.use("/api", tidyRouter);
 
   app.use("/api", (_req: Request, res: Response) => {
     res.status(404).json({ error: "not_found" });

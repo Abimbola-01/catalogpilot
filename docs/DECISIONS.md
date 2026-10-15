@@ -128,3 +128,17 @@ confidence is the lowest confidence among the links that formed it.
 ## D22 - No keep/delete decisions yet (Phase 2b)
 The screen only shows groups. Recording which row to keep belongs to the review-and-approval workflow (Phase 4), so no
 merge, delete or "keep this one" controls exist, and the original rows are never altered.
+
+## D23 - Only text-presentation fields can be tidied (Phase 2c)
+Product name, brand, category, storage and description. SKU, model number, price, condition, warranty and stock are never
+offered, and the server rejects them with 400 even if a request asks. "Condition" and "model" differences are shown in the
+review for a person to judge, because changing them could change a product fact (for example model "SM-A145F" or "UK used").
+
+## D24 - Spelling fixes only reuse the person's own spelling (Phase 2c)
+The proposed target is the most-used spelling in the file (first seen if tied) and the person accepts or ignores each fix.
+Nothing is ticked by default and CatalogPilot never invents a new spelling or guesses between different words ("Phone" vs
+"Phones" are not grouped). A custom-target choice can be added if sellers ask for it.
+
+## D25 - Preview first; the file is never modified (Phase 2c)
+Tidy-ups are previewed as before/after with row, column and reason. The server owns the apply logic so the Phase 4 export
+can reuse it. Selections live only in the browser until the export exists, which the screen says plainly.

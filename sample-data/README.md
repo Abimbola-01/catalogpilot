@@ -32,3 +32,7 @@ Content problems (inconsistent casing, missing prices, near-duplicate rows, mixe
 - Rows 5 and 6: same title but different condition and price (possible)
 - Rows 9 and 10: "Anker Charger 20W" vs "Anker Charger 20W USB-C" (possible, similar titles; prices differ)
 - Row 3 (iPhone 13 256GB) and rows 7 and 8 (Tecno models) are different products and must not be grouped
+
+Phase 2c tidy-ups (preview only):
+- `messy-gadgets.csv`: no extra-space fixes; spelling matches Brand "Apple" (row 3 `apple`), Brand "Samsung" (row 5 `SAMSUNG`), Category "Phones" (row 3 `phones`), Storage "128GB" (row 3 `128gb`). Nothing is offered for Condition.
+- `review-test.csv`: extra spaces in the Product name of row 4; Brand "Samsung" (row 3), Storage "64GB" (row 3 `64 GB`). The model number `sm-a145f` is never offered.

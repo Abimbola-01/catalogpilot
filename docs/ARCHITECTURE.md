@@ -19,6 +19,8 @@ The proxy means no CORS setup is needed in development.
 - `src/validation/` - row checks and price reading
 - `src/review/` - quality review (missing fields, spellings, values in use)
 - `src/duplicates/` - possible-duplicate grouping
+- `src/tidy/` - safe tidy-up suggestions and preview
+- `src/text/` - shared text helpers (`clean`, `variantKey`)
 
 ## CSV preview flow (Phase 1a)
 Browser reads the chosen file as text -> `POST /api/csv/preview` (`Content-Type: text/csv`, raw body) ->
@@ -58,7 +60,16 @@ report is flagged `incomplete`), (2) judges each pair strictly (brand, model and
 must be compatible; Jaccard word overlap sets the tier; different conditions cap the tier at "possible"), then (3) groups
 connected rows with union-find, each group as confident as its weakest link. Nothing is stored or changed.
 
-Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`, `DuplicatePanel` with the pure `DuplicateReportView`.
+## Tidy-up flow (Phase 2c)
+`POST /api/tidy/suggest` (same request shape as the other reports) returns what could be tidied: cells with extra spaces
+per safe field, and spelling groups for brand, category and storage (same value after lowercasing and collapsing spaces;
+storage also ignores spaces) with the most-used spelling as the proposed target. `POST /api/tidy/preview` adds the choices
+(`?spaces=productName,brand&spelling=brand.0,storage.0`; ids are ordinal per field and stable for the same file) and returns
+every resulting change as before/after with the reason, capped at 200 listed and fully counted. The safe-field list
+(`tidy/tidy.ts` `TIDY_FIELDS`) is enforced on the server: any other field in a choice is rejected with 400. The file is
+never modified; the same apply logic will be reused by the Phase 4 export. Selections live in the browser only for now.
+
+Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`, `DuplicatePanel` with the pure `DuplicateReportView`, `TidyPanel` with the pure `TidyView`.
 
 ## Planned (not built)
 CSV pipeline -> validation -> cleanup -> AI adapter (server-side, swappable) -> review -> export.

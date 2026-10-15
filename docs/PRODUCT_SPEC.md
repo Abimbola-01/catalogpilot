@@ -71,3 +71,13 @@ Scope note: near-duplicate detection, broader missing-field warnings and safe cl
 - [ ] Price differences between grouped rows are noted, and cells that differ are highlighted
 - [ ] Nothing is merged, deleted or ranked as "the right one"; original values are shown unchanged
 - [ ] Very large or repetitive files finish quickly and say when some candidates may be missing
+
+## Acceptance criteria - Phase 2c (optional tidy-ups, preview only)
+- [ ] "Optional tidy-ups" lists two kinds of safe fix: extra spaces, and making the same value match (for example apple -> Apple)
+- [ ] Nothing is ticked by default and nothing changes unless a box is ticked
+- [ ] Only product name, brand, category, storage and description can be tidied; SKU, model number, price, condition, warranty and stock are never offered or changed
+- [ ] Spelling fixes only use a spelling already in the file (the most used one); CatalogPilot never invents a spelling
+- [ ] Ticking a box shows every change as before -> after with the row, column and reason, and a count of cells and rows
+- [ ] The uploaded file and the tables above are never modified; the original value is always shown
+- [ ] Descriptions keep their line breaks when spaces are tidied
+- [ ] The screen says plainly that exporting a tidied file comes in a later step
