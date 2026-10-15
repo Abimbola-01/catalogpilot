@@ -18,6 +18,7 @@ The proxy means no CORS setup is needed in development.
 - `src/mapping/` - field rules, suggestions, mapping validation
 - `src/validation/` - row checks and price reading
 - `src/review/` - quality review (missing fields, spellings, values in use)
+- `src/duplicates/` - possible-duplicate grouping
 
 ## CSV preview flow (Phase 1a)
 Browser reads the chosen file as text -> `POST /api/csv/preview` (`Content-Type: text/csv`, raw body) ->
@@ -49,7 +50,15 @@ mapped fields, spelling groups (same value after lowercasing and collapsing spac
 spaces), the distinct values in use, unrecognised condition wording and extra spaces. It only reports. Row lists are
 capped (20 per finding, 5 per variant) while counts are complete.
 
-Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`.
+## Possible-duplicates flow (Phase 2b)
+Same request as the other reports (`POST /api/duplicates/report`). `duplicates/duplicates.ts` (1) finds candidate pairs
+cheaply: identical titles, identical SKUs, or two or more shared words (words used by more than 100 rows are ignored;
+identical-title or same-SKU sets over 40 rows are compared against their first row only; over 400,000 candidate pairs the
+report is flagged `incomplete`), (2) judges each pair strictly (brand, model and storage must not conflict; titles' numbers
+must be compatible; Jaccard word overlap sets the tier; different conditions cap the tier at "possible"), then (3) groups
+connected rows with union-find, each group as confident as its weakest link. Nothing is stored or changed.
+
+Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`, `DuplicatePanel` with the pure `DuplicateReportView`.
 
 ## Planned (not built)
 CSV pipeline -> validation -> cleanup -> AI adapter (server-side, swappable) -> review -> export.

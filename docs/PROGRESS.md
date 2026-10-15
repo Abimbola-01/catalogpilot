@@ -49,7 +49,13 @@ server code in the browser bundle. Three of my own tests initially failed becaus
 in a price, a fully blank row); the code was right and the tests were corrected. NOT tested: the Data check screen
 in a real browser.
 
-## Phase 2a - catalogue review: BUILT, awaiting verification on the owner's Mac
+## Phase 2a - catalogue review: VERIFIED on the owner's Mac
+Owner's results: `npm test` 82/82 passed, typecheck and build passed, screenshot of section 4 matched the expected values
+(14 rows reviewed / 2 skipped, Condition 1, Storage 4, Warranty 4, Description 5, Model number note, Brand spelling groups).
+The rest of the spelling groups and `review-test.csv` were not in frame. The owner's `git commit` output was cut off after
+"up to date with origin/main"; whether the 2a commit exists should be confirmed with `git log --oneline -3`.
+
+Original 2a sandbox notes:
 Scope: missing-field flags, same-value-different-spelling groups, values in use, unrecognised condition wording, extra
 spaces. Flags only; nothing is changed.
 Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 82 tests pass (17 new), typecheck and build pass; real
@@ -57,6 +63,14 @@ servers via the Vite proxy returned the expected findings for both sample files;
 real data and 14 checks passed; no server code in the browser bundle. One real issue was found and fixed: ties between
 equally common spellings were ordered with a locale-dependent sort; now first-appearance order. NOT tested: the review
 screen in a real browser.
+
+## Phase 2b - possible duplicates: BUILT, awaiting verification on the owner's Mac
+Scope: groups of rows that might be the same product, with reasons, notes (different conditions or prices) and highlighted
+differences. Flags only; nothing is merged or deleted.
+Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 106 tests pass (24 new), typecheck and build pass; real
+servers via the Vite proxy returned the expected four groups for `duplicates-test.csv`; the screen was rendered to HTML with
+real data and 15 checks passed; no server code in the browser bundle. Two of my own tests failed first because of my test
+data/expectations (an unquoted comma; a price note I forgot); the code was right. NOT tested: the screen in a real browser.
 
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
@@ -66,7 +80,7 @@ screen in a real browser.
 - None.
 
 ## Next step
-1. Owner applies the Phase 2a zip, runs the checks and manual steps in docs/TESTING.md, then commits.
-2. Phase 2b: duplicate candidates (grouped for human decision). Phase 2c: opt-in, previewed tidy-ups (never prices, models, warranty, condition, stock).
+1. Owner applies the Phase 2b zip, runs the checks and manual steps in docs/TESTING.md, then commits.
+2. Phase 2c: opt-in, previewed tidy-ups (never prices, models, warranty, condition, stock).
 3. Alongside: outreach to Nigerian gadget sellers (no code needed).
 3. In parallel: begin customer outreach to Nigerian gadget sellers (no code needed).

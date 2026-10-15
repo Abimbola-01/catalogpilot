@@ -7,7 +7,7 @@ npm run typecheck   # server and client
 npm run build       # server and client
 ```
 
-Current tests (82):
+Current tests (106):
 - `health.test.ts` (5): health ok, no `x-powered-by`, JSON 404, config defaults, invalid PORT
 - `csv/parseCsv.test.ts` (14): exact cell preservation, BOM, quoted commas/newlines, semicolon and CRLF files,
   blank rows keep spreadsheet numbering, empty/duplicate headers, wrong row lengths, encoding warning,
@@ -25,6 +25,11 @@ Current tests (82):
   groups, unrecognised condition, extra spaces), shifted rows skipped, no auto-grouping of different words, original
   text kept, row-list cap with full counts, whitespace-only cells treated as blank
 - `review.route.test.ts` (3): review returned, 400/415 errors, no echo of file contents
+- `duplicates/duplicates.test.ts` (21): both sample files with hand-computed groups, false-positive guards (different
+  storage/model/brand, iPhone 12 vs 13, shared common words), empty value = unknown, capitalisation/punctuation/unit
+  spacing ignored, weakest-link confidence, shifted rows skipped, original text kept, group cap, 300 identical rows,
+  5,000 rows finish in under 4 seconds
+- `duplicates.route.test.ts` (3): groups returned, 400/415 errors, no echo of file contents
 - `csv.route.test.ts` (6): sample file result, 415 wrong type, 400 empty, 413 too large, 422 too many rows,
   contents never echoed in errors
 
@@ -85,3 +90,16 @@ below the data check.
    "Mint condition" x1 (row 3); "Extra spaces": Product name, 1 cell (row 4).
 3. Confirm nothing in the preview or mapped tables changed: values stay exactly as uploaded.
 4. Stop the API server and press **Check my data**: both sections should show the "Could not reach the server" message.
+
+## Manual (Phase 2b)
+Upload a file, confirm the mapping, press **Check my data**. Section "5. Possible duplicates" appears after the review.
+1. `sample-data/messy-gadgets.csv`: "14 rows compared; 2 skipped"; "3 groups of possible duplicates (6 rows)".
+   Group 1 "Same title" rows 2 and 3 (iphone 13 128gb black / IPHONE 13 128GB BLACK); group 2 "Same title" rows 8 and 9 (HP 15s);
+   group 3 "Possible, Similar titles" rows 4 and 5 (Samsung Galaxy A14 4/64GB / Samsung galaxy a14 64gb) with the note
+   "Conditions differ: “Brand new” and “new”". Cells that differ (for example SKU and Stock) are highlighted.
+2. `sample-data/duplicates-test.csv` (new): 4 groups (8 rows): "Same title" rows 2 and 4 (note: Prices differ: 585000 and 595000);
+   "Very likely, Same SKU" rows 11 and 12; "Possible" rows 5 and 6 (Infinix; conditions and prices differ);
+   "Possible, Similar titles" rows 9 and 10 (Anker charger; prices differ).
+   Rows 3 (iPhone 13 256GB), 7 and 8 (Tecno) must NOT appear in any group.
+3. Confirm the preview and mapped tables are unchanged, and that there are no merge or delete buttons.
+4. Stop the API server and press **Check my data**: sections 3, 4 and 5 should each show "Could not reach the server".

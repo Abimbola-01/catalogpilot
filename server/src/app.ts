@@ -1,5 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import { csvRouter } from "./routes/csv";
+import { duplicatesRouter } from "./routes/duplicates";
 import { healthRouter } from "./routes/health";
 import { mappingRouter } from "./routes/mapping";
 import { reviewRouter } from "./routes/review";
@@ -17,6 +18,7 @@ export function createApp() {
   app.use("/api", mappingRouter);
   app.use("/api", validationRouter);
   app.use("/api", reviewRouter);
+  app.use("/api", duplicatesRouter);
 
   app.use("/api", (_req: Request, res: Response) => {
     res.status(404).json({ error: "not_found" });

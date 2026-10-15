@@ -107,3 +107,24 @@ are never silently changed. Ties in counts keep first-appearance order (no local
 ## D18 - Pure view components for checking (Phase 2a)
 `ReviewReportView` is a pure display of a report. It was rendered to HTML in the sandbox with real report data to check
 the screen without a browser. This is a smoke check, not a replacement for the owner's browser verification.
+
+## D19 - What makes two rows different products (Phase 2b)
+Brand, model number and storage are hard conflicts: if both rows have a value and it differs (ignoring capitalisation and
+punctuation), they are never grouped (unless they share a SKU). An empty value is unknown, not different. Titles whose
+number-containing words conflict (13 vs 12, 128GB vs 256GB) are never grouped; one being a subset of the other is allowed
+("A14 4/64GB" vs "A14 64GB"). Different condition wording only caps the group at "Possible" and adds a note, because
+"new" and "Brand new" are common spellings of one thing, but "Brand new" and "UK used" may be different listings.
+
+## D20 - Candidate finding is cheap, judging is strict (Phase 2b)
+Comparing all pairs of 5,000 rows is 12.5 million comparisons. Instead: identical titles, identical SKUs and pairs sharing
+two or more uncommon words (words in more than 100 rows are ignored) become candidates; each is then judged by the rules in
+D19. Safety caps (40-row full pairing, 400,000 candidate pairs) keep worst cases fast; when a cap is hit the report says it
+may be incomplete.
+
+## D21 - A group is as confident as its weakest link (Phase 2b)
+Rows are connected into groups with union-find. Because chains can link rows that are not themselves similar, a group's
+confidence is the lowest confidence among the links that formed it.
+
+## D22 - No keep/delete decisions yet (Phase 2b)
+The screen only shows groups. Recording which row to keep belongs to the review-and-approval workflow (Phase 4), so no
+merge, delete or "keep this one" controls exist, and the original rows are never altered.

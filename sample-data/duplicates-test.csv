@@ -1,0 +1,12 @@
+SKU,Name,Brand,Storage,Condition,Price
+A1,iPhone 13 128GB,Apple,128GB,Brand new,585000
+A2,iPhone 13 256GB,Apple,256GB,Brand new,650000
+A3,iPhone 13 128GB,Apple,128GB,Brand new,595000
+B1,Infinix Hot 30i,Infinix,128GB,Brand new,150000
+B2,Infinix Hot 30i,Infinix,128GB,UK used,90000
+C1,Tecno Spark 10,Tecno,128GB,Brand new,130000
+C2,Tecno Camon 20,Tecno,256GB,Brand new,200000
+D1,Anker Charger 20W,Anker,,Brand new,12000
+D2,Anker Charger 20W USB-C,Anker,,Brand new,13000
+E1,Anker PowerBank 10000mAh,Anker,,Brand new,22000
+E1,Power Bank 10000mAh Black,Anker,,Brand new,22000

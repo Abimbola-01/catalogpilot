@@ -62,3 +62,12 @@ Scope note: near-duplicate detection, broader missing-field warnings and safe cl
 - [ ] Condition wordings CatalogPilot does not recognise are listed for checking, not rejected
 - [ ] Cells with extra spaces are counted; cells are never trimmed or changed
 - [ ] Rows with shifted cells are skipped and the review says how many
+
+## Acceptance criteria - Phase 2b (possible duplicates)
+- [ ] After "Check my data", "Possible duplicates" shows groups of rows that might be the same product, strongest first, with the reason ("Same title", "Same SKU", "Similar titles")
+- [ ] Rows with a different storage size, model number or brand are never grouped (an empty value counts as unknown, not different)
+- [ ] Titles whose numbers conflict (iPhone 12 vs iPhone 13) are never grouped
+- [ ] Rows with different condition wording are still shown but capped at "Possible" and noted, unless they share a SKU
+- [ ] Price differences between grouped rows are noted, and cells that differ are highlighted
+- [ ] Nothing is merged, deleted or ranked as "the right one"; original values are shown unchanged
+- [ ] Very large or repetitive files finish quickly and say when some candidates may be missing

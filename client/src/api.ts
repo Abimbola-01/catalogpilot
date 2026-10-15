@@ -1,6 +1,7 @@
 // Type-only imports are erased at build time, so no server code ends up in the browser bundle.
 import type { CsvPreviewResponse } from "../../server/src/csv/types";
 import type { ApiError } from "../../server/src/csv/types";
+import type { DuplicateReportResponse } from "../../server/src/duplicates/types";
 import type { FieldId, MappingSuggestResponse } from "../../server/src/mapping/types";
 import type { ReviewReportResponse } from "../../server/src/review/types";
 import type { ValidationReportResponse } from "../../server/src/validation/types";
@@ -65,4 +66,8 @@ export function validateCatalogue(text: string, mapping: (FieldId | null)[]): Pr
 
 export function reviewCatalogue(text: string, mapping: (FieldId | null)[]): Promise<ReviewReportResponse> {
   return postCatalogue<ReviewReportResponse>("/api/review/report", text, mapping);
+}
+
+export function findDuplicates(text: string, mapping: (FieldId | null)[]): Promise<DuplicateReportResponse> {
+  return postCatalogue<DuplicateReportResponse>("/api/duplicates/report", text, mapping);
 }

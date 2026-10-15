@@ -25,3 +25,10 @@ Content problems (inconsistent casing, missing prices, near-duplicate rows, mixe
 - Condition wording to check: `Mint condition` (row 3)
 - Extra spaces: Product name in row 4
 - `Phone` vs `Phones` (row 5 vs the rest) is NOT grouped automatically; you will see both under "Values you use"
+
+`duplicates-test.csv` is also synthetic. It demonstrates the Phase 2b duplicate groups (the suggested mapping is correct):
+- Rows 2 and 4: same title, prices differ (exact)
+- Rows 11 and 12: same SKU, different titles (very likely)
+- Rows 5 and 6: same title but different condition and price (possible)
+- Rows 9 and 10: "Anker Charger 20W" vs "Anker Charger 20W USB-C" (possible, similar titles; prices differ)
+- Row 3 (iPhone 13 256GB) and rows 7 and 8 (Tecno models) are different products and must not be grouped
