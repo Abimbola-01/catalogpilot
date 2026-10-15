@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { CsvPreviewRow } from "../../../server/src/csv/types";
 import type { FieldId, MappingSuggestResponse } from "../../../server/src/mapping/types";
 import { suggestMapping } from "../api";
+import ContentPanel from "./ContentPanel";
 import DuplicatePanel from "./DuplicatePanel";
 import PreviewTable from "./PreviewTable";
 import ReviewPanel from "./ReviewPanel";
@@ -127,6 +128,7 @@ export default function MappingPanel({ headers, rows, csvText }: Props) {
             <ReviewPanel csvText={csvText} mapping={assignment} />
             <DuplicatePanel csvText={csvText} mapping={assignment} />
             <TidyPanel csvText={csvText} mapping={assignment} />
+            <ContentPanel csvText={csvText} mapping={assignment} />
           </>
         )}
       </section>

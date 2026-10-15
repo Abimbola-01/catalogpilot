@@ -21,6 +21,7 @@ The proxy means no CORS setup is needed in development.
 - `src/duplicates/` - possible-duplicate grouping
 - `src/tidy/` - safe tidy-up suggestions and preview
 - `src/text/` - shared text helpers (`clean`, `variantKey`)
+- `src/content/` - provider interface, template and Anthropic providers, safeguards, redaction, AI config, daily limit
 
 ## CSV preview flow (Phase 1a)
 Browser reads the chosen file as text -> `POST /api/csv/preview` (`Content-Type: text/csv`, raw body) ->
@@ -69,7 +70,19 @@ every resulting change as before/after with the reason, capped at 200 listed and
 (`tidy/tidy.ts` `TIDY_FIELDS`) is enforced on the server: any other field in a choice is rejected with 400. The file is
 never modified; the same apply logic will be reused by the Phase 4 export. Selections live in the browser only for now.
 
-Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`, `DuplicatePanel` with the pure `DuplicateReportView`, `TidyPanel` with the pure `TidyView`.
+## Content writing flow (Phase 3a)
+`POST /api/content/generate` (CSV body + `?mapping=`, plus `offset`, `limit` and `captions=whatsapp`) picks usable rows (aligned,
+with a product name), builds a `SourceFacts` snapshot per row and asks the configured `ContentProvider` for a draft. The provider
+only receives `ProviderInput` (product name, brand, model, category, storage, condition, warranty, description), with phone
+numbers, emails and links removed. Price, stock and SKU never leave the server's memory. Each result goes through
+`content/safeguards.ts` `checkContent`, and flags travel with it. `POST /api/content/check` re-runs the same checks on text a
+person edited (JSON `{facts, content}`; the facts come from the earlier response and this is a quality check, not a security
+boundary). Providers: `templateProvider.ts` (default; plain facts-only drafts, no AI) and `anthropicProvider.ts` (Messages API
+via `fetch`, JSON answer validated with Zod, key from `ANTHROPIC_API_KEY`, 30 s timeout, 401/403 treated as fatal for the batch).
+`aiConfig.ts` validates the AI settings at startup and builds the provider; `DailyLimit` caps AI-written products per UTC day.
+Adding another provider means one new file implementing `ContentProvider` and one line in `createProvider`.
+
+Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`, `DuplicatePanel` with the pure `DuplicateReportView`, `TidyPanel` with the pure `TidyView`, `ContentPanel` with the pure `ContentCard`.
 
 ## Planned (not built)
 CSV pipeline -> validation -> cleanup -> AI adapter (server-side, swappable) -> review -> export.

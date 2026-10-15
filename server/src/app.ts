@@ -1,4 +1,7 @@
 import express, { type NextFunction, type Request, type Response } from "express";
+import { createTemplateProvider } from "./content/templateProvider";
+import type { ContentProvider } from "./content/provider";
+import { createContentRouter } from "./routes/content";
 import { csvRouter } from "./routes/csv";
 import { duplicatesRouter } from "./routes/duplicates";
 import { healthRouter } from "./routes/health";
@@ -8,7 +11,14 @@ import { tidyRouter } from "./routes/tidy";
 import { validationRouter } from "./routes/validation";
 
 /** Builds the Express app without starting a server, so tests can use it directly. */
-export function createApp() {
+export interface AppOptions {
+  /** Who writes product content. Defaults to the template writer, which uses no AI and needs no key. */
+  provider?: ContentProvider;
+  maxRowsPerRequest?: number;
+  dailyRowLimit?: number;
+}
+
+export function createApp(options: AppOptions = {}) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -21,6 +31,14 @@ export function createApp() {
   app.use("/api", reviewRouter);
   app.use("/api", duplicatesRouter);
   app.use("/api", tidyRouter);
+  app.use(
+    "/api",
+    createContentRouter({
+      provider: options.provider ?? createTemplateProvider(),
+      maxRowsPerRequest: options.maxRowsPerRequest ?? 10,
+      dailyRowLimit: options.dailyRowLimit ?? 200,
+    }),
+  );
 
   app.use("/api", (_req: Request, res: Response) => {
     res.status(404).json({ error: "not_found" });

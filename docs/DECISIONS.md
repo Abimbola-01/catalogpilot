@@ -142,3 +142,34 @@ Nothing is ticked by default and CatalogPilot never invents a new spelling or gu
 ## D25 - Preview first; the file is never modified (Phase 2c)
 Tidy-ups are previewed as before/after with row, column and reason. The server owns the apply logic so the Phase 4 export
 can reuse it. Selections live only in the browser until the export exists, which the screen says plainly.
+
+## D26 - The default writer is a template, not AI (Phase 3a)
+The build order asks for a replaceable provider. With no key and no decision on cost yet, the default `template` provider writes
+plain drafts from the seller's fields only, labelled "Template draft (no AI)". It lets the whole workflow (generate, check, edit)
+be built and demonstrated honestly, and it stays useful as a free fallback. It does not guess capitalisation, so "apple IPHONE 13"
+stays as written; applying accepted tidy-ups before writing is a Phase 4 concern.
+
+## D27 - Safeguards compare text with the seller's data (Phase 3a)
+Numbers (with units), model-like tokens, prices, condition, warranty, stock/delivery promises and unverifiable claims are flagged
+when they are not backed by the data. Bare numbers 1 to 10 and ordinals are ignored to limit noise. Limits are stated: an invented
+word (for example a product edition name) can slip through, and "no flags" never means "true". A person must approve every draft
+(Phase 4). The same checks run on human edits, so a person cannot accidentally introduce an unsupported claim without a warning.
+
+## D28 - Data minimisation for AI providers (Phase 3a)
+Providers receive only eight text fields; price, stock and SKU stay on the server; phone numbers, emails and links are removed
+(twice: in the route and again inside the adapter, so a future caller cannot bypass it). Spreadsheet values are described to the
+model as untrusted data, and the answer is validated and fact-checked, so a malicious product name cannot change what is approved.
+
+## D29 - Cost protection (Phase 3a)
+10 products per request (configurable to 25) and a daily cap (default 200) that applies only to AI providers and is counted in
+memory (it resets when the server restarts). Real spend control is the provider's own dashboard limit. Server-side per-customer
+limits come with accounts in Phase 8.
+
+## D30 - Anthropic adapter uses fetch, no SDK, and is untested live (Phase 3a)
+It was written from the public Messages API description and verified only with a stubbed fetch, plus one real request with a fake
+key to the real endpoint, which was rejected and handled correctly. A successful AI answer has not been seen yet. Phase 3b is the
+first live test with the owner's real key, starting with one or two products.
+
+## D31 - /api/content/check trusts the facts the browser sends back (Phase 3a)
+It is a quality check for the person's own edits, not a security boundary: sending false facts only weakens that person's own
+warnings. Nothing is stored or authorised by it.

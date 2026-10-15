@@ -1,6 +1,7 @@
 // Type-only imports are erased at build time, so no server code ends up in the browser bundle.
 import type { CsvPreviewResponse } from "../../server/src/csv/types";
 import type { ApiError } from "../../server/src/csv/types";
+import type { ContentCheckResponse, ContentGenerateResponse, GeneratedContent, SourceFacts } from "../../server/src/content/types";
 import type { DuplicateReportResponse } from "../../server/src/duplicates/types";
 import type { FieldId, MappingSuggestResponse } from "../../server/src/mapping/types";
 import type { TidyPreviewResponse, TidySuggestResponse } from "../../server/src/tidy/types";
@@ -92,5 +93,25 @@ export function previewTidyUps(
   return postCatalogue<TidyPreviewResponse>("/api/tidy/preview", text, mapping, {
     spaces: choices.spaces.join(","),
     spelling: choices.spelling.join(","),
+  });
+}
+
+/** Asks the server to write drafts for a page of products. Nothing is saved. */
+export function generateContent(
+  text: string,
+  mapping: (FieldId | null)[],
+  options: { offset: number; limit: number; whatsapp: boolean },
+): Promise<ContentGenerateResponse> {
+  const extra: Record<string, string> = { offset: String(options.offset), limit: String(options.limit) };
+  if (options.whatsapp) extra.captions = "whatsapp";
+  return postCatalogue<ContentGenerateResponse>("/api/content/generate", text, mapping, extra);
+}
+
+/** Checks text a person has edited against the product's own data. */
+export function checkContent(facts: SourceFacts, content: GeneratedContent): Promise<ContentCheckResponse> {
+  return requestJson<ContentCheckResponse>("/api/content/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ facts, content }),
   });
 }

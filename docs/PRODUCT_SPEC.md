@@ -81,3 +81,13 @@ Scope note: near-duplicate detection, broader missing-field warnings and safe cl
 - [ ] The uploaded file and the tables above are never modified; the original value is always shown
 - [ ] Descriptions keep their line breaks when spaces are tidied
 - [ ] The screen says plainly that exporting a tidied file comes in a later step
+
+## Acceptance criteria - Phase 3a (draft content writer with safeguards)
+- [ ] "Product content (drafts)" writes a title, description, SEO title and meta description for each usable product, 10 at a time, with an optional WhatsApp caption
+- [ ] The seller's own data is shown beside each draft; the draft is clearly labelled with who wrote it ("Template draft (no AI)" or the AI model)
+- [ ] Every draft is checked against the seller's data and flagged for: numbers or model numbers not in the data, any price, a condition that contradicts the data, a warranty the data does not have, stock/delivery promises, claims that cannot be verified, over-length SEO fields, empty fields
+- [ ] Drafts are editable; edits are re-checked with the same rules; "Reset to the original draft" restores the writer's version
+- [ ] Prices, stock and SKU are never sent to an AI provider, and phone numbers, emails and links are removed first
+- [ ] An AI provider's key stays on the server; a daily cap and a per-request cap limit cost
+- [ ] One product failing does not lose the others; a rejected key stops the batch with a clear message
+- [ ] The screen says nothing is approved, saved or exported yet

@@ -78,7 +78,12 @@ servers via the Vite proxy returned the expected four groups for `duplicates-tes
 real data and 15 checks passed; no server code in the browser bundle. Two of my own tests failed first because of my test
 data/expectations (an unquoted comma; a price note I forgot); the code was right. NOT tested: the screen in a real browser.
 
-## Phase 2c - optional tidy-ups (preview only): BUILT, awaiting verification on the owner's Mac
+## Phase 2c - optional tidy-ups (preview only): VERIFIED on the owner's Mac
+Owner's screenshot showed all four spelling fixes ticked, "4 cells in 2 rows would change", row 3 (apple to Apple, phones to Phones,
+128gb to 128GB) and row 5 (SAMSUNG to Samsung), with condition never offered. The owner's `npm test` output and commit for 2c were
+not reported.
+
+Original 2c sandbox notes:
 Scope: extra-space fixes and make-the-same-value-match fixes for product name, brand, category, storage and description. Nothing
 ticked by default, every change previewed before/after, the file never modified, risky fields (price, model, SKU, condition,
 warranty, stock) rejected by the server.
@@ -88,6 +93,16 @@ nothing when nothing was chosen; the screen was rendered to HTML with real data 
 bundle. My first render check run showed 5 FAILs caused by my own tag-stripping (it inserted and collapsed spaces); the second run
 used a faithful extraction. NOT tested: the screen in a real browser.
 
+## Phase 3a - draft content writer with fact safeguards: BUILT, awaiting verification on the owner's Mac
+Scope: provider interface, default template writer (no AI), Anthropic adapter, safeguards, privacy redaction, cost caps, editable
+drafts with re-checking. No approval or export yet (Phase 4).
+Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 190 tests pass, typecheck and build pass; real servers via the Vite
+proxy returned template drafts with no flags and flagged a deliberately careless edit; the screen was rendered with real drafts and 12
+checks passed; AI mode refuses to start without a key and never printed a secret; a FAKE key sent to the real Anthropic endpoint was
+rejected and shown as a clear 502 without leaking the key; no provider or key code in the browser bundle.
+NOT verified: a successful AI answer (needs the owner's key, Phase 3b), the screen in a real browser. Several of my own tests failed
+first because of test mistakes (a shared "Brand new" sample text, a wrong expected string); the code was right each time.
+
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
 - Initial Node 18 assumption was wrong for this machine (see DECISIONS D1).
@@ -96,7 +111,8 @@ used a faithful extraction. NOT tested: the screen in a real browser.
 - None.
 
 ## Next step
-1. Owner applies the Phase 2c zip, runs the checks and manual steps in docs/TESTING.md, then commits. That completes Phase 2.
-2. Before Phase 3, agree the AI provider, key handling, cost limits and whether the owner's card can pay the provider (decision for the owner).
+1. Owner applies the Phase 3a zip, runs the checks and manual steps in docs/TESTING.md, then commits.
+2. Phase 4: review and approval per product, apply accepted tidy-ups, CSV export with a validation report, CSV formula-injection protection.
+3. Phase 3b (when the owner has a key and a spending limit): live AI test starting with 1 or 2 products.
 3. Alongside: outreach to Nigerian gadget sellers (no code needed).
 3. In parallel: begin customer outreach to Nigerian gadget sellers (no code needed).

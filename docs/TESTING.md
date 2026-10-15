@@ -7,7 +7,7 @@ npm run typecheck   # server and client
 npm run build       # server and client
 ```
 
-Current tests (130):
+Current tests (190):
 - `health.test.ts` (5): health ok, no `x-powered-by`, JSON 404, config defaults, invalid PORT
 - `csv/parseCsv.test.ts` (14): exact cell preservation, BOM, quoted commas/newlines, semicolon and CRLF files,
   blank rows keep spreadsheet numbering, empty/duplicate headers, wrong row lengths, encoding warning,
@@ -35,6 +35,18 @@ Current tests (130):
   spelling combine with the right reason labels, original text kept in "before", shifted rows skipped, blank cells untouched,
   forbidden fields and unknown fixes rejected, 300 changes listed as 200 but fully counted
 - `tidy.route.test.ts` (6): suggest, preview, nothing chosen, 400 for price/condition/model/unknown ids, 400/415 errors, no echo
+- `content/safeguards.test.ts`: clean text passes; invented numbers with units, model-like tokens, prices, condition and warranty
+  contradictions, delivery/stock promises, unverifiable claims, length limits and empty fields are flagged; duplicates flagged once
+- `content/redact.test.ts`: Nigerian phone formats, emails, links, international numbers removed; product numbers kept
+- `content/templateProvider.test.ts`: labelled as not AI, facts-only drafts, no repeated brand/storage, seller marketing text never
+  copied, limits respected, all 14 usable sample rows pass every safeguard
+- `content/anthropicProvider.test.ts` (stubbed fetch only): key only in the header, minimal redacted request, prompt rules,
+  JSON/fenced/chatty answers read, unreadable answers fail one product, 401/403 fatal, 429/5xx per product, timeout and network
+  errors leak nothing
+- `content/aiConfig.test.ts`: defaults, key required for Anthropic, empty .env values, bad values, daily limit and day rollover
+- `content.route.test.ts`: paging, facts snapshot without price/stock, captions, bad input, careless writer flagged, provider
+  receives only allowed fields with contact details removed, one failure isolated, 502 on rejected key, daily cap (AI only),
+  `/api/content/check` valid and invalid input
 - `csv.route.test.ts` (6): sample file result, 415 wrong type, 400 empty, 413 too large, 422 too many rows,
   contents never echoed in errors
 
@@ -122,3 +134,19 @@ Upload a file, confirm the mapping, press **Check my data**. Section "6. Optiona
    Tick all three: "3 cells in 2 rows would change".
 4. Confirm the uploaded-data tables above still show the original values (for example `apple`, `128gb`), and that there is no download or save button.
 5. Upload another file: the ticks reset. Stop the API server and press **Check my data**: section 6 shows "Could not reach the server".
+
+## Manual (Phase 3a)
+Upload a file, confirm the mapping, press **Check my data**. Section "7. Product content (drafts)" appears after the tidy-ups.
+1. `sample-data/messy-gadgets.csv`: press "Write drafts for the first 10 products". "Written by: Template draft (no AI)" appears
+   with the note that no AI is used. 10 cards appear (rows 2 to 9, 11 and 12); "10 of 14 products written". Each card has "Your data"
+   on the left and editable Title, Description, SEO title (with a /60 counter) and Meta description (/155) on the right, and the green
+   message "Automatic checks found nothing. A person must still read this before it is used."
+   Titles keep your casing exactly (for example "apple IPHONE 13 128GB BLACK (uk used)"); templates do not guess capitalisation.
+2. Press "Write the next 4 products" (rows 13, 16, 17, 18). The button then reads "All products written".
+3. Edit a Description: add "with a 6.7 inch screen, free delivery" and click outside the box. Expect "Edited by you", then an amber
+   "Please check:" list (a number not in your data, a stock or delivery promise). Press "Reset to the original draft": the warnings go.
+4. Make the SEO title longer than 60 characters: the counter turns red and a length warning appears after you click out.
+5. Reload, upload again, tick "Also write WhatsApp captions" BEFORE the first press: each card also shows a WhatsApp caption.
+6. Stop the API server and press the button: "Could not reach the server".
+7. Optional AI check (needs your own key, see docs/DEPLOYMENT.md): with `AI_PROVIDER=anthropic` set, section 7 should say
+   "Written by: AI (model name)". Start with 1 or 2 products and read every line.

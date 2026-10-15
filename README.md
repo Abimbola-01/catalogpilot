@@ -4,8 +4,8 @@ AI-powered e-commerce catalogue improvement tool. It helps online stores turn me
 spreadsheets into accurate, consistent, SEO-friendly and sales-ready catalogues.
 First market: Nigerian gadget retailers and online sellers.
 
-**Status: Phase 0 verified. Phase 1 in progress: Phase 2b (possible duplicates) verified; Phase 2c (optional tidy-ups, preview only) built.**
-No export, AI, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
+**Status: Phase 0 verified. Phase 1 in progress: Phase 2 (check, review, duplicates, tidy-up previews) verified; Phase 3a (draft content writer with fact safeguards) built.**
+No export or accounts, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
 
 ## Requirements
 
@@ -47,7 +47,11 @@ zsh passes them to the command and breaks it.
 
 With both dev servers running, open http://localhost:5173, click **Choose CSV file** and pick
 `sample-data/messy-gadgets.csv` (synthetic, deliberately messy; see `sample-data/README.md`). Then review the
-column mapping below the preview, confirm it, and press **Check my data** to see the data check and catalogue review. `sample-data/review-test.csv` shows the review findings and `sample-data/duplicates-test.csv` the duplicate groups. Section 6 previews optional tidy-ups; nothing is applied or exported yet. `sample-data/mapping-test.csv` shows the mapping safety checks.
+column mapping below the preview, confirm it, and press **Check my data** to see the data check and catalogue review. `sample-data/review-test.csv` shows the review findings and `sample-data/duplicates-test.csv` the duplicate groups. Section 6 previews optional tidy-ups and section 7 writes draft titles, descriptions and SEO text. Nothing is applied, approved or exported yet.
+
+## AI writing (optional)
+
+By default drafts come from plain templates built only from your data: no AI, no key, no cost. To use AI, set `AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY` in `server/.env` (see `server/.env.example` and `docs/DEPLOYMENT.md`). The key stays on the server. Every draft, AI or template, is checked against your data for invented numbers, model numbers, prices, condition, warranty and delivery claims. `sample-data/mapping-test.csv` shows the mapping safety checks.
 
 ## Project structure
 
