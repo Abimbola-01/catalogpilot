@@ -4,6 +4,7 @@ import { csvBodyParser } from "../csv/requestBody";
 import { DailyLimit } from "../content/dailyLimit";
 import { ProviderError, type ContentProvider, type ProviderInput } from "../content/provider";
 import { redactPersonalData } from "../content/redact";
+import { extractFacts } from "../content/facts";
 import { checkContent } from "../content/safeguards";
 import type { ContentCheckResponse, ContentGenerateResponse, ContentItem, GeneratedContent, SourceFacts } from "../content/types";
 import type { FieldId } from "../mapping/types";
@@ -97,21 +98,9 @@ export function createContentRouter(options: ContentRouterOptions): Router {
       return;
     }
 
-    const value = (cells: string[], field: FieldId) => (column(field) === -1 ? "" : cells[column(field)]);
-
     try {
       const items = await mapWithConcurrency(page, CONCURRENCY, async ({ rowNumber, cells }): Promise<ContentItem> => {
-        const facts: SourceFacts = {
-          productName: value(cells, "productName").trim().replace(/\s+/g, " "),
-          brand: value(cells, "brand").trim().replace(/\s+/g, " "),
-          model: value(cells, "model").trim().replace(/\s+/g, " "),
-          category: value(cells, "category").trim().replace(/\s+/g, " "),
-          storage: value(cells, "storage").trim().replace(/\s+/g, " "),
-          condition: value(cells, "condition").trim().replace(/\s+/g, " "),
-          warranty: value(cells, "warranty").trim().replace(/\s+/g, " "),
-          description: value(cells, "description").trim(),
-          reference: value(cells, "sku").trim(),
-        };
+        const facts = extractFacts(cells, mapping);
         try {
           const raw = await options.provider.generate(toProviderInput(facts), { whatsappCaption });
           const content: GeneratedContent = {

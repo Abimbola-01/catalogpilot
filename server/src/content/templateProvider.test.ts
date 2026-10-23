@@ -39,6 +39,12 @@ describe("template provider", () => {
     expect(JSON.stringify(content)).not.toMatch(/genuine|0803/);
   });
 
+  it("does not repeat the condition in the meta description (it is already in the title)", async () => {
+    const content = await provider.generate(input, { whatsappCaption: false });
+    expect(content.metaDescription).toBe("Apple iphone 13 128gb black (UK used). Warranty: 3 months. Send us a message to order.");
+    expect((content.metaDescription.match(/UK used/g) ?? []).length).toBe(1);
+  });
+
   it("writes a WhatsApp caption only when asked", async () => {
     const content = await provider.generate(input, { whatsappCaption: true });
     expect(content.whatsappCaption).toBe(

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseCsvDocument } from "../csv/parseCsv";
 import type { FieldId } from "../mapping/types";
-import { previewTidyUps, suggestTidyUps, TIDY_FIELDS, tidySpaces, TidyChoiceError } from "./tidy";
+import { computeTidyEdits, previewTidyUps, suggestTidyUps, TIDY_FIELDS, tidySpaces, TidyChoiceError } from "./tidy";
 
 const doc = (csv: string) => parseCsvDocument(csv);
 const sampleFile = (name: string) => readFileSync(join(__dirname, "../../../sample-data", name), "utf8");
@@ -159,5 +159,18 @@ describe("tidy-ups: safety and edge cases", () => {
     const preview = previewTidyUps(doc(`Name,Brand\n${rows}\n`), ["productName", "brand"], { spaces: ["brand"], spelling: [] });
     expect(preview.changedCells).toBe(300);
     expect(preview.changes).toHaveLength(200);
+  });
+});
+
+describe("computeTidyEdits", () => {
+  it("keeps the full text while the preview shortens it for display", () => {
+    const long = "x".repeat(200);
+    const document = doc(`Name,Description\nA,"  ${long}"\n`);
+    const choices = { spaces: ["description"], spelling: [] };
+    const edits = computeTidyEdits(document, ["productName", "description"], choices);
+    expect(edits).toHaveLength(1);
+    expect(edits[0].after).toBe(long);
+    expect(edits[0].before).toBe(`  ${long}`);
+    expect(previewTidyUps(document, ["productName", "description"], choices).changes[0].after).toHaveLength(121);
   });
 });

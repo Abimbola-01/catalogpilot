@@ -4,6 +4,7 @@ import type { ContentProvider } from "./content/provider";
 import { createContentRouter } from "./routes/content";
 import { csvRouter } from "./routes/csv";
 import { duplicatesRouter } from "./routes/duplicates";
+import { exportRouter } from "./routes/export";
 import { healthRouter } from "./routes/health";
 import { mappingRouter } from "./routes/mapping";
 import { reviewRouter } from "./routes/review";
@@ -22,6 +23,8 @@ export function createApp(options: AppOptions = {}) {
   const app = express();
 
   app.disable("x-powered-by");
+  // The export route reads a large JSON body with its own parser, so it must be mounted before the 100 KB one below.
+  app.use("/api", exportRouter);
   app.use(express.json({ limit: "100kb" }));
 
   app.use("/api", healthRouter);

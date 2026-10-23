@@ -30,7 +30,12 @@ function shorten(value: string): string {
  * repairs or guesses any value. Rows whose length does not match the header are flagged and their
  * content is not checked, because their cells may be shifted.
  */
-export function validateCatalogue(doc: ParsedCsv, mapping: (FieldId | null)[]): ValidationReportResponse {
+export function validateCatalogue(
+  doc: ParsedCsv,
+  mapping: (FieldId | null)[],
+  options: { maxIssues?: number } = {},
+): ValidationReportResponse {
+  const maxIssues = options.maxIssues ?? MAX_ISSUES_RETURNED;
   const columnOf = (field: FieldId) => mapping.indexOf(field);
   const nameCol = columnOf("productName");
   const priceCol = columnOf("price");
@@ -54,7 +59,7 @@ export function validateCatalogue(doc: ParsedCsv, mapping: (FieldId | null)[]): 
     totalIssueCount += 1;
     counts.set(code, (counts.get(code) ?? 0) + 1);
     if (severity === "error" || !rowSeverity.has(row)) rowSeverity.set(row, severity);
-    if (issues.length < MAX_ISSUES_RETURNED) {
+    if (issues.length < maxIssues) {
       issues.push({
         row,
         fieldId,

@@ -93,7 +93,13 @@ nothing when nothing was chosen; the screen was rendered to HTML with real data 
 bundle. My first render check run showed 5 FAILs caused by my own tag-stripping (it inserted and collapsed spaces); the second run
 used a faithful extraction. NOT tested: the screen in a real browser.
 
-## Phase 3a - draft content writer with fact safeguards: BUILT, awaiting verification on the owner's Mac
+## Phase 3a - draft content writer with fact safeguards: VERIFIED on the owner's Mac
+Owner's screenshot (row 18, MacBook Air M1 13in) showed the template label, "Edited by you" with "Reset to the original draft", the
+warnings "6.7inch is not in your data" and the stock/delivery promise, counters 45/60 and 103/155, and the owner's data beside the draft.
+It also showed the template repeating the condition in the meta description ("(UK used). UK used."); fixed in Phase 4's zip with a test.
+The owner's `npm test` output and commit for 3a were not reported.
+
+Original 3a sandbox notes:
 Scope: provider interface, default template writer (no AI), Anthropic adapter, safeguards, privacy redaction, cost caps, editable
 drafts with re-checking. No approval or export yet (Phase 4).
 Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 190 tests pass, typecheck and build pass; real servers via the Vite
@@ -103,6 +109,17 @@ rejected and shown as a clear 502 without leaking the key; no provider or key co
 NOT verified: a successful AI answer (needs the owner's key, Phase 3b), the screen in a real browser. Several of my own tests failed
 first because of test mistakes (a shared "Brand new" sample text, a wrong expected string); the code was right each time.
 
+## Phase 4 - approval, export and validation report: BUILT, awaiting verification on the owner's Mac
+Scope: approve/reject per draft (edits remove approval), tidy choices and drafts lifted into one place, `POST /api/export`, catalogue CSV with
+original columns untouched plus cp_ columns, row-by-row validation report CSV, formula protection, UTF-8 BOM, export screen.
+Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 216 tests pass (the async-describe tests were confirmed to run and a wrong
+expectation was confirmed to fail), typecheck and build pass; the screens were rendered with real data and 14 checks passed; the exported
+files were read with Python's separate CSV reader: all 10 original columns identical, the 14 exportable rows preserved exactly, every row the
+same width, both files start with the byte-order mark; a full round trip over real HTTP (write drafts, approve, export; an approved draft with
+an invented claim is flagged; incomplete approvals and a review of a shifted row get 400; other routes still stop at 100 KB); no export code in
+the browser bundle. NOT verified: the screens and the downloads in a real browser, and opening the files in the owner's Excel/Numbers.
+Known limits: decisions live only in the browser (refresh loses them); the file is always comma-separated; blank rows are dropped.
+
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
 - Initial Node 18 assumption was wrong for this machine (see DECISIONS D1).
@@ -111,8 +128,8 @@ first because of test mistakes (a shared "Brand new" sample text, a wrong expect
 - None.
 
 ## Next step
-1. Owner applies the Phase 3a zip, runs the checks and manual steps in docs/TESTING.md, then commits.
-2. Phase 4: review and approval per product, apply accepted tidy-ups, CSV export with a validation report, CSV formula-injection protection.
+1. Owner applies the Phase 4 zip, runs the checks and manual steps in docs/TESTING.md (including opening both files in Excel or Numbers), then commits.
+2. Phase 5: repeatable paid-service workflow (package limits, sample results, manual delivery steps, feedback collection) and a customer-ready sample.
 3. Phase 3b (when the owner has a key and a spending limit): live AI test starting with 1 or 2 products.
 3. Alongside: outreach to Nigerian gadget sellers (no code needed).
 3. In parallel: begin customer outreach to Nigerian gadget sellers (no code needed).

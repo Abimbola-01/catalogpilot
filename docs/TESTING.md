@@ -7,7 +7,7 @@ npm run typecheck   # server and client
 npm run build       # server and client
 ```
 
-Current tests (190):
+Current tests (216):
 - `health.test.ts` (5): health ok, no `x-powered-by`, JSON 404, config defaults, invalid PORT
 - `csv/parseCsv.test.ts` (14): exact cell preservation, BOM, quoted commas/newlines, semicolon and CRLF files,
   blank rows keep spreadsheet numbering, empty/duplicate headers, wrong row lengths, encoding warning,
@@ -47,6 +47,15 @@ Current tests (190):
 - `content.route.test.ts`: paging, facts snapshot without price/stock, captions, bad input, careless writer flagged, provider
   receives only allowed fields with contact details removed, one failure isolated, 502 on rejected key, daily cap (AI only),
   `/api/content/check` valid and invalid input
+- `export/buildExport.test.ts`: summary counts, byte-order mark, original columns identical and cp_ columns after them, shifted rows
+  left out and reported as errors, generated text only for approved rows, tidy-ups in separate columns, sorted row-by-row report,
+  formula-like original cells preserved and flagged, formulas neutralised in written text, approved text re-checked, incomplete or
+  impossible reviews refused, blocked rows, column-name clashes, caption column only when needed, awkward cells round-trip exactly,
+  full-length tidy values, 5,000 rows built quickly
+- `export.route.test.ts`: both files returned, a large body accepted only on this route (other routes still stop at 100 KB), approved
+  text and tidy-ups, 11 kinds of bad request rejected with 400, 2 MB limit, no echo of file contents
+- `tidy/tidy.test.ts` also covers `computeTidyEdits` (full text vs shortened preview); `content/templateProvider.test.ts` also checks
+  the meta description no longer repeats the condition
 - `csv.route.test.ts` (6): sample file result, 415 wrong type, 400 empty, 413 too large, 422 too many rows,
   contents never echoed in errors
 
@@ -150,3 +159,22 @@ Upload a file, confirm the mapping, press **Check my data**. Section "7. Product
 6. Stop the API server and press the button: "Could not reach the server".
 7. Optional AI check (needs your own key, see docs/DEPLOYMENT.md): with `AI_PROVIDER=anthropic` set, section 7 should say
    "Written by: AI (model name)". Start with 1 or 2 products and read every line.
+
+## Manual (Phase 4)
+Upload `sample-data/messy-gadgets.csv`, confirm the mapping, press **Check my data**.
+1. Section 7: press "Write drafts for the first 10 products". Every card now shows a grey "Not reviewed" badge with **Approve** and **Reject** buttons.
+2. Approve row 2 (badge turns green "Approved"). Reject row 3 (red "Rejected"). Leave the others. Edit row 2's Title by one letter: its badge goes back
+   to "Not reviewed" (editing removes approval). Approve it again.
+3. Press "Approve the N drafts with no warnings": a confirmation appears. Press Cancel: nothing changes.
+4. Section 6: tick the four spelling fixes.
+5. Section 8 lists: Approved drafts 1, Rejected 1, Not reviewed 8, Tidy-ups ticked 4. Press **Prepare the export**. Expect: "14 of 16 rows exported; 2 left out";
+   "1 approved, 1 rejected, 8 not reviewed, 4 without a draft"; "4 cells" of tidy-ups; two download buttons.
+6. Download both files and open them in Excel or Numbers.
+   - Catalogue: your 10 original columns exactly as uploaded (the naira amounts show as ₦585,000, and `apple` in row 3 is still `apple`); then cp_status,
+     cp_title, cp_description, cp_seo_title, cp_meta_description, cp_written_by, cp_checks, cp_tidied_brand, cp_tidied_category, cp_tidied_storage. Only the
+     row 2 product has text in cp_title. The Dell and Oppo products (rows 10 and 15) are not in the file. In row 3, cp_tidied_brand reads `Apple`.
+   - Report: the first lines are errors for rows 10 and 15 ("NOT in the exported catalogue"), then warnings (missing price rows 5 and 7, duplicates, spelling),
+     then notes (missing information, content decisions, applied tidy-ups).
+7. After the files are ready, change any decision (for example approve another draft): the "Your files are ready" box disappears, so an out-of-date file cannot be downloaded. Prepare again.
+8. Press "Edit mapping" and confirm again: drafts and decisions are cleared (they live only in the browser).
+9. Stop the API server and press Prepare the export: "Could not reach the server".

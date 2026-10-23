@@ -91,3 +91,17 @@ Scope note: near-duplicate detection, broader missing-field warnings and safe cl
 - [ ] An AI provider's key stays on the server; a daily cap and a per-request cap limit cost
 - [ ] One product failing does not lose the others; a rejected key stops the batch with a clear message
 - [ ] The screen says nothing is approved, saved or exported yet
+
+## Acceptance criteria - Phase 4 (approval, export, validation report)
+- [ ] Every written draft can be approved or rejected; undecided drafts stay "Not reviewed"
+- [ ] Editing a draft removes its approval, so what is approved is exactly what was read
+- [ ] A draft with automatic warnings needs the explicit "Approve anyway (I have checked the warnings)" action
+- [ ] Bulk approval exists only for drafts with no warnings and asks for confirmation first
+- [ ] "Prepare the export" produces a catalogue CSV and a validation report CSV; both open in Excel with the naira sign shown correctly
+- [ ] The catalogue contains the seller's original columns exactly as uploaded, followed by separate cp_ columns (status, title, description, SEO title, meta description, optional WhatsApp caption, written by, checks, and one cp_tidied_ column per field with accepted tidy-ups)
+- [ ] Generated text appears only for approved products; rejected, not-reviewed and unwritten products have blank generated columns and a status
+- [ ] Rows whose cells may be shifted are left out of the catalogue and listed as errors in the report; rows with no product name are exported as "blocked" without content
+- [ ] The report lists, row by row: structure errors, missing or invalid price, repeated SKU, possible duplicates, missing information, spelling differences, unrecognised condition wording, extra spaces, content decisions and warnings on approved text, applied tidy-ups, and cells that start with = + - or @
+- [ ] Text CatalogPilot writes is protected against spreadsheet formulas; the seller's own cells are never altered
+- [ ] The server re-checks approved text against the file's own data and refuses incomplete approved text
+- [ ] Changing any decision after preparing the export hides the prepared files so an out-of-date file cannot be downloaded

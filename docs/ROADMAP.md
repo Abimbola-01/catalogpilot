@@ -8,8 +8,8 @@ Customer outreach runs in parallel with development and does not wait for the so
 | 0 | Environment check, repo confirmation, minimal client + API foundation | Done (verified on owner's Mac) |
 | 1 | CSV upload, parse, preview, column mapping, validation (sample data). 1a upload + preview, 1b column mapping, 1c validation report | Done (verified on owner's Mac) |
 | 2 | Cleanup, missing-field warnings, duplicate candidates, safe transforms. 2a missing fields and spelling review, 2b duplicate candidates, 2c opt-in tidy-ups | Done (2a, 2b, 2c verified on owner's Mac) |
-| 3 | Editable content generator, structured output, replaceable AI provider. 3a framework + safeguards + template writer + untested-live Anthropic adapter, 3b live AI test with the owner's key | 3a built, awaiting Mac verification |
-| 4 | Review, approval, CSV export, validation report | Not started |
+| 3 | Editable content generator, structured output, replaceable AI provider. 3a framework + safeguards + template writer + untested-live Anthropic adapter, 3b live AI test with the owner's key | 3a verified on Mac; 3b (live AI test with the owner's key) not started |
+| 4 | Review, approval, CSV export, validation report | Built, awaiting Mac verification |
 | 5 | Repeatable paid-service workflow, package limits, samples, feedback | Not started |
 | 6 | Usability, reliability, secure MVP deployment | Not started |
 | 7 | Supabase persistence, accounts, brand profiles (when usage requires) | Not started |

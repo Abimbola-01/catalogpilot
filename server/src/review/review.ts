@@ -69,7 +69,13 @@ const addRow = (rows: number[], row: number, cap: number) => {
  * Quality review of the confirmed mapping. Flags only: nothing is changed, merged or corrected.
  * Rows whose length does not match the header are skipped because their cells may be shifted.
  */
-export function reviewCatalogue(doc: ParsedCsv, mapping: (FieldId | null)[]): ReviewReportResponse {
+export function reviewCatalogue(
+  doc: ParsedCsv,
+  mapping: (FieldId | null)[],
+  options: { maxRowsListed?: number; maxVariantRows?: number } = {},
+): ReviewReportResponse {
+  const rowsCap = options.maxRowsListed ?? MAX_ROWS_LISTED;
+  const variantCap = options.maxVariantRows ?? MAX_VARIANT_ROWS;
   const columnOf = (fieldId: FieldId) => mapping.indexOf(fieldId);
   const aligned = doc.rows.filter((row) => row.cells.length === doc.headers.length);
 
@@ -86,7 +92,7 @@ export function reviewCatalogue(doc: ParsedCsv, mapping: (FieldId | null)[]): Re
     for (const { rowNumber, cells } of aligned) {
       if (cells[column].trim() === "") {
         finding.count += 1;
-        addRow(finding.rows, rowNumber, MAX_ROWS_LISTED);
+        addRow(finding.rows, rowNumber, rowsCap);
       }
     }
     missing.push(finding);
@@ -105,7 +111,7 @@ export function reviewCatalogue(doc: ParsedCsv, mapping: (FieldId | null)[]): Re
       const variants = byKey.get(key) ?? new Map();
       const entry = variants.get(value) ?? { count: 0, rows: [] };
       entry.count += 1;
-      addRow(entry.rows, rowNumber, MAX_VARIANT_ROWS);
+      addRow(entry.rows, rowNumber, variantCap);
       variants.set(value, entry);
       byKey.set(key, variants);
     }
@@ -153,7 +159,7 @@ export function reviewCatalogue(doc: ParsedCsv, mapping: (FieldId | null)[]): Re
       if (value === "" || KNOWN_CONDITIONS.has(value.toLowerCase().replace(/[^a-z0-9]/g, ""))) continue;
       const entry = unknown.get(value) ?? { value, count: 0, rows: [] };
       entry.count += 1;
-      addRow(entry.rows, rowNumber, MAX_VARIANT_ROWS);
+      addRow(entry.rows, rowNumber, variantCap);
       unknown.set(value, entry);
     }
     unrecognisedConditions.push(...[...unknown.values()].sort((a, b) => b.count - a.count));
@@ -169,7 +175,7 @@ export function reviewCatalogue(doc: ParsedCsv, mapping: (FieldId | null)[]): Re
       const raw = cells[column];
       if (raw.trim() !== "" && (raw !== raw.trim() || /\s{2,}/.test(raw))) {
         finding.count += 1;
-        addRow(finding.rows, rowNumber, MAX_ROWS_LISTED);
+        addRow(finding.rows, rowNumber, rowsCap);
       }
     }
     if (finding.count > 0) whitespace.push(finding);

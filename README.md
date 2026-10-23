@@ -4,8 +4,8 @@ AI-powered e-commerce catalogue improvement tool. It helps online stores turn me
 spreadsheets into accurate, consistent, SEO-friendly and sales-ready catalogues.
 First market: Nigerian gadget retailers and online sellers.
 
-**Status: Phase 0 verified. Phase 1 in progress: Phase 2 (check, review, duplicates, tidy-up previews) verified; Phase 3a (draft content writer with fact safeguards) built.**
-No export or accounts, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
+**Status: Phase 0 verified. Phase 1 in progress: Phases 0 to 3a verified; Phase 4 (approve, export catalogue and validation report) built.**
+No accounts, saving or payments yet, accounts, database or payments yet. See `docs/PROGRESS.md` for the real status.
 
 ## Requirements
 
@@ -47,7 +47,11 @@ zsh passes them to the command and breaks it.
 
 With both dev servers running, open http://localhost:5173, click **Choose CSV file** and pick
 `sample-data/messy-gadgets.csv` (synthetic, deliberately messy; see `sample-data/README.md`). Then review the
-column mapping below the preview, confirm it, and press **Check my data** to see the data check and catalogue review. `sample-data/review-test.csv` shows the review findings and `sample-data/duplicates-test.csv` the duplicate groups. Section 6 previews optional tidy-ups and section 7 writes draft titles, descriptions and SEO text. Nothing is applied, approved or exported yet.
+column mapping below the preview, confirm it, and press **Check my data** to see the data check and catalogue review. `sample-data/review-test.csv` shows the review findings and `sample-data/duplicates-test.csv` the duplicate groups. Section 6 previews optional tidy-ups and section 7 writes draft titles, descriptions and SEO text. Section 8 exports your catalogue and a validation report.
+
+## Export
+
+After you approve or reject each draft, section 8 prepares two CSV files: your **catalogue** (your original columns exactly as uploaded, plus separate `cp_` columns for status, approved text and accepted tidy-ups) and a row-by-row **validation report**. Only approved text is exported. Decisions live in the browser only: refreshing the page or changing the column mapping clears them, so export before you close the page.
 
 ## AI writing (optional)
 

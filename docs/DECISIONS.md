@@ -173,3 +173,36 @@ first live test with the owner's real key, starting with one or two products.
 ## D31 - /api/content/check trusts the facts the browser sends back (Phase 3a)
 It is a quality check for the person's own edits, not a security boundary: sending false facts only weakens that person's own
 warnings. Nothing is stored or authorised by it.
+
+## D32 - Approval is explicit, per product, and invalidated by edits (Phase 4)
+Nothing generated is exported unless a person approved it. Any edit sets the draft back to "Not reviewed" so approved text is exactly what
+was read. A draft with automatic warnings needs "Approve anyway (I have checked the warnings)". Bulk approval exists only for drafts with
+no warnings, asks for confirmation and says the checks do not prove truth. Rejected and not-reviewed drafts export with blank generated columns.
+
+## D33 - The export never rewrites the seller's data (Phase 4)
+Original columns are exported exactly as uploaded; everything CatalogPilot adds is in clearly named `cp_` columns (status, approved text,
+checks, and one `cp_tidied_<field>` column per field with accepted tidy-ups). Rows whose cells may be shifted are left out because their
+cells cannot be placed safely; each is an error in the report. Rows with no product name are exported as "blocked" without content.
+The file is always comma-separated (even if the upload used semicolons) and fully quoted where needed; blank rows are not kept.
+
+## D34 - Spreadsheet formula protection (Phase 4)
+Cells starting with = + - @ tab or CR can be run as formulas when a CSV is opened in Excel or Sheets. Text CatalogPilot writes (generated
+columns, tidied columns, the report) gets a leading apostrophe in that case. The seller's own cells are never altered (that would
+silently change data); those that look risky (except plain negative numbers) are listed in the report as "Excel safety" warnings.
+
+## D35 - UTF-8 with a byte-order mark and CRLF line ends (Phase 4)
+Excel on older Macs and Windows misreads UTF-8 CSV without a mark and shows the naira sign as garbage. Both files start with the mark.
+The same files read correctly in Python's separate CSV reader (checked), Numbers and Google Sheets.
+
+## D36 - The server re-checks and derives the facts itself (Phase 4)
+At export the server rebuilds each approved row's facts from the file and re-runs the safeguards, so `cp_checks` and the report reflect
+the file's own data, not facts sent by the browser. Approved text that is incomplete, and reviews for rows that cannot have content,
+are refused with 400. Warnings remaining on approved text are exported (the person approved knowingly) and listed in the report.
+
+## D37 - The export request is JSON with its own size limit (Phase 4)
+It must carry the file plus approved text, so it has a 16 MB parser mounted before the app-wide 100 KB one. A test confirms every other
+route still stops at 100 KB.
+
+## D38 - Decisions live in the browser only (Phase 4)
+Drafts, approvals and tidy choices are React state in the page. Refreshing or changing the mapping clears them. That is acceptable for a
+single working session with the owner present; saved projects come with Supabase persistence in Phase 7, driven by real usage.

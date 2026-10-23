@@ -3,9 +3,17 @@ import type { FieldId } from "../../../server/src/mapping/types";
 import type { TidyPreviewResponse, TidySuggestResponse } from "../../../server/src/tidy/types";
 import { previewTidyUps, suggestTidyUps } from "../api";
 
+export interface TidyChoice {
+  spaces: ReadonlySet<string>;
+  spelling: ReadonlySet<string>;
+}
+
 interface Props {
   csvText: string;
   mapping: (FieldId | null)[];
+  /** The ticked boxes live in the parent so the export can use them. */
+  choice: TidyChoice;
+  onChange: (next: TidyChoice) => void;
 }
 
 type SuggestLoad = { kind: "loading" } | { kind: "error"; message: string } | { kind: "ready"; data: TidySuggestResponse };
@@ -18,10 +26,9 @@ export type PreviewState =
 const SHOWN_CHANGES = 50;
 const KIND_LABELS = { spaces: "Extra spaces", spelling: "Matching spelling" } as const;
 
-export default function TidyPanel({ csvText, mapping }: Props) {
+export default function TidyPanel({ csvText, mapping, choice, onChange }: Props) {
+  const { spaces, spelling } = choice;
   const [load, setLoad] = useState<SuggestLoad>({ kind: "loading" });
-  const [spaces, setSpaces] = useState<ReadonlySet<string>>(new Set());
-  const [spelling, setSpelling] = useState<ReadonlySet<string>>(new Set());
   const [preview, setPreview] = useState<PreviewState>({ kind: "idle" });
 
   useEffect(() => {
@@ -82,8 +89,8 @@ export default function TidyPanel({ csvText, mapping }: Props) {
       spaces={spaces}
       spelling={spelling}
       preview={preview}
-      onToggleSpaces={(fieldId) => setSpaces((current) => toggle(current, fieldId))}
-      onToggleSpelling={(id) => setSpelling((current) => toggle(current, id))}
+      onToggleSpaces={(fieldId) => onChange({ spaces: toggle(spaces, fieldId), spelling })}
+      onToggleSpelling={(id) => onChange({ spaces, spelling: toggle(spelling, id) })}
     />
   );
 }

@@ -41,7 +41,8 @@ export function createTemplateProvider(): ContentProvider {
       if (warranty) facts.push(`Warranty: ${warranty}.`);
       if (category) facts.push(`Category: ${category}.`);
 
-      const metaFacts = [condition && `${condition}.`, warranty && `Warranty: ${warranty}.`].filter(Boolean).join(" ");
+      // the condition is already in the title, so it is not repeated here
+      const metaFacts = warranty ? `Warranty: ${warranty}.` : "";
 
       return {
         title,

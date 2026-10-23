@@ -31,3 +31,9 @@ processed by a third-party AI provider. The provider's own data-retention terms 
 ## Production build
 `npm run build` produces `server/dist` (run with `npm run start -w server`) and `client/dist` (static files).
 Production hosting should use a currently supported Node LTS version (the project requires Node 20.19 or newer).
+
+
+## Export size and memory
+`POST /api/export` accepts up to a 16 MB JSON body (the 2 MB file, which grows when escaped, plus approved text for up to 5,000 products). All
+other routes accept 100 KB of JSON. Nothing is stored on the server; the files are built in memory and returned. Decisions live in the browser
+only, so refreshing the page loses them until saved projects arrive in Phase 7.

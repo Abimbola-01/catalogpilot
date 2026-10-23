@@ -1,19 +1,27 @@
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import type { ContentField, ContentFlag, ContentItem, GeneratedContent, ProviderInfo } from "../../../server/src/content/types";
+import type { ReviewStatus } from "../../../server/src/export/types";
 import type { FieldId } from "../../../server/src/mapping/types";
 import { checkContent, generateContent } from "../api";
 
 interface Props {
   csvText: string;
   mapping: (FieldId | null)[];
+  /** Drafts and decisions live in the parent so the export can use them. */
+  drafts: Draft[];
+  setDrafts: Dispatch<SetStateAction<Draft[]>>;
 }
 
-/** One product's draft. `edited` stays null until a person changes something, so the original draft is never lost. */
+/** One product's draft and the person's decision. `edited` stays null until a person changes something. */
 export interface Draft {
   item: ContentItem;
   edited: GeneratedContent | null;
   flags: ContentFlag[];
   checking: boolean;
+  /** Nothing is exported until a person approves it. Editing a draft sets this back to "pending". */
+  status: ReviewStatus;
+  /** Who wrote the original draft, for example "Template draft (no AI)". */
+  writtenBy: string;
 }
 
 const FIELD_LABELS: Record<ContentField, string> = {
@@ -37,11 +45,10 @@ const FACT_LABELS: { key: keyof ContentItem["facts"]; label: string }[] = [
   { key: "reference", label: "SKU" },
 ];
 
-export default function ContentPanel({ csvText, mapping }: Props) {
+export default function ContentPanel({ csvText, mapping, drafts, setDrafts }: Props) {
   const [provider, setProvider] = useState<ProviderInfo | null>(null);
   const [total, setTotal] = useState(0);
   const [maxPerRequest, setMaxPerRequest] = useState(10);
-  const [drafts, setDrafts] = useState<Draft[]>([]);
   const [whatsapp, setWhatsapp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,7 +63,14 @@ export default function ContentPanel({ csvText, mapping }: Props) {
       setMaxPerRequest(response.maxPerRequest);
       setDrafts((current) => [
         ...current,
-        ...response.items.map((item) => ({ item, edited: null, flags: item.flags, checking: false })),
+        ...response.items.map((item) => ({
+          item,
+          edited: null,
+          flags: item.flags,
+          checking: false,
+          status: "pending" as ReviewStatus,
+          writtenBy: response.provider.label,
+        })),
       ]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
@@ -69,9 +83,10 @@ export default function ContentPanel({ csvText, mapping }: Props) {
     setDrafts((current) => current.map((draft) => (draft.item.row === row ? change(draft) : draft)));
 
   function edit(row: number, field: ContentField, value: string) {
+    // Any edit removes an earlier approval: what is approved must be exactly what was read.
     updateDraft(row, (draft) => {
       const base = draft.edited ?? draft.item.content;
-      return base ? { ...draft, edited: { ...base, [field]: value } } : draft;
+      return base ? { ...draft, edited: { ...base, [field]: value }, status: "pending" } : draft;
     });
   }
 
@@ -88,18 +103,31 @@ export default function ContentPanel({ csvText, mapping }: Props) {
   }
 
   const reset = (draft: Draft) =>
-    updateDraft(draft.item.row, (current) => ({ ...current, edited: null, flags: current.item.flags }));
+    updateDraft(draft.item.row, (current) => ({ ...current, edited: null, flags: current.item.flags, status: "pending" }));
+
+  const setStatus = (row: number, status: ReviewStatus) => updateDraft(row, (current) => ({ ...current, status }));
+
+  const approvable = drafts.filter((draft) => draft.item.content && draft.flags.length === 0 && draft.status === "pending");
+  function approveAllClean() {
+    const ok = window.confirm(
+      `Approve ${approvable.length} drafts that have no automatic warnings? Only do this after you have read them: the checks do not prove the text is true.`,
+    );
+    if (!ok) return;
+    const rows = new Set(approvable.map((draft) => draft.item.row));
+    setDrafts((current) => current.map((draft) => (rows.has(draft.item.row) ? { ...draft, status: "approved" } : draft)));
+  }
 
   const remaining = Math.max(0, total - drafts.length);
   const batch = Math.min(maxPerRequest, drafts.length === 0 ? maxPerRequest : remaining);
+  const approvedCount = drafts.filter((draft) => draft.status === "approved").length;
 
   return (
     <section className="mt-10">
       <h2 className="text-lg font-semibold">7. Product content (drafts)</h2>
       <p className="mt-1 text-sm text-slate-600">
         Suggested titles, descriptions and SEO text for each product. Your own data is shown beside each draft so you can
-        compare. Drafts are only suggestions: edit them, and read every line before using it. Nothing is approved, saved or
-        exported yet.
+        compare. Edit a draft if you like, then <strong>approve or reject it</strong>. Only approved text is exported, and
+        editing an approved draft removes its approval.
       </p>
 
       {provider && (
@@ -134,10 +162,20 @@ export default function ContentPanel({ csvText, mapping }: Props) {
         </label>
         {total > 0 && (
           <span className="text-sm text-slate-600">
-            {drafts.length} of {total} products written
+            {drafts.length} of {total} products written &middot; {approvedCount} approved
           </span>
         )}
       </div>
+
+      {approvable.length > 0 && (
+        <button
+          type="button"
+          onClick={approveAllClean}
+          className="mt-3 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-100"
+        >
+          Approve the {approvable.length} drafts with no warnings (after you have read them)
+        </button>
+      )}
 
       {error && (
         <p role="alert" className="mt-3 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
@@ -154,6 +192,7 @@ export default function ContentPanel({ csvText, mapping }: Props) {
             onEdit={(field, value) => edit(draft.item.row, field, value)}
             onBlur={() => draft.edited && recheck(draft)}
             onReset={() => reset(draft)}
+            onStatus={(status) => setStatus(draft.item.row, status)}
           />
         ))}
       </div>
@@ -167,15 +206,23 @@ interface CardProps {
   onEdit: (field: ContentField, value: string) => void;
   onBlur: () => void;
   onReset: () => void;
+  onStatus: (status: ReviewStatus) => void;
 }
 
-/** One product: the seller's own data on the left, the editable suggestion and its checks on the right. */
-export function ContentCard({ draft, provider, onEdit, onBlur, onReset }: CardProps) {
+const STATUS_BADGES: Record<ReviewStatus, { text: string; style: string }> = {
+  pending: { text: "Not reviewed", style: "bg-slate-100 text-slate-700" },
+  approved: { text: "Approved", style: "bg-green-100 text-green-800" },
+  rejected: { text: "Rejected", style: "bg-red-100 text-red-800" },
+};
+
+/** One product: the seller's own data on the left, the editable suggestion, its checks and the decision on the right. */
+export function ContentCard({ draft, provider, onEdit, onBlur, onReset, onStatus }: CardProps) {
   const { item } = draft;
   const content = draft.edited ?? item.content;
   const fields = (Object.keys(FIELD_LABELS) as ContentField[]).filter(
     (field) => field !== "whatsappCaption" || (content && content.whatsappCaption !== ""),
   );
+  const badge = STATUS_BADGES[draft.status];
 
   return (
     <article className="rounded-lg border border-slate-300 bg-white">
@@ -183,14 +230,17 @@ export function ContentCard({ draft, provider, onEdit, onBlur, onReset }: CardPr
         <span>
           <span className="text-slate-500">Row {item.row}</span> &middot; <span className="font-medium">{item.facts.productName}</span>
         </span>
-        {draft.edited && (
-          <span className="flex items-center gap-2">
-            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">Edited by you</span>
-            <button type="button" onClick={onReset} className="text-xs text-slate-600 underline">
-              Reset to the original draft
-            </button>
-          </span>
-        )}
+        <span className="flex items-center gap-2">
+          {content && <span className={`rounded px-1.5 py-0.5 text-xs ${badge.style}`}>{badge.text}</span>}
+          {draft.edited && (
+            <>
+              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">Edited by you</span>
+              <button type="button" onClick={onReset} className="text-xs text-slate-600 underline">
+                Reset to the original draft
+              </button>
+            </>
+          )}
+        </span>
       </header>
 
       <div className="grid gap-4 p-3 md:grid-cols-2">
@@ -255,6 +305,32 @@ export function ContentCard({ draft, provider, onEdit, onBlur, onReset }: CardPr
                   </ul>
                 </div>
               )}
+
+              <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
+                {draft.status === "approved" ? (
+                  <button type="button" onClick={() => onStatus("pending")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-100">
+                    Undo approval
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onStatus("approved")}
+                    disabled={draft.checking}
+                    className="rounded-lg bg-green-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                  >
+                    {draft.flags.length > 0 ? "Approve anyway (I have checked the warnings)" : "Approve"}
+                  </button>
+                )}
+                {draft.status === "rejected" ? (
+                  <button type="button" onClick={() => onStatus("pending")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-100">
+                    Undo rejection
+                  </button>
+                ) : (
+                  <button type="button" onClick={() => onStatus("rejected")} className="rounded-lg border border-red-300 bg-white px-3 py-1.5 text-sm text-red-800 hover:bg-red-50">
+                    Reject
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>

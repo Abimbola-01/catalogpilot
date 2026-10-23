@@ -112,15 +112,27 @@ export function suggestTidyUps(doc: ParsedCsv, mapping: (FieldId | null)[]): Tid
   return { rowsChecked: aligned.length, rowsSkipped: doc.rows.length - aligned.length, spaces, spelling };
 }
 
+export interface TidyEdit {
+  row: number;
+  fieldId: FieldId;
+  /** 0-based column index in the file. */
+  column: number;
+  header: string;
+  /** Full original and new text (never shortened). */
+  before: string;
+  after: string;
+  kinds: TidyKind[];
+}
+
 /**
- * Shows exactly what the chosen tidy-ups would change. The original file is never modified: this only
- * describes before and after, so the person can see every change first.
+ * Works out every change the chosen tidy-ups would make, with full values. The file itself is never modified.
+ * Used by the preview (which shortens and caps for display) and by the export (which needs the full text).
  */
-export function previewTidyUps(
+export function computeTidyEdits(
   doc: ParsedCsv,
   mapping: (FieldId | null)[],
   choices: { spaces: string[]; spelling: string[] },
-): TidyPreviewResponse {
+): TidyEdit[] {
   const { column, aligned, groups } = buildPlan(doc, mapping);
 
   for (const field of choices.spaces) {
@@ -134,10 +146,7 @@ export function previewTidyUps(
   }
   const spaceFields = new Set(choices.spaces);
 
-  const changes: TidyChange[] = [];
-  let changedCells = 0;
-  const changedRows = new Set<number>();
-
+  const edits: TidyEdit[] = [];
   for (const { rowNumber, cells } of aligned) {
     for (const fieldId of TIDY_FIELDS) {
       const col = column(fieldId);
@@ -160,15 +169,29 @@ export function previewTidyUps(
         kinds.push("spelling");
       }
 
-      if (value !== raw) {
-        changedCells += 1;
-        changedRows.add(rowNumber);
-        if (changes.length < MAX_CHANGES_RETURNED) {
-          changes.push({ row: rowNumber, fieldId, header: doc.headers[col], before: shorten(raw), after: shorten(value), kinds });
-        }
-      }
+      if (value !== raw) edits.push({ row: rowNumber, fieldId, column: col, header: doc.headers[col], before: raw, after: value, kinds });
     }
   }
+  return edits;
+}
 
-  return { changedCells, changedRows: changedRows.size, changes };
+/** Shows exactly what the chosen tidy-ups would change, shortened and capped for display. */
+export function previewTidyUps(
+  doc: ParsedCsv,
+  mapping: (FieldId | null)[],
+  choices: { spaces: string[]; spelling: string[] },
+): TidyPreviewResponse {
+  const edits = computeTidyEdits(doc, mapping, choices);
+  return {
+    changedCells: edits.length,
+    changedRows: new Set(edits.map((edit) => edit.row)).size,
+    changes: edits.slice(0, MAX_CHANGES_RETURNED).map((edit) => ({
+      row: edit.row,
+      fieldId: edit.fieldId,
+      header: edit.header,
+      before: shorten(edit.before),
+      after: shorten(edit.after),
+      kinds: edit.kinds,
+    })),
+  };
 }

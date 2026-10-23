@@ -21,6 +21,7 @@ The proxy means no CORS setup is needed in development.
 - `src/duplicates/` - possible-duplicate grouping
 - `src/tidy/` - safe tidy-up suggestions and preview
 - `src/text/` - shared text helpers (`clean`, `variantKey`)
+- `src/export/` - catalogue and report builder, CSV text helpers
 - `src/content/` - provider interface, template and Anthropic providers, safeguards, redaction, AI config, daily limit
 
 ## CSV preview flow (Phase 1a)
@@ -82,7 +83,22 @@ via `fetch`, JSON answer validated with Zod, key from `ANTHROPIC_API_KEY`, 30 s 
 `aiConfig.ts` validates the AI settings at startup and builds the provider; `DailyLimit` caps AI-written products per UTC day.
 Adding another provider means one new file implementing `ContentProvider` and one line in `createProvider`.
 
-Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`, `DuplicatePanel` with the pure `DuplicateReportView`, `TidyPanel` with the pure `TidyView`, `ContentPanel` with the pure `ContentCard`.
+## Review and export flow (Phase 4)
+The browser keeps the person's decisions in memory (tidy choices in `MappingPanel`, drafts with their approve/reject status in
+`ContentPanel`'s parent state; both reset when the mapping changes). `POST /api/export` takes one JSON body: the original CSV text,
+the mapping, the tidy choices and the reviews (row, status, and for approved rows the exact approved text and who wrote it). It has
+its own 16 MB JSON parser and is mounted before the app-wide 100 KB one. The server re-parses the file, re-validates the mapping,
+rejects reviews for rows that cannot have content or approved text that is incomplete, then `export/buildExport.ts`:
+1. leaves out rows with shifted cells (they appear in the report as errors),
+2. writes the original columns unchanged, then `cp_status`, `cp_title`, `cp_description`, `cp_seo_title`, `cp_meta_description`,
+   optional `cp_whatsapp_caption`, `cp_written_by`, `cp_checks` (the safeguards re-run against the row's own data) and one
+   `cp_tidied_<field>` column for each field with accepted tidy-ups (full values from `computeTidyEdits`, never the shortened preview),
+3. neutralises formulas (`neutralizeFormula`) in everything CatalogPilot writes, and flags the seller's own risky cells in the report,
+4. builds the report by combining the uncapped validation, review and duplicate results with the content decisions and applied
+   tidy-ups, sorted error, warning, note.
+Both files are returned as text with a UTF-8 byte-order mark and CRLF line ends; the browser saves them with a Blob. Nothing is stored.
+
+Client components: `UploadPanel` (file choice, client-side pre-checks, results) and `PreviewTable`, `MappingPanel`, `ValidationPanel`, `ReviewPanel` (fetching) with the pure `ReviewReportView`, `DuplicatePanel` with the pure `DuplicateReportView`, `TidyPanel` with the pure `TidyView`, `ContentPanel` with the pure `ContentCard` (approve/reject), `ExportPanel` with the pure `ExportView`.
 
 ## Planned (not built)
 CSV pipeline -> validation -> cleanup -> AI adapter (server-side, swappable) -> review -> export.

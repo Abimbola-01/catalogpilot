@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import type { CsvPreviewRow } from "../../../server/src/csv/types";
 import type { FieldId, MappingSuggestResponse } from "../../../server/src/mapping/types";
 import { suggestMapping } from "../api";
-import ContentPanel from "./ContentPanel";
+import ContentPanel, { type Draft } from "./ContentPanel";
 import DuplicatePanel from "./DuplicatePanel";
+import ExportPanel from "./ExportPanel";
 import PreviewTable from "./PreviewTable";
 import ReviewPanel from "./ReviewPanel";
-import TidyPanel from "./TidyPanel";
+import TidyPanel, { type TidyChoice } from "./TidyPanel";
 import ValidationPanel from "./ValidationPanel";
 
 interface Props {
@@ -34,6 +35,13 @@ export default function MappingPanel({ headers, rows, csvText }: Props) {
   const [assignment, setAssignment] = useState<(FieldId | null)[]>([]);
   const [confirmed, setConfirmed] = useState(false);
   const [checking, setChecking] = useState(false);
+  // Decisions made in the later steps live here so the export can use them. They reset whenever the mapping changes.
+  const [tidy, setTidy] = useState<TidyChoice>({ spaces: new Set(), spelling: new Set() });
+  const [drafts, setDrafts] = useState<Draft[]>([]);
+  const resetDecisions = () => {
+    setTidy({ spaces: new Set(), spelling: new Set() });
+    setDrafts([]);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -73,6 +81,7 @@ export default function MappingPanel({ headers, rows, csvText }: Props) {
     const fieldId = value === "" ? null : (value as FieldId);
     setConfirmed(false);
     setChecking(false);
+    resetDecisions();
     setAssignment((current) =>
       current.map((existing, index) => {
         if (index === columnIndex) return fieldId;
@@ -116,6 +125,7 @@ export default function MappingPanel({ headers, rows, csvText }: Props) {
             onClick={() => {
               setConfirmed(false);
               setChecking(false);
+              resetDecisions();
             }}
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100"
           >
@@ -127,8 +137,9 @@ export default function MappingPanel({ headers, rows, csvText }: Props) {
             <ValidationPanel csvText={csvText} mapping={assignment} />
             <ReviewPanel csvText={csvText} mapping={assignment} />
             <DuplicatePanel csvText={csvText} mapping={assignment} />
-            <TidyPanel csvText={csvText} mapping={assignment} />
-            <ContentPanel csvText={csvText} mapping={assignment} />
+            <TidyPanel csvText={csvText} mapping={assignment} choice={tidy} onChange={setTidy} />
+            <ContentPanel csvText={csvText} mapping={assignment} drafts={drafts} setDrafts={setDrafts} />
+            <ExportPanel csvText={csvText} mapping={assignment} tidy={tidy} drafts={drafts} />
           </>
         )}
       </section>

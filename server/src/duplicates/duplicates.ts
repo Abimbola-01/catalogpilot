@@ -58,7 +58,13 @@ const isSubset = (small: Set<string>, big: Set<string>) => [...small].every((tok
  * Reports only: nothing is merged, deleted or corrected, and no row is called "the right one".
  * Rows with shifted cells or no product name are skipped.
  */
-export function findDuplicateCandidates(doc: ParsedCsv, mapping: (FieldId | null)[]): DuplicateReportResponse {
+export function findDuplicateCandidates(
+  doc: ParsedCsv,
+  mapping: (FieldId | null)[],
+  options: { maxGroups?: number; maxRowsPerGroup?: number } = {},
+): DuplicateReportResponse {
+  const maxGroups = options.maxGroups ?? MAX_GROUPS_RETURNED;
+  const maxRowsPerGroup = options.maxRowsPerGroup ?? MAX_ROWS_PER_GROUP;
   const column = (field: FieldId) => mapping.indexOf(field);
   const nameCol = column("productName");
   const skuCol = column("sku");
@@ -208,7 +214,7 @@ export function findDuplicateCandidates(doc: ParsedCsv, mapping: (FieldId | null
   const allGroups = [...clusters.values()].map((cluster) => {
     const members = [...cluster.members].sort((p, q) => items[p].rowNumber - items[q].rowNumber);
     const rank = Math.min(...cluster.edges.map((edge) => edge.rank));
-    const rows: DuplicateRow[] = members.slice(0, MAX_ROWS_PER_GROUP).map((index) => {
+    const rows: DuplicateRow[] = members.slice(0, maxRowsPerGroup).map((index) => {
       const item = items[index];
       const values: Partial<Record<FieldId, string>> = {};
       for (const field of DISPLAY_FIELDS) {
@@ -233,7 +239,7 @@ export function findDuplicateCandidates(doc: ParsedCsv, mapping: (FieldId | null
     rowsSkipped: doc.rows.length - items.length,
     groupCount: allGroups.length,
     rowsInGroups: allGroups.reduce((sum, entry) => sum + entry.group.totalRows, 0),
-    groups: allGroups.slice(0, MAX_GROUPS_RETURNED).map((entry) => entry.group),
+    groups: allGroups.slice(0, maxGroups).map((entry) => entry.group),
     incomplete,
     comparedFields,
   };

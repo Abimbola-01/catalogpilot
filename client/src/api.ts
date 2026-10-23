@@ -3,6 +3,7 @@ import type { CsvPreviewResponse } from "../../server/src/csv/types";
 import type { ApiError } from "../../server/src/csv/types";
 import type { ContentCheckResponse, ContentGenerateResponse, GeneratedContent, SourceFacts } from "../../server/src/content/types";
 import type { DuplicateReportResponse } from "../../server/src/duplicates/types";
+import type { ExportRequest, ExportResponse } from "../../server/src/export/types";
 import type { FieldId, MappingSuggestResponse } from "../../server/src/mapping/types";
 import type { TidyPreviewResponse, TidySuggestResponse } from "../../server/src/tidy/types";
 import type { ReviewReportResponse } from "../../server/src/review/types";
@@ -113,5 +114,14 @@ export function checkContent(facts: SourceFacts, content: GeneratedContent): Pro
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ facts, content }),
+  });
+}
+
+/** Builds the catalogue file and validation report from the person's decisions. Nothing is stored. */
+export function exportCatalogue(request: ExportRequest): Promise<ExportResponse> {
+  return requestJson<ExportResponse>("/api/export", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
   });
 }
