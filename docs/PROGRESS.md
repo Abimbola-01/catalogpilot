@@ -120,7 +120,7 @@ an invented claim is flagged; incomplete approvals and a review of a shifted row
 the browser bundle. NOT verified: the screens and the downloads in a real browser, and opening the files in the owner's Excel/Numbers.
 Known limits: decisions live only in the browser (refresh loses them); the file is always comma-separated; blank rows are dropped.
 
-## Phase 5 - paid-service workflow: BUILT, awaiting verification on the owner's Mac
+## Phase 5 - paid-service workflow: code and documents VERIFIED on the owner's Mac; timed dry run, outreach and Excel/Numbers check still open
 Code part (delivered earlier in catalogpilot-phase5.zip; the owner has not yet reported applying it or running `npm test`):
 - Delivery note: `POST /api/export` also returns `deliveryNote`, a ready-to-send customer message built only from the export summary, with optional
   customer, sender, package and feedback-link fields; the export screen has the four inputs, a read-only box and a Copy button.
@@ -148,6 +148,10 @@ added; `new-job.sh` was run in a temporary Git repo (bad name, no name, success,
 so the package-name change and the 230 earlier tests are unconfirmed here. NOT verified: everything on the owner's Mac, the export screen in a browser,
 opening exports in Excel or Numbers, and any real timing. The demonstration report's numbers were copied by hand from `sample-output/` and are not
 checked by a test.
+Verified by the owner on the Mac (2026-11-19 session): `npm test` 236 passed in 26 files, `npm run typecheck` and `npm run build` clean, committed and pushed
+as 581252d; in the browser the export screen's package hint reads "for example Nigeria Catalogue Cleanup, up to 100 products" and the delivery note and
+Copy button work. The stray ~/catalogpilot clone has a clean tree and is only behind origin (no unpushed work); not deleted. NOT yet verified: both
+exported CSVs opening in Excel, Numbers or Google Sheets.
 Still to do for Phase 5: the owner applies and checks this delivery, does the TIMED DRY RUN (`docs/demo/README.md`), and fills `[NG_TURNAROUND]` and
 `[INTL_TURNAROUND]` in `docs/PACKAGES.md` from measured time. Until Phase 3b, text is hand-edited from template drafts, and that time must be priced in.
 
@@ -159,8 +163,7 @@ Still to do for Phase 5: the owner applies and checks this delivery, does the TI
 - None.
 
 ## Next step
-1. Owner applies the Phase 5 zip, runs `npm test`, `npm run typecheck`, `npm run build`, checks `git log --oneline -5` and `git -C ~/catalogpilot status`, then commits.
-2. Owner appends the three files in `docs/_append/` to README, PRODUCT_SPEC and DECISIONS (commands in the delivery message), then deletes `docs/_append/`.
-3. Owner does the timed dry run on the sample file and reports the minutes per step.
-4. Outreach in parallel (no code needed): about 5 personalised messages per working day, free 10-product samples (`docs/OUTREACH_PLAN.md`).
-5. Phase 3b when the owner has a key, a provider spending limit and a USD-capable card: live AI test on 1 or 2 products.
+1. Owner opens both exported CSVs in Excel, Numbers or Google Sheets and reports what they see.
+2. Owner does the timed dry run on the sample file and reports the minutes per step.
+3. Outreach in parallel (no code needed): about 5 personalised messages per working day, free 10-product samples (`docs/OUTREACH_PLAN.md`).
+4. Phase 3b when the owner has a key, a provider spending limit and a USD-capable card: live AI test on 1 or 2 products.
