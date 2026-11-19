@@ -25,6 +25,14 @@ const bodySchema = z.object({
       }),
     )
     .max(CSV_LIMITS.maxRows),
+  note: z
+    .object({
+      customerName: z.string().max(100).optional(),
+      senderName: z.string().max(100).optional(),
+      packageName: z.string().max(100).optional(),
+      feedbackLink: z.string().max(300).optional(),
+    })
+    .optional(),
 });
 
 // The only route with a large JSON body (the file plus approved text), so it has its own parser.
@@ -35,7 +43,7 @@ exportRouter.post("/export", express.json({ limit: "16mb" }), (req, res) => {
     res.status(400).json({ error: "invalid_request", message: "The export request could not be read." });
     return;
   }
-  const { csv, mapping, tidy, reviews } = parsed.data;
+  const { csv, mapping, tidy, reviews, note } = parsed.data;
 
   if (Buffer.byteLength(csv, "utf8") > CSV_LIMITS.maxBytes) {
     res.status(413).json({ error: "payload_too_large", message: "The file is too large." });
@@ -54,7 +62,7 @@ exportRouter.post("/export", express.json({ limit: "16mb" }), (req, res) => {
       res.status(400).json({ error: "invalid_mapping", message: check.message });
       return;
     }
-    res.json(buildExport(doc, parsedMapping.value, { tidy, reviews }));
+    res.json(buildExport(doc, parsedMapping.value, { tidy, reviews, note }));
   } catch (err) {
     if (sendCsvLimitError(err, res)) return;
     if (err instanceof ExportInputError || err instanceof TidyChoiceError) {

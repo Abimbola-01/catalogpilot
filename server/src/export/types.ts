@@ -19,6 +19,8 @@ export interface ExportRequest {
   mapping: (string | null)[];
   tidy: { spaces: string[]; spelling: string[] };
   reviews: ExportReview[];
+  /** Optional wording for the delivery note. Used only to build the note; never stored. */
+  note?: { customerName?: string; senderName?: string; packageName?: string; feedbackLink?: string };
 }
 
 export interface ExportSummary {
@@ -34,6 +36,10 @@ export interface ExportSummary {
   /** Exported rows that have no draft at all. */
   noDraft: number;
   approvedWithWarnings: number;
+  /** Groups of rows that might be the same product (see the report). */
+  duplicateGroups: number;
+  /** Exported products whose price is blank. */
+  missingPrices: number;
   tidiedCells: number;
   reportErrors: number;
   reportWarnings: number;
@@ -47,4 +53,6 @@ export interface ExportResponse {
   reportCsv: string;
   catalogueFileName: string;
   reportFileName: string;
+  /** A ready-to-send message for the customer, built only from the numbers in the summary. */
+  deliveryNote: string;
 }

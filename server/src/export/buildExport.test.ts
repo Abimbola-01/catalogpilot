@@ -40,8 +40,15 @@ describe("buildExport: messy-gadgets.csv", async () => {
   it("summarises what was exported, excluded and decided", () => {
     expect(result.summary).toMatchObject({
       totalRows: 16, exportedRows: 14, excludedRows: 2, blockedRows: 0,
-      approved: 1, rejected: 1, pending: 1, noDraft: 11, approvedWithWarnings: 0, tidiedCells: 4, reportErrors: 2,
+      approved: 1, rejected: 1, pending: 1, noDraft: 11, approvedWithWarnings: 0, duplicateGroups: 3, missingPrices: 2, tidiedCells: 4, reportErrors: 2,
     });
+  });
+
+  it("includes a delivery note built from the same numbers", () => {
+    expect(result.deliveryNote).toContain("Products checked: 16. In the catalogue file: 14. Left out: 2");
+    expect(result.deliveryNote).toContain("New text approved for 1 product. The other 13 have no new text in this file.");
+    expect(result.deliveryNote).toContain("Products with no price: 2.");
+    expect(result.deliveryNote).toContain("Hello there,");
   });
 
   it("starts both files with a byte-order mark so Excel shows the naira sign", () => {

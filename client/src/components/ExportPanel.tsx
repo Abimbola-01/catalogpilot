@@ -39,8 +39,17 @@ export function countDrafts(drafts: Draft[]) {
   };
 }
 
+export interface NoteInputs {
+  customerName: string;
+  senderName: string;
+  packageName: string;
+  feedbackLink: string;
+}
+
 export default function ExportPanel({ csvText, mapping, tidy, drafts }: Props) {
   const [state, setState] = useState<ExportState>({ kind: "idle" });
+  const [note, setNote] = useState<NoteInputs>({ customerName: "", senderName: "", packageName: "", feedbackLink: "" });
+  const [copied, setCopied] = useState(false);
 
   // A prepared export describes the decisions at that moment, so any later change makes it out of date.
   const stamp = JSON.stringify([
@@ -52,12 +61,23 @@ export default function ExportPanel({ csvText, mapping, tidy, drafts }: Props) {
     setState({ kind: "idle" });
   }, [stamp]);
 
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setCopied(false); // the message is in a text box, so it can still be selected and copied by hand
+    }
+  }
+
   async function prepare() {
     setState({ kind: "working" });
+    setCopied(false);
     const request: ExportRequest = {
       csv: csvText,
       mapping: mapping.map((field) => field ?? null),
       tidy: { spaces: [...tidy.spaces], spelling: [...tidy.spelling] },
+      note,
       reviews: drafts
         .filter((draft) => draft.item.content)
         .map((draft) => ({
@@ -81,6 +101,10 @@ export default function ExportPanel({ csvText, mapping, tidy, drafts }: Props) {
       state={state}
       onPrepare={prepare}
       onDownload={download}
+      note={note}
+      onNoteChange={(field, value) => setNote((current) => ({ ...current, [field]: value }))}
+      onCopy={copy}
+      copied={copied}
     />
   );
 }
@@ -91,10 +115,14 @@ interface ViewProps {
   state: ExportState;
   onPrepare: () => void;
   onDownload: (fileName: string, text: string) => void;
+  note: NoteInputs;
+  onNoteChange: (field: keyof NoteInputs, value: string) => void;
+  onCopy: (text: string) => void;
+  copied: boolean;
 }
 
 /** Pure display of the export step (no fetching or saving), so it can be rendered and checked on its own. */
-export function ExportView({ counts, tidyChoices, state, onPrepare, onDownload }: ViewProps) {
+export function ExportView({ counts, tidyChoices, state, onPrepare, onDownload, note, onNoteChange, onCopy, copied }: ViewProps) {
   return (
     <section className="mt-10">
       <h2 className="text-lg font-semibold">8. Review and export</h2>
@@ -123,6 +151,34 @@ export function ExportView({ counts, tidyChoices, state, onPrepare, onDownload }
           Nothing is approved yet, so the catalogue will contain your original data and the status columns, but no generated text.
         </p>
       )}
+
+      <fieldset className="mt-4 rounded-lg border border-slate-300 bg-white px-3 py-3">
+        <legend className="px-1 text-sm font-medium">Message to your customer (optional)</legend>
+        <p className="text-xs text-slate-500">
+          These only fill in the delivery message. Change them, then press &ldquo;Prepare the export&rdquo; again to update it.
+        </p>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {(
+            [
+              ["customerName", "Customer or store name"],
+              ["senderName", "Your name"],
+              ["packageName", "Package (for example Nigeria Catalogue Cleanup, up to 100 products)"],
+              ["feedbackLink", "Feedback form link (optional)"],
+            ] as const
+          ).map(([field, label]) => (
+            <label key={field} className="block text-xs">
+              {label}
+              <input
+                type="text"
+                value={note[field]}
+                maxLength={field === "feedbackLink" ? 300 : 100}
+                onChange={(event) => onNoteChange(field, event.target.value)}
+                className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1 text-sm"
+              />
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <button
         type="button"
@@ -181,6 +237,20 @@ export function ExportView({ counts, tidyChoices, state, onPrepare, onDownload }
               Download the validation report (CSV)
             </button>
           </div>
+          <h3 className="mt-4 text-sm font-medium text-green-900">Message for your customer</h3>
+          <textarea
+            readOnly
+            value={state.result.deliveryNote}
+            rows={16}
+            className="mt-1 w-full rounded-md border border-green-300 bg-white px-2 py-1 text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => onCopy(state.result.deliveryNote)}
+            className="mt-2 rounded-lg border border-green-700 bg-white px-3 py-1.5 text-sm font-medium text-green-800 hover:bg-green-100"
+          >
+            {copied ? "Copied" : "Copy the message"}
+          </button>
           <p className="mt-3 text-xs text-green-900">
             Both files open in Excel with symbols such as the naira sign shown correctly. Generated columns are protected against
             spreadsheet formulas; your own cells are exported exactly as you wrote them, and any that start with = + - or @ are

@@ -7,7 +7,7 @@ npm run typecheck   # server and client
 npm run build       # server and client
 ```
 
-Current tests (216):
+Current tests (230):
 - `health.test.ts` (5): health ok, no `x-powered-by`, JSON 404, config defaults, invalid PORT
 - `csv/parseCsv.test.ts` (14): exact cell preservation, BOM, quoted commas/newlines, semicolon and CRLF files,
   blank rows keep spreadsheet numbering, empty/duplicate headers, wrong row lengths, encoding warning,
@@ -178,3 +178,20 @@ Upload `sample-data/messy-gadgets.csv`, confirm the mapping, press **Check my da
 7. After the files are ready, change any decision (for example approve another draft): the "Your files are ready" box disappears, so an out-of-date file cannot be downloaded. Prepare again.
 8. Press "Edit mapping" and confirm again: drafts and decisions are cleared (they live only in the browser).
 9. Stop the API server and press Prepare the export: "Could not reach the server".
+
+## Automated tests added in Phase 5 (also run by `npm test`)
+- `server/src/export/deliveryNote.test.ts`: delivery note contents and one-line sanitising.
+- `server/src/sample/generateSample.test.ts`: committed `sample-output/` matches the generator (run `npm run sample` if it fails).
+- `server/src/repo.test.ts`: `.gitignore` keeps `.env`, `node_modules/` and `customer-jobs/` out of Git.
+- `server/src/privacyGuard.test.ts`: demos, fixtures and docs contain no emails (except example domains) or Nigerian mobile numbers; tracker templates are headers only; templates contain no prices.
+Expected total: 230 plus the 6 in `privacyGuard.test.ts` = 236 (the 230 is a sandbox figure from before this delivery; report your real number).
+If `privacyGuard.test.ts` fails, the message names the file and the text it matched. Remove the personal detail or replace it with an example.com address.
+
+## Manual (Phase 5: service workflow)
+1. `cd ~/Projects/catalogpilot`, `pwd` (must print /Users/apple/Projects/catalogpilot), then `npm run sample` and `git status`: nothing under `sample-output/` should show as changed except `delivery-note.txt` if you have not yet committed the package-name change.
+2. Run `npm run new-job -- dry-run ng`. Expect "Created customer-jobs/<today>-dry-run". `git status` must NOT list `customer-jobs/`.
+3. Run the same command again: expect "That job folder already exists".
+4. Run `npm run new-job -- "Bad Name"`: expect the lowercase-letters message.
+5. Start the app, upload `sample-data/messy-gadgets.csv`, go through to Export, fill the four note fields; the package hint should read "for example Nigeria Catalogue Cleanup, up to 100 products". Copy the note and check it.
+6. Open both exported CSV files in Excel, Numbers or Google Sheets: naira signs and symbols display correctly and columns line up.
+7. Read `docs/demo/DEMO_REPORT.md` next to `sample-output/BEFORE_AFTER.md`: the counts must agree.

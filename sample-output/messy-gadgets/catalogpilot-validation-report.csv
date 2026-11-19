@@ -1,0 +1,38 @@
+﻿Severity,Area,Row,Column,Problem,Value in your file
+error,Structure,10,,"Row 10 has 11 values but the header has 10 columns, so its cells may be shifted. Its contents were not checked. This row is NOT in the exported catalogue.",
+error,Structure,15,,"Row 15 has 7 values but the header has 10 columns, so its cells may be shifted. Its contents were not checked. This row is NOT in the exported catalogue.",
+warning,Price,5,Price (NGN),Price is missing.,
+warning,Price,7,Price (NGN),Price is missing.,
+warning,Possible duplicate,2,Product Name,Possible duplicate of row 3 (Same title).,iphone 13 128gb black
+warning,Possible duplicate,3,Product Name,Possible duplicate of row 2 (Same title).,IPHONE 13 128GB BLACK
+warning,Possible duplicate,8,Product Name,Possible duplicate of row 9 (Same title).,HP 15s Laptop i5 8GB 512GB SSD
+warning,Possible duplicate,9,Product Name,Possible duplicate of row 8 (Same title).,HP 15s Laptop i5 8GB 512GB SSD
+warning,Missing information,16,Condition,Condition is blank.,
+warning,Spelling,3,Brand,"Written differently from the most used spelling ""Apple"" (3 times). Not changed unless you chose the tidy-up.",apple
+warning,Spelling,3,Category,"Written differently from the most used spelling ""Phones"" (5 times). Not changed unless you chose the tidy-up.",phones
+warning,Spelling,3,Condition,"Written differently from the most used spelling ""UK used"" (2 times). Not changed unless you chose the tidy-up.",uk used
+warning,Spelling,3,Storage,"Written differently from the most used spelling ""128GB"" (3 times). Not changed unless you chose the tidy-up.",128gb
+warning,Spelling,5,Brand,"Written differently from the most used spelling ""Samsung"" (2 times). Not changed unless you chose the tidy-up.",SAMSUNG
+warning,Spelling,17,Condition,"Written differently from the most used spelling ""Brand new"" (6 times). Not changed unless you chose the tidy-up.",brand new
+info,Possible duplicate,4,Product Name,Possible duplicate of row 5 (Similar titles). Conditions differ: “Brand new” and “new”.,Samsung Galaxy A14 4/64GB
+info,Possible duplicate,5,Product Name,Possible duplicate of row 4 (Similar titles). Conditions differ: “Brand new” and “new”.,Samsung galaxy a14 64gb
+info,Missing information,3,Description,Description is blank.,
+info,Missing information,5,Warranty,Warranty is blank.,
+info,Missing information,5,Description,Description is blank.,
+info,Missing information,8,Warranty,Warranty is blank.,
+info,Missing information,9,Warranty,Warranty is blank.,
+info,Missing information,9,Description,Description is blank.,
+info,Missing information,11,Storage,Storage is blank.,
+info,Missing information,12,Storage,Storage is blank.,
+info,Missing information,12,Warranty,Warranty is blank.,
+info,Missing information,13,Storage,Storage is blank.,
+info,Missing information,16,Storage,Storage is blank.,
+info,Missing information,16,Description,Description is blank.,
+info,Missing information,17,Description,Description is blank.,
+info,Content,3,cp_title,"Draft was rejected, so no generated text is exported for this product.",
+info,Content,5,cp_title,"Draft was written but not approved yet, so no generated text is exported for this product.",
+info,Content,9,cp_title,"Draft was rejected, so no generated text is exported for this product.",
+info,Tidy-up applied,3,Brand,"You chose this tidy-up. The new value is in the ""cp_tidied_brand"" column; your original column is unchanged.",apple -> Apple
+info,Tidy-up applied,3,Category,"You chose this tidy-up. The new value is in the ""cp_tidied_category"" column; your original column is unchanged.",phones -> Phones
+info,Tidy-up applied,3,Storage,"You chose this tidy-up. The new value is in the ""cp_tidied_storage"" column; your original column is unchanged.",128gb -> 128GB
+info,Tidy-up applied,5,Brand,"You chose this tidy-up. The new value is in the ""cp_tidied_brand"" column; your original column is unchanged.",SAMSUNG -> Samsung

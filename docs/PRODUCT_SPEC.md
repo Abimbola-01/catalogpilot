@@ -105,3 +105,24 @@ Scope note: near-duplicate detection, broader missing-field warnings and safe cl
 - [ ] Text CatalogPilot writes is protected against spreadsheet formulas; the seller's own cells are never altered
 - [ ] The server re-checks approved text against the file's own data and refuses incomplete approved text
 - [ ] Changing any decision after preparing the export hides the prepared files so an out-of-date file cannot be downloaded
+
+## Phase 5: manual paid-service workflow
+
+**Users:** the operator (Abimbola) delivering paid clean-ups by hand; small online sellers (first Nigerian gadget retailers, then international small stores) who send a product CSV.
+
+**Problem:** messy catalogues (inconsistent titles, missing details, duplicates) that sellers do not have time to fix.
+
+**Offers (test prices, not proven):** Nigeria Catalogue Cleanup, up to 100 products, 50,000 to 100,000 naira; International Catalogue Cleanup, up to 200 products, $149 to $249. Settings live in `docs/PACKAGES.md`.
+
+**Acceptance criteria:**
+1. Package limits, prices, turnaround, revision policy, inputs and exclusions are defined in one file and the message templates contain no hard-coded prices.
+2. An intake checklist (customer) and an internal checklist (processing, quality check, delivery) exist.
+3. A job can be run end to end: receive a CSV, process, review and approve, export both CSV files and the delivery note, deliver by hand, record feedback.
+4. A fictional sample project, sample deliverable and demonstration report exist; no real customer data is in demos, fixtures or documents (guarded by a test).
+5. A prospect tracker, job tracker, evidence log and per-job time log exist as templates; real data stays in the git-ignored `customer-jobs/` folder.
+6. An outreach plan with personalised templates and follow-up steps exists for both markets.
+7. A willingness-to-pay test defines the evidence levels, the price test cells and rules for adjusting prices.
+8. Nothing in the service promises ranking, traffic or sales, and no AI claim is made before Phase 3b is verified.
+9. Measured minutes per product from a timed dry run replace the placeholders for turnaround and price floor.
+
+**Out of scope for Phase 5:** billing, live website, automated checkout, subscriptions, accounts.

@@ -8,6 +8,7 @@ import { reviewCatalogue } from "../review/review";
 import { computeTidyEdits, TIDY_FIELDS } from "../tidy/tidy";
 import { validateCatalogue } from "../validation/validate";
 import { neutralizeFormula, toCsvText } from "./csvText";
+import { buildDeliveryNote, type NoteOptions } from "./deliveryNote";
 import type { ExportReview, ExportResponse, ExportSummary } from "./types";
 
 export class ExportInputError extends Error {
@@ -52,7 +53,7 @@ function uniqueName(wanted: string, taken: Set<string>): string {
 export function buildExport(
   doc: ParsedCsv,
   mapping: (FieldId | null)[],
-  input: { tidy: { spaces: string[]; spelling: string[] }; reviews: ExportReview[] },
+  input: { tidy: { spaces: string[]; spelling: string[] }; reviews: ExportReview[]; note?: NoteOptions },
 ): ExportResponse & { summary: ExportSummary } {
   const column = (field: FieldId) => mapping.indexOf(field);
   const headerOf = (field: FieldId) => (column(field) === -1 ? "" : doc.headers[column(field)]);
@@ -242,11 +243,16 @@ export function buildExport(
     pending: counts.pending,
     noDraft: counts.noDraft,
     approvedWithWarnings: counts.approvedWithWarnings,
+    duplicateGroups: duplicates.groups.length,
+    missingPrices: validation.byCode.find((entry) => entry.code === "price_missing")?.count ?? 0,
     tidiedCells: edits.length,
     reportErrors: lines.filter((line) => line.severity === "error").length,
     reportWarnings: lines.filter((line) => line.severity === "warning").length,
     reportNotes: lines.filter((line) => line.severity === "info").length,
   };
 
-  return { summary, catalogueCsv, reportCsv, catalogueFileName: "catalogpilot-catalogue.csv", reportFileName: "catalogpilot-validation-report.csv" };
+  const catalogueFileName = "catalogpilot-catalogue.csv";
+  const reportFileName = "catalogpilot-validation-report.csv";
+  const deliveryNote = buildDeliveryNote(summary, { catalogue: catalogueFileName, report: reportFileName }, input.note);
+  return { summary, catalogueCsv, reportCsv, catalogueFileName, reportFileName, deliveryNote };
 }

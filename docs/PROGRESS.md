@@ -109,7 +109,7 @@ rejected and shown as a clear 502 without leaking the key; no provider or key co
 NOT verified: a successful AI answer (needs the owner's key, Phase 3b), the screen in a real browser. Several of my own tests failed
 first because of test mistakes (a shared "Brand new" sample text, a wrong expected string); the code was right each time.
 
-## Phase 4 - approval, export and validation report: BUILT, awaiting verification on the owner's Mac
+## Phase 4 - approval, export and validation report: VERIFIED (the owner confirmed it works; the test output and screenshots were not pasted)
 Scope: approve/reject per draft (edits remove approval), tidy choices and drafts lifted into one place, `POST /api/export`, catalogue CSV with
 original columns untouched plus cp_ columns, row-by-row validation report CSV, formula protection, UTF-8 BOM, export screen.
 Verified in the assistant's sandbox (Node 24.21.0, npm 11.21.0): 216 tests pass (the async-describe tests were confirmed to run and a wrong
@@ -120,6 +120,37 @@ an invented claim is flagged; incomplete approvals and a review of a shifted row
 the browser bundle. NOT verified: the screens and the downloads in a real browser, and opening the files in the owner's Excel/Numbers.
 Known limits: decisions live only in the browser (refresh loses them); the file is always comma-separated; blank rows are dropped.
 
+## Phase 5 - paid-service workflow: BUILT, awaiting verification on the owner's Mac
+Code part (delivered earlier in catalogpilot-phase5.zip; the owner has not yet reported applying it or running `npm test`):
+- Delivery note: `POST /api/export` also returns `deliveryNote`, a ready-to-send customer message built only from the export summary, with optional
+  customer, sender, package and feedback-link fields; the export screen has the four inputs, a read-only box and a Copy button.
+- Sample deliverable: `npm run sample` runs the REAL export code on the synthetic `sample-data/messy-gadgets.csv` and writes `sample-output/`; a test fails
+  if the committed files drift from what the code produces.
+- `customer-jobs/` is git-ignored and a test guards it.
+
+Service-delivery part (documents, templates and a helper script; written in the assistant's sandbox):
+- Two test offers, set in ONE file, `docs/PACKAGES.md`: Nigeria Catalogue Cleanup (up to 100 products, test price range 50,000 to 100,000 naira) and
+  International Catalogue Cleanup (up to 200 products, test price range $149 to $249). These are test prices, not proven market prices.
+- `docs/SERVICE_PLAYBOOK.md` (what is and is not sold, before-you-sell checklist, workflow and statuses, runbook with a blank "measured minutes" column,
+  writing standard, delivery QA, learning rules, metrics, limits of the tool), `docs/PRICING_TEST.md` (evidence levels, price test cells, price floor,
+  adjustment rules), `docs/OUTREACH_PLAN.md`, `docs/templates/` (outreach, intake checklist, internal job checklist, quote and simple terms, delivery and
+  follow-up messages, feedback form, header-only trackers for prospects, jobs, evidence and a per-job time log), `docs/demo/` (demonstration report and
+  sample-project guide).
+- `scripts/new-job.sh` (`npm run new-job -- <short-name> ng|intl`) creates a private job folder and tracker files inside `customer-jobs/` and refuses to run
+  if Git does not ignore that folder.
+- `server/src/privacyGuard.test.ts` (6 tests): no emails except example domains, no Nigerian mobile numbers, tracker templates are headers only, no prices
+  in the templates, the service documents exist.
+- The sample deliverable's package name was changed from "Starter (up to 50 products)" to "Nigeria Catalogue Cleanup (up to 100 products)" in
+  `generateSample.ts` and `sample-output/messy-gadgets/delivery-note.txt`, and the export-screen hint text was updated to match.
+Sandbox checks actually run: the new `privacyGuard.test.ts` ran alone and passed (6 of 6), and was shown to fail when a fake email and phone number were
+added; `new-job.sh` was run in a temporary Git repo (bad name, no name, success, duplicate folder and unignored-folder cases behaved as intended, and
+`git status` showed nothing from `customer-jobs/`). NOT run in the sandbox: the full test suite, typecheck and build (the full repository was not in the zip),
+so the package-name change and the 230 earlier tests are unconfirmed here. NOT verified: everything on the owner's Mac, the export screen in a browser,
+opening exports in Excel or Numbers, and any real timing. The demonstration report's numbers were copied by hand from `sample-output/` and are not
+checked by a test.
+Still to do for Phase 5: the owner applies and checks this delivery, does the TIMED DRY RUN (`docs/demo/README.md`), and fills `[NG_TURNAROUND]` and
+`[INTL_TURNAROUND]` in `docs/PACKAGES.md` from measured time. Until Phase 3b, text is hand-edited from template drafts, and that time must be priced in.
+
 ## Lessons
 - Do not paste `# comments` after commands in zsh; they break the command.
 - Initial Node 18 assumption was wrong for this machine (see DECISIONS D1).
@@ -128,8 +159,8 @@ Known limits: decisions live only in the browser (refresh loses them); the file 
 - None.
 
 ## Next step
-1. Owner applies the Phase 4 zip, runs the checks and manual steps in docs/TESTING.md (including opening both files in Excel or Numbers), then commits.
-2. Phase 5: repeatable paid-service workflow (package limits, sample results, manual delivery steps, feedback collection) and a customer-ready sample.
-3. Phase 3b (when the owner has a key and a spending limit): live AI test starting with 1 or 2 products.
-3. Alongside: outreach to Nigerian gadget sellers (no code needed).
-3. In parallel: begin customer outreach to Nigerian gadget sellers (no code needed).
+1. Owner applies the Phase 5 zip, runs `npm test`, `npm run typecheck`, `npm run build`, checks `git log --oneline -5` and `git -C ~/catalogpilot status`, then commits.
+2. Owner appends the three files in `docs/_append/` to README, PRODUCT_SPEC and DECISIONS (commands in the delivery message), then deletes `docs/_append/`.
+3. Owner does the timed dry run on the sample file and reports the minutes per step.
+4. Outreach in parallel (no code needed): about 5 personalised messages per working day, free 10-product samples (`docs/OUTREACH_PLAN.md`).
+5. Phase 3b when the owner has a key, a provider spending limit and a USD-capable card: live AI test on 1 or 2 products.

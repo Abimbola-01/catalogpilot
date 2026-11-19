@@ -17,3 +17,6 @@ npm-debug.log*
 
 # OS / editor noise
 .DS_Store
+
+# Real customer files: never commit these
+customer-jobs/

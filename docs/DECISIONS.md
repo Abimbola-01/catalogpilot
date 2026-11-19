@@ -206,3 +206,23 @@ route still stops at 100 KB.
 ## D38 - Decisions live in the browser only (Phase 4)
 Drafts, approvals and tidy choices are React state in the page. Refreshing or changing the mapping clears them. That is acceptable for a
 single working session with the owner present; saved projects come with Supabase persistence in Phase 7, driven by real usage.
+
+## Phase 5 decisions (renumber to follow the existing list if you prefer)
+
+**D-P5-1 Service-first, manual delivery.** Run paid clean-ups by hand with the tool. No billing system, website checkout or subscriptions until willingness to pay is shown. Reversible: nothing is built that depends on it.
+
+**D-P5-2 Two test offers, one settings file.** Nigeria (up to 100 products, 50,000 to 100,000 naira) and International (up to 200 products, $149 to $249). These are test prices, not market prices. All numbers live in `docs/PACKAGES.md`; templates use placeholders, enforced by a test. The package name in the delivery note stays free text, so no code change is needed to rename a package.
+
+**D-P5-3 One quote price per customer, rotated test cells.** Never quote a range. Rotate 50,000 / 75,000 / 100,000 naira and $149 / $199 / $249 by quote order, not by guessing wealth. Do not change prices on fewer than 5 quotes per package. Only money received counts as proof of willingness to pay.
+
+**D-P5-4 Payment before final files.** Test terms: 50% deposit before work and the balance before final files (Nigeria); full or 50% deposit before final files (international). Collection method for international clients must be confirmed before quoting. Revisit if it blocks every sale.
+
+**D-P5-5 Free sample limited to 10 products, once per business**, on the customer's own products, so proof is on their data. Real customer files are never used as demo or test data.
+
+**D-P5-6 Real records stay out of Git.** Real prospects, jobs, evidence and customer files live in the git-ignored `customer-jobs/` tree. `docs/templates/` holds header-only templates. A test (`privacyGuard.test.ts`) scans demos, fixtures and docs for emails and Nigerian mobile numbers. `scripts/new-job.sh` refuses to run if `customer-jobs/` is not ignored.
+
+**D-P5-7 Honest tool description.** Until Phase 3b is run and read line by line, drafts are template-written and hand-edited; do not describe the service as AI-written. No customer file is sent to an AI provider without written agreement.
+
+**D-P5-8 Turnaround and price floor come from measurement.** `[NG_TURNAROUND]` and `[INTL_TURNAROUND]` stay blank until the timed dry run and the first real jobs give minutes per product. Hand-editing time before Phase 3b is priced in.
+
+**D-P5-9 Employer conflict.** Remzy Consult data, accounts and contacts are not used for this service, and prospects who are direct competitors of the employer are not approached until the employment terms are checked.

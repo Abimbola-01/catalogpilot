@@ -44,6 +44,16 @@ describe("POST /api/export", () => {
     expect(res.body.catalogueCsv).toContain("cp_tidied_brand");
   });
 
+  it("builds the delivery note from the optional names and link", async () => {
+    const res = await request(app).post("/api/export").send(body({ note: { customerName: "Ada\nStores", senderName: "Abimbola", packageName: "Starter", feedbackLink: "https://example.com/f" } }));
+    expect(res.status).toBe(200);
+    expect(res.body.deliveryNote).toContain("Hello Ada Stores,");
+    expect(res.body.deliveryNote).toContain("Package: Starter.");
+    expect(res.body.deliveryNote).toContain("https://example.com/f");
+    expect(res.body.deliveryNote).toContain("Abimbola");
+    expect((await request(app).post("/api/export").send(body())).body.deliveryNote).toContain("Hello there,");
+  });
+
   it("rejects unreadable bodies, bad mappings and bad decisions with 400", async () => {
     const bad = [
       {},
@@ -57,6 +67,8 @@ describe("POST /api/export", () => {
       body({ reviews: [{ row: 2, status: "maybe" }] }),
       body({ tidy: { spaces: ["price"], spelling: [] } }),
       body({ tidy: { spaces: [], spelling: ["brand.9"] } }),
+      body({ note: { customerName: "x".repeat(101) } }),
+      body({ note: { feedbackLink: "x".repeat(301) } }),
     ];
     for (const payload of bad) {
       const res = await request(app).post("/api/export").send(payload);

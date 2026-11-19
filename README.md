@@ -77,3 +77,17 @@ catalogpilot/
 
 `docs/PRODUCT_SPEC.md`, `docs/ROADMAP.md`, `docs/PROGRESS.md`, `docs/ARCHITECTURE.md`,
 `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/DECISIONS.md`
+
+## Selling the service by hand (Phase 5)
+
+CatalogPilot is first used as a paid, manual catalogue clean-up service. There is no website checkout, billing or subscription.
+
+- Packages, limits and test prices: `docs/PACKAGES.md` (the one place to change them).
+- How to run a job: `docs/SERVICE_PLAYBOOK.md`. Messages, checklists and trackers: `docs/templates/`.
+- Outreach: `docs/OUTREACH_PLAN.md`. Willingness-to-pay test: `docs/PRICING_TEST.md`.
+- Demo for prospects (fictional data only): `sample-output/` and `docs/demo/DEMO_REPORT.md`.
+
+Commands (from the repository root):
+
+- `npm run sample` regenerates `sample-output/` from the fictional sample file.
+- `npm run new-job -- <short-name> ng` (or `intl`) creates a private job folder under `customer-jobs/`, which Git ignores. Never commit customer files.

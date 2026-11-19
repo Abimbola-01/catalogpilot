@@ -1,0 +1,25 @@
+Hello Example Store,
+
+Your catalogue clean-up is ready. There are two files:
+
+1. catalogpilot-catalogue.csv - your catalogue. Your original columns are exactly as you sent them. Everything I added is in separate columns that start with "cp_". The "cp_written_by" column says who wrote each approved text.
+2. catalogpilot-validation-report.csv - a row-by-row list of what I found, with the most important items first.
+
+Summary
+- Products checked: 16. In the catalogue file: 14. Left out: 2, because their cells looked shifted and I could not place them safely. They are listed in the report so you can fix them and send them again.
+- New text approved for 11 products. The other 3 have no new text in this file.
+- Tidy-ups applied: 4 cells, in separate "cp_tidied_" columns. Your own columns were not changed.
+- In the report: 2 errors, 13 warnings, 22 notes.
+- Products with no price: 2.
+- Groups of rows that might be the same product: 3. Please decide which to keep; I did not remove anything.
+
+Please check
+- Prices, stock, warranty, condition and delivery details are yours. I do not change them, so please confirm them before you upload anything to your store.
+- Start with the rows marked "error" in the report.
+
+Package: Nigeria Catalogue Cleanup (up to 100 products).
+
+If you have two minutes, I would value your feedback: https://example.com/feedback
+
+Thank you,
+[Your name]
