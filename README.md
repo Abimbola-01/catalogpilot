@@ -1,27 +1,31 @@
 # CatalogPilot
 
-**AI-powered e-commerce catalogue improvement platform.**
+CatalogPilot is an AI-powered e-commerce catalogue improvement tool. It aims to help online retailers turn messy product spreadsheets into accurate, consistent, SEO-friendly product catalogues.
 
-CatalogPilot helps online retailers transform messy product spreadsheets into accurate, consistent, SEO-friendly and sales-ready product catalogues.
+**Initial market:** Nigerian gadget retailers and online sellers.
 
-## Initial target market
-Nigerian gadget retailers and online sellers.
+## Status
 
-## Technology Stack
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Node.js
-- Express
-- Supabase
-- Zod
+Phase 0 (inspection and planning). There is no application code yet, so there is nothing to install or run.
 
-## Development Status
-Currently in Phase 0: Environment and Repository Inspection.
+## Planned stack
 
-## Project Goal
-Build a commercially viable catalogue improvement platform, validate it with real sellers and develop a sustainable SaaS business.
+React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Supabase, Papa Parse, Zod and Vitest.
 
-## Development Approach
-The project is being developed in independently tested phases, with documented progress, GitHub version control and public development updates.
+## Principles
+
+- Original catalogue data is preserved.
+- Product facts are never invented. Missing or contradictory details are flagged.
+- AI suggestions are kept separate from original data.
+- A person approves everything before export.
+
+## Documentation
+
+- [Product spec](docs/PRODUCT_SPEC.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Progress](docs/PROGRESS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Testing](docs/TESTING.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Decisions](docs/DECISIONS.md)
+- [Handover](docs/HANDOVER.md)

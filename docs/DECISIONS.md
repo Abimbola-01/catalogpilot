@@ -1,0 +1,14 @@
+# Decisions
+
+| # | Decision | Reason | Status |
+|---|---|---|---|
+| 1 | Restart from Phase 0 | Owner's choice | Decided |
+| 2 | Use Node 24 | Already runs on this Mac. Risk: official support needs macOS 13.5+ | Proposed |
+| 3 | main stays stable; one branch per phase | Easy to review and undo | Proposed |
+| 4 | Hosted Supabase, no local Docker | Keeps the laptop setup light | Proposed |
+
+## Risks
+- macOS 12 no longer gets Apple security updates.
+- VS Code is deprecating macOS 12; updates are expected to stop.
+- If Node 24 misbehaves, fall back to Node 22, which reaches end of life on 30 April 2027.
+- The repository is public: no customer data, keys or private business files.
