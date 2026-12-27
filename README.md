@@ -6,7 +6,7 @@ CatalogPilot is an AI-powered e-commerce catalogue improvement tool. It aims to 
 
 ## Status
 
-Phase 1 (project foundation): verified locally.
+Phase 1 (project foundation): complete.
 
 ## Run locally
 

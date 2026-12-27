@@ -22,5 +22,5 @@
 ### Tests
 No application code, so no tests were run.
 
-## Phase 1: verified on the owner's Mac, awaiting commit approval (2026-12-27)
+## Phase 1: approved (2026-12-27)
 Foundation built on branch phase-1-setup. Results in TESTING.md.
