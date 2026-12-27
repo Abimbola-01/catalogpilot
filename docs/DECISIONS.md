@@ -3,9 +3,11 @@
 | # | Decision | Reason | Status |
 |---|---|---|---|
 | 1 | Restart from Phase 0 | Owner's choice | Decided |
-| 2 | Use Node 24 | Already runs on this Mac. Risk: official support needs macOS 13.5+ | Proposed |
-| 3 | main stays stable; one branch per phase | Easy to review and undo | Proposed |
-| 4 | Hosted Supabase, no local Docker | Keeps the laptop setup light | Proposed |
+| 2 | Use Node 24 | Already runs on this Mac. Risk: official support needs macOS 13.5+ | Decided |
+| 3 | main stays stable; one branch per phase | Easy to review and undo | Decided |
+| 4 | Hosted Supabase, no local Docker | Keeps the laptop setup light | Decided |
+| 5 | TypeScript 6, not 7 | 7 ships a native compiler not checked on macOS 12 | Proposed |
+| 6 | No router or CORS package | Not needed yet | Proposed |
 
 ## Risks
 - macOS 12 no longer gets Apple security updates.

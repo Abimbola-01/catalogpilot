@@ -1,6 +1,6 @@
 # Progress
 
-## Phase 0: awaiting owner approval (2026-12-27)
+## Phase 0: approved (2026-12-27)
 
 ### Environment (from the owner's terminal output)
 | Item | Result |
@@ -21,3 +21,6 @@
 
 ### Tests
 No application code, so no tests were run.
+
+## Phase 1: verified on the owner's Mac, awaiting commit approval (2026-12-27)
+Foundation built on branch phase-1-setup. Results in TESTING.md.

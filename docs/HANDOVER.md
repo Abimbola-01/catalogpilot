@@ -1,42 +1,27 @@
 # Handover
 
 ## Project
-CatalogPilot turns messy product spreadsheets into accurate, consistent, SEO-friendly catalogues. Initial market: Nigerian gadget retailers and online sellers. Service first; first milestone $1,000 gross revenue.
+CatalogPilot turns messy product spreadsheets into accurate, consistent catalogues for Nigerian gadget sellers. Service first; milestone $1,000 gross revenue.
 
 ## State
-- Phase 0: approved by the owner on 2026-12-27. Confirm the commit and push with `git log`.
-- Completed before Phase 0: nothing in this repository (restarted from scratch).
-- Repository: https://github.com/Abimbola-01/catalogpilot (public), branch main
-- Local path: ~/Projects/catalogpilot
-- Structure: README.md, .gitignore, docs/
+- Phase 0 approved. Phase 1 built and verified on the Mac. Check `git log` for commit status.
+- Repository: https://github.com/Abimbola-01/catalogpilot, local ~/Projects/catalogpilot, branch phase-1-setup (from main f2cc290)
+- Environment: MacBook Air 2017, macOS 12.7.6, Node 24, npm 11. Optional `PORT` variable (see .env.example; .env is not loaded automatically).
 
-## Environment
-MacBook Air 2017 (Intel, 8 GB), macOS 12.7.6, Node v24.18.0 (nvm), npm 11.16.0, Git 2.54.0, VS Code in Downloads. No environment variables yet.
+## Built
+Workspaces client, server, shared. Layout with Workspace/About navigation and empty workspace; `/api/health`; validation and error handling. No CSV, database or AI.
 
-## Built so far
-Documentation only. No dependencies, features or application code.
+## Versions
+React 19.3, Vite 8, Tailwind 4, Express 5, Zod 4, Vitest 5, TypeScript 6. Exact versions in package-lock.json.
 
-## Decisions
-Node 24 (official support needs macOS 13.5+; fall back to Node 22 if it fails). One branch per phase, main stays stable. Hosted Supabase, no local Docker. See DECISIONS.md.
+## Files
+Added: .nvmrc, .env.example, package.json, package-lock.json, tsconfig.base.json, client/, server/, shared/. Updated: README.md and docs/.
 
-## Files changed in Phase 0
-README.md updated; .gitignore added; docs/ added (PRODUCT_SPEC, ROADMAP, PROGRESS, ARCHITECTURE, TESTING, DEPLOYMENT, DECISIONS, HANDOVER).
+## Tests and limits
+See TESTING.md and ARCHITECTURE.md. No known bugs.
 
-## Tests
-No test commands exist yet and no tests have been run. `git push --dry-run origin main` returned "Everything up-to-date".
-
-## Bugs and limitations
-No code, so no known bugs. macOS 12 is out of Apple support; VS Code updates for it are expected to stop.
-
-## Next: Phase 1 (only after the owner says to start)
-1. Read this file and check it against the repository, branch and working tree.
-2. Create branch phase-1-setup.
-3. Add .nvmrc and npm workspaces.
-4. Create client (Vite, React, TypeScript, Tailwind) and server (Express, TypeScript).
-5. Add a health-check route with a test, and one client test.
-6. Mark Phase 0 approved in PROGRESS.md and decisions 2 to 4 as decided.
-
-Done when install, tests, typecheck and build pass on the owner's Mac and the page shows the server's health status.
+## Next: Phase 2 (only after Phase 1 approval)
+CSV upload, column mapping and validation. Preserve original data; flag missing or ambiguous values; no AI yet.
 
 ## Do not change
 Qorvi projects, ~/Projects/catalogpilot-old, Git history. No commit, push or X post without approval.

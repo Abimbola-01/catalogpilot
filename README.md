@@ -6,9 +6,19 @@ CatalogPilot is an AI-powered e-commerce catalogue improvement tool. It aims to 
 
 ## Status
 
-Phase 0 (inspection and planning). There is no application code yet, so there is nothing to install or run.
+Phase 1 (project foundation): verified locally.
 
-## Planned stack
+## Run locally
+
+Needs Node 24 (`nvm use`). From the project folder:
+
+    npm ci
+    npm run dev:server   # Terminal window 1
+    npm run dev:client   # Terminal window 2, then open http://localhost:5173
+
+Checks: `npm run typecheck`, `npm test`, `npm run build`.
+
+## Stack
 
 React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Supabase, Papa Parse, Zod and Vitest.
 
