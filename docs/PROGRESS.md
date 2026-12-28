@@ -25,5 +25,8 @@ No application code, so no tests were run.
 ## Phase 1: approved (2026-12-27)
 Foundation built on branch phase-1-setup. Results in TESTING.md.
 
-## Phase 2: built, awaiting owner verification (2026-12-28)
+## Phase 2: verified and merged into main (2026-12-28)
 CSV/TSV upload, parsing, preview, column mapping and validation on branch phase-2-csv. Results in TESTING.md. Verified on the owner's Mac (2026-12-28).
+
+## Phase 3: verified and approved (2026-12-28)
+Missing information, quality rules, duplicate candidates, approvable cleanup with undo, quality report. Fixed the extra-column label mismatch from Phase 2. Results in TESTING.md.

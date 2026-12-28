@@ -13,19 +13,8 @@ test("rejects a column that does not exist", () => {
   expect(validateMapping(catalogue, { name: 9 }).some((i) => i.level === "error")).toBe(true);
 });
 
-test("reports missing and unusual values with row numbers", () => {
-  const issues = validateMapping(catalogue, { name: 0, price: 1, url: 2 });
-  expect(issues.every((i) => i.level === "warning")).toBe(true);
-  expect(issues.find((i) => i.message.startsWith("Product name is empty"))!.rows).toEqual([3]);
-  expect(issues.find((i) => i.message.startsWith("Price is not"))!.rows).toEqual([3]);
-  expect(issues.find((i) => i.message.startsWith("Price is empty"))!.rows).toEqual([4]);
-  expect(issues.find((i) => i.message.startsWith("Product URL is not"))!.rows).toEqual([3]);
-});
-
-test("warns about a column used twice and a missing currency", () => {
-  const text = messages({ name: 0, brand: 0, price: 1 }).join(" ");
-  expect(text).toContain("Product name and Brand");
-  expect(text).toContain("No currency");
+test("warns about a column used twice", () => {
+  expect(messages({ name: 0, brand: 0 }).join(" ")).toContain("Product name and Brand");
 });
 
 test("does not change the catalogue", () => {

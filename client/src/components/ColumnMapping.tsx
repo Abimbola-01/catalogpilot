@@ -53,13 +53,12 @@ export function ColumnMapping({ catalogue, mapping, onChange }: {
 
       <div className="mt-4" aria-live="polite">
         <h3 className="font-semibold">
-          {hasErrors ? "Mapping is not complete" : `Mapping is complete, ${issues.length} item(s) to review`}
+          {hasErrors ? "Mapping is not complete" : "Mapping is complete"}
         </h3>
         <ul className="mt-2 space-y-1 text-sm">
           {issues.map((issue) => (
             <li key={issue.message} className={issue.level === "error" ? "text-red-700" : ""}>
               {issue.message}
-              {issue.rows && ` Rows: ${issue.rows.slice(0, 10).join(", ")}${issue.rows.length > 10 ? "…" : ""}`}
             </li>
           ))}
         </ul>

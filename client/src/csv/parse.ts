@@ -125,6 +125,7 @@ export async function readCatalogue(file: File, delimiter = ""): Promise<Catalog
 }
 
 export function columnLabel(headers: string[], index: number): string {
+  if (index >= headers.length) return `Extra column ${index + 1}`;
   const name = headers[index]?.trim();
   if (!name) return `Column ${index + 1} (no name)`;
   const repeated = headers.indexOf(headers[index]!) !== headers.lastIndexOf(headers[index]!);

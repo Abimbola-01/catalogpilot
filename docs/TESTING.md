@@ -35,3 +35,17 @@ Upload `samples/messy-catalogue.csv`. Expect 5 rows, 8 columns and 5 parsing war
 - `npm ci` (0 vulnerabilities), typecheck and build: passed. Tests: 38 passed (35 client, 3 server).
 - Chrome: drag from Finder, sample warnings, mapping checks, About and back, and image rejection confirmed by the owner.
 - Safari not tested.
+
+## Phase 3 results (2026-12-28, Linux container, Node 22.24.0, not the owner's Mac)
+- Typecheck and build: passed. `npm audit`: 0 vulnerabilities.
+- Tests: 51 passed (48 client, 3 server). Three old row-check tests in `mapping.test.ts` became one; row checks are tested in `quality/`.
+- Chromium at 390 px: sample report correct, no sideways page scroll, no page errors. 5,000 rows: report in under 1 s, approving 25 changes under 0.3 s.
+- Not checked: macOS 12, Node 24, Safari, wide desktop layout.
+
+## Phase 3 results on the owner's Mac (2026-12-28, macOS 12.7.6, Node 24.18.0)
+- First run: `npm ci` (0 vulnerabilities), typecheck, 51 tests and build passed, but React reported a duplicate key in two component tests.
+- Cause: Preview and QualityReport shared a key. Fixed, with a regression test (52 tests in the container). Mac re-run passed: typecheck, 52 tests and build, no key warnings. Owner confirmed the browser check passed.
+
+## Manual check for Phase 3
+Upload `samples/quality-catalogue.csv` and match every column except Storage capacity (Name, Brand, Model, SKU, Category, Description, Price, Currency, Condition, Warranty, Availability, Link).
+Expect: 5 products, 6 missing values, 6 quality issues, 3 products in duplicate candidates (rows 2 and 3 exact; rows 2, 3, 4 same brand and model), 5 suggestions. Approve one, check the original is shown, then undo it.

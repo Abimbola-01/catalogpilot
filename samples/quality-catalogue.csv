@@ -1,0 +1,6 @@
+Name,Brand,Model,SKU,Category,Description,Price,Currency,Condition,Warranty,Availability,Link
+Sample Phone X 128GB,ExampleCo,X1,EC-X1-128,Phones,"Made-up listing used to test the quality checks.","₦150,000",NGN,New,None,In stock,https://example.com/x1
+Sample Phone X 128GB,ExampleCo,X1,EC-X1-128,Phones,"Made-up listing used to test the quality checks.","₦150,000",NGN,New,None,In stock,https://example.com/x1
+  Sample Phone X 256GB ,exampleco,X1,ec x1 256,phones,Short,150k,naira,UK Used,,In stock,example.com/x1
+Sample Phone X+,ExampleCo,X1+,EC-X1P,Phone,"Another made-up listing for the plus variant.",0,₦,New,6 months,TBD,
+SAMPLE CHARGER 20W,ExampleCo,C20,,Accessories,"Made-up charger listing with enough text here.",$10,NGN,New,N/A,In stock,

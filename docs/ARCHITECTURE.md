@@ -38,3 +38,21 @@ Nothing trims, converts, renames or removes values. Blank rows are left out of t
 - Price check accepts plain amounts with optional ₦, NGN, N, $ or USD. Formats such as "150k" are flagged.
 - Parsing blocks the page briefly; no percentage progress bar.
 - Mappings are not saved.
+
+## Catalogue quality (Phase 3)
+Runs in the browser. Flow: uploaded `Catalogue` -> `applyChanges(approvals)` -> current copy -> `analyse`, `findDuplicates`, `suggestChanges`.
+
+- `quality/analyse.ts`: missing values and quality rules. `SHORT_DESCRIPTION` is 30 characters.
+- `quality/duplicates.ts`: exact = every current cell identical. Possible = same SKU, same name, or same brand and model. `+` is significant.
+- `quality/cleanup.ts`: spacing, majority capitals for brand and category, currency codes. Approvals are keyed `row:column` and keep the original value.
+- `quality/text.ts`: tidying, currency and price reading.
+- `components/QualityReport.tsx`, `Cleanup.tsx`: report and approval screen.
+- `csv/mapping.ts` now checks only the column matching.
+
+### Limitations
+- Approvals and required-field choices are lost on reload, new upload or separator change.
+- Required fields are not saved. No export yet.
+- Duplicates are found only by the rules above: no fuzzy or spelling-mistake matching.
+- Category similarity ignores capitals, punctuation, "&"/"and" and a final "s". It does not know synonyms.
+- Broken-character detection covers common patterns only.
+- The report shows up to 50 duplicate groups and 20 examples per issue.

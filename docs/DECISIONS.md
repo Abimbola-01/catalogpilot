@@ -11,6 +11,10 @@
 | 7 | Parse CSV in the browser | Seller data stays on their computer; no upload handling or storage to secure | Proposed |
 | 8 | No automatic column matching | Similar names do not guarantee the same meaning | Proposed |
 | 9 | Only product name is required | Real seller files are often incomplete; other gaps are warnings | Proposed |
+| 10 | No single quality score; show counts | A score would suggest accuracy the checks cannot measure | Proposed |
+| 11 | Approved changes are stored separately from the file | Original preserved; every change can be undone | Proposed |
+| 12 | Unusual prices are not judged; only unreadable, zero or negative | No clear rule for "too high" or "too low" | Proposed |
+| 13 | Capitals follow the column's majority; ties and different wordings are only flagged | Avoid guessing a seller's naming | Proposed |
 
 ## Risks
 - Phase 4 export must guard against spreadsheet formula injection (cells starting =, +, -, @).

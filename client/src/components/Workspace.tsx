@@ -1,8 +1,9 @@
 import { useState } from "react";
-import type { Mapping } from "../csv/mapping";
+import { validateMapping, type Mapping } from "../csv/mapping";
 import { CsvError, DELIMITERS, readCatalogue, type Catalogue } from "../csv/parse";
 import { ColumnMapping } from "./ColumnMapping";
 import { Preview } from "./Preview";
+import { QualityReport } from "./QualityReport";
 import { Upload } from "./Upload";
 
 interface Loaded { file: File; catalogue: Catalogue; id: number }
@@ -53,10 +54,13 @@ export function Workspace() {
             </label>
           </div>
           <p className="text-sm text-slate-600">
-            Uploading another file or changing the separator clears your column choices. Reloading the page clears everything.
+            Uploading another file or changing the separator clears your column choices and approved changes. Reloading the page clears everything.
           </p>
           <Preview key={loaded.id} catalogue={loaded.catalogue} />
           <ColumnMapping catalogue={loaded.catalogue} mapping={mapping} onChange={setMapping} />
+          {!validateMapping(loaded.catalogue, mapping).some((i) => i.level === "error") && (
+            <QualityReport key={`report-${loaded.id}`} catalogue={loaded.catalogue} mapping={mapping} />
+          )}
         </>
       )}
     </div>

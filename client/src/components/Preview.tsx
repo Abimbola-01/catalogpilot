@@ -12,7 +12,7 @@ export function Preview({ catalogue }: { catalogue: Catalogue }) {
 
   return (
     <section aria-labelledby="preview-title">
-      <h2 id="preview-title" className="text-xl font-semibold">Preview</h2>
+      <h2 id="preview-title" className="text-xl font-semibold">Preview of your uploaded file</h2>
       <p className="mt-1 text-slate-600">{rows.length} rows, {columnCount} columns, {empty} empty cells</p>
 
       {warnings.length > 0 && (
@@ -34,7 +34,7 @@ export function Preview({ catalogue }: { catalogue: Catalogue }) {
               <th scope="col" className="px-3 py-2">Row</th>
               {columns.map((i) => (
                 <th scope="col" key={i} className="min-w-32 px-3 py-2">
-                  {i < headers.length ? columnLabel(headers, i) : `Extra column ${i + 1}`}
+                  {columnLabel(headers, i)}
                 </th>
               ))}
             </tr>

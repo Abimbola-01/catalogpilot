@@ -15,7 +15,7 @@ test("uploads, previews, maps and validates", async () => {
   expect(screen.getByText("Mapping is not complete")).toBeTruthy();
   fireEvent.change(screen.getByLabelText("Product name (required)"), { target: { value: "0" } });
   expect(screen.getByText("Kept as they are: Colour")).toBeTruthy();
-  expect(screen.getByText(/Product name is empty in 1 row/)).toBeTruthy();
+  expect(screen.getByText("Product name is missing (required): 1")).toBeTruthy();
 });
 
 test("pages through rows", async () => {
@@ -30,7 +30,7 @@ test("pages through rows", async () => {
 test("rejects a wrong file type and keeps the current catalogue", async () => {
   render(<Workspace />);
   drop(csv("name\nPhone"));
-  await screen.findByText("Preview");
+  await screen.findByText("Preview of your uploaded file");
   drop(csv("x", "photo.png"));
   expect((await screen.findByRole("alert")).textContent).toContain(".csv");
   expect(screen.getByText("stock.csv")).toBeTruthy();

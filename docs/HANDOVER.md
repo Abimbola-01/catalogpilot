@@ -4,37 +4,44 @@
 CatalogPilot turns messy product spreadsheets into accurate, consistent, SEO-friendly catalogues. Initial market: Nigerian gadget retailers and online sellers. Service first; first milestone $1,000 gross revenue.
 
 ## State
-- Completed and approved: Phase 0, Phase 1. Phase 2: verified on the owner's Mac. Check git log for commit and merge status.
+- Completed and approved: Phases 0, 1, 2, 3 (Phase 2 is d05c59d on main).
+- Phase 3: approved for commit and push. Merge into main is a separate step; check `git log`.
 - Repository: https://github.com/Abimbola-01/catalogpilot (public). Local: ~/Projects/catalogpilot
-- Branch phase-2-csv, from main 7351597. Check `git log` for commit and merge status.
+- Branch: phase-3-quality, from main d05c59d. Check `git log` for commit and merge status.
 
 ## Directory structure
-    client/src/  App.tsx, csv/ (parse.ts, mapping.ts, tests), components/ (Workspace, Upload, Preview, ColumnMapping, test)
+    client/src/  App.tsx, csv/ (parse, mapping), quality/ (analyse, duplicates, cleanup, text), components/ (Workspace, Upload, Preview, ColumnMapping, QualityReport, Cleanup)
     server/src/  unchanged since Phase 1
     shared/      index.d.ts
-    samples/     messy-catalogue.csv (made-up data)
+    samples/     messy-catalogue.csv, quality-catalogue.csv (made-up data)
     docs/
 
 ## Versions and dependencies
-Owner's Mac: Node 24.18.0, npm 11.16.0, macOS 12.7.6. TypeScript 6. Added to client: papaparse 5.7, zod 4.6, @types/papaparse (dev). Exact versions in package-lock.json.
+Owner's Mac: Node 24.18.0, npm 11.16.0, macOS 12.7.6. TypeScript 6, React 19, Vite 8, Vitest 5, Tailwind 4, Papa Parse 5.7, Zod 4.6. No dependencies added in Phase 3. Exact versions in package-lock.json.
 
 ## Implemented
-Phase 1 layout and `/api/health`. Phase 2: CSV/TSV upload (picker and drop), limits and errors, parsing, separator override, paged preview, warnings, manual column mapping, validation. No database, auth, AI or export.
+Upload, preview, column mapping (Phase 2). Phase 3: required/optional fields, missing information, quality rules, duplicate candidates, approvable cleanup with undo, quality report. No database, auth, AI or export.
 
-## Architecture, limits and known limitations
-See "CSV import (Phase 2)" in ARCHITECTURE.md. Decisions 7 to 9 in DECISIONS.md are proposed.
+## Decisions and limitations
+DECISIONS.md 7 to 13 (proposed). "Catalogue quality (Phase 3)" in ARCHITECTURE.md.
 
 ## Files changed
-Added: client/src/csv/, client/src/components/, samples/. Updated: client/src/App.tsx, App.test.tsx, client/package.json, package-lock.json, README.md, docs/ (ARCHITECTURE, TESTING, PROGRESS, DECISIONS, HANDOVER).
+Added: client/src/quality/, components/QualityReport(.test).tsx, components/Cleanup.tsx, samples/quality-catalogue.csv.
+Updated: csv/mapping(.test).ts, csv/parse.ts, components/ (ColumnMapping, Preview, Workspace, Workspace.test), README.md, docs/ (ARCHITECTURE, TESTING, PROGRESS, DECISIONS, HANDOVER).
 
 ## Setup and tests
-`nvm use`, `npm ci`, `npm run dev:server`, `npm run dev:client`. Checks: `npm run typecheck`, `npm test`, `npm run build`. Container results (38 tests passed) are in TESTING.md; the Mac check passed (2026-12-28). No secrets yet.
+`nvm use`, `npm ci`, `npm run dev:server`, `npm run dev:client`. Checks: `npm run typecheck`, `npm test`, `npm run build`. Container: 52 tests passed (Node 22). Mac (Node 24): 52 tests, build and browser check passed. No secrets yet.
 
 ## Outstanding bugs
-Minor: the mapping list says "Column 8 (no name)" where the preview says "Extra column 8". No data affected.
+None known.
 
-## Next: Phase 3 (only after Phase 2 approval)
-Missing-information and duplicate detection. Build on `Catalogue` and `Mapping`; lift them out of Workspace state if another screen needs them. Flag, never delete or merge automatically. No AI yet.
+## Next: Phase 4 (after Phase 3 is merged and the owner asks to start): review, approval and export
+- Lift `approvals` and `required` out of QualityReport so an export screen can use them.
+- Export `applyChanges(catalogue, approvals)`: all columns, original order. Decide how to treat blank rows, extra cells and the separator.
+- Guard against spreadsheet formula injection (cells starting =, +, -, @) and make any such change visible.
+- Allow manual edits to flagged values, kept separate from the original like approvals.
+- Export a validation report. Require explicit approval before export.
+- No AI yet (Phase 5).
 
 ## Do not change
-Qorvi projects, ~/Projects/catalogpilot-old, Git history. Original cell values. No commit, push or X post without approval.
+Qorvi projects, ~/Projects/catalogpilot-old, Git history. Uploaded cell values. No commit, push or X post without approval.
