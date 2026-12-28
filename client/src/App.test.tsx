@@ -8,7 +8,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 test("shows workspace and connected status", async () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: "ok" }) }));
   render(<App />);
-  expect(screen.getByText("No catalogue yet")).toBeTruthy();
+  expect(screen.getByText("No catalogue yet.")).toBeTruthy();
   expect(await screen.findByText("Server connected")).toBeTruthy();
 });
 

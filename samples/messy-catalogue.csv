@@ -1,0 +1,8 @@
+Item,Brand,Price,Price,Description,,Link
+Sample Phone A,ExampleCo,"₦150,000",145000,"6.5"" screen, dual SIM",x,https://example.com/a
+Sample Phone B,,call for price,,"Black, boxed",,example.com/b
+,ExampleCo,"₦20,000",,"Charger with
+two-line description",,
+Sample Speaker Ọ̀,ExampleCo,35000
+
+Sample TV,ExampleCo,"₦300,000",,"55"" panel",,https://example.com/tv,extra cell

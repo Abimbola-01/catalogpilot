@@ -6,7 +6,7 @@ CatalogPilot is an AI-powered e-commerce catalogue improvement tool. It aims to 
 
 ## Status
 
-Phase 1 (project foundation): complete.
+Phase 2 (CSV upload, column mapping, validation): verified on the owner's Mac. Try it with `samples/messy-catalogue.csv`.
 
 ## Run locally
 

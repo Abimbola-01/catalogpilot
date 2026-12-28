@@ -8,8 +8,12 @@
 | 4 | Hosted Supabase, no local Docker | Keeps the laptop setup light | Decided |
 | 5 | TypeScript 6, not 7 | 7 ships a native compiler not checked on macOS 12 | Decided |
 | 6 | No router or CORS package | Not needed yet | Decided |
+| 7 | Parse CSV in the browser | Seller data stays on their computer; no upload handling or storage to secure | Proposed |
+| 8 | No automatic column matching | Similar names do not guarantee the same meaning | Proposed |
+| 9 | Only product name is required | Real seller files are often incomplete; other gaps are warnings | Proposed |
 
 ## Risks
+- Phase 4 export must guard against spreadsheet formula injection (cells starting =, +, -, @).
 - macOS 12 no longer gets Apple security updates.
 - VS Code is deprecating macOS 12; updates are expected to stop.
 - If Node 24 misbehaves, fall back to Node 22, which reaches end of life on 30 April 2027.

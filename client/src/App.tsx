@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { HealthResponse } from "@catalogpilot/shared";
+import { Workspace } from "./components/Workspace";
 
 const pages = [
   { hash: "#workspace", label: "Workspace", title: "Catalogue workspace" },
@@ -42,16 +43,15 @@ export function App() {
         </nav>
         <ServerStatus />
       </header>
-      <main className="mx-auto max-w-4xl px-6 py-10">
+      <main className="mx-auto max-w-5xl px-6 py-10">
         <h1 className="mb-6 text-3xl font-bold">{page.title}</h1>
-        {page.hash === "#about" ? (
+        {page.hash === "#about" && (
           <p className="max-w-prose">CatalogPilot helps online sellers turn messy product spreadsheets into accurate, consistent catalogues. You approve every change before export.</p>
-        ) : (
-          <section className="border-2 border-dashed border-slate-300 p-10 text-center">
-            <h2 className="text-lg font-semibold">No catalogue yet</h2>
-            <p className="mt-2 text-slate-600">CSV upload is not available yet. It is the next feature to be built.</p>
-          </section>
         )}
+        {/* Hidden, not removed, so an uploaded catalogue survives a visit to About. */}
+        <div hidden={page.hash === "#about"}>
+          <Workspace />
+        </div>
       </main>
     </div>
   );
