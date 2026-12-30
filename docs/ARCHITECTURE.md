@@ -10,7 +10,7 @@ npm workspaces. In development Vite forwards `/api` to the server, so no CORS se
 - `config.ts`: validates environment variables. `errors.ts`: request validation and central error handling.
 - Navigation uses the URL hash; no router library yet.
 
-Supabase and AI are not set up.
+Supabase is not set up.
 
 ## CSV import (Phase 2)
 Runs entirely in the browser. The file is not sent to the server and nothing is stored: reloading clears it.
@@ -56,3 +56,15 @@ Runs in the browser. Flow: uploaded `Catalogue` -> `applyChanges(approvals)` -> 
 - Category similarity ignores capitals, punctuation, "&"/"and" and a final "s". It does not know synonyms.
 - Broken-character detection covers common patterns only.
 - The report shows up to 50 duplicate groups and 20 examples per issue.
+
+## AI suggestions (Phase 4)
+    approved catalogue copy -> productFacts (browser) -> POST /api/ai/generate -> Zod -> limiter
+      -> provider adapter -> reply parsed with Zod -> factual guard -> side-by-side view
+
+- `server/src/ai/`: `provider.ts` (interface), `adapters.ts` (anthropic, openai-compatible, mock), `index.ts` (selection), `generate.ts` (prompt, schemas), `guard.ts`, `limits.ts`.
+- `GET /api/ai/status` reports the provider and model, never the key.
+- New provider: implement `AiProvider`, add it to `index.ts` and `config.ts`.
+- Suggestions live in browser memory and are lost on reload.
+
+Limits: one product per request, 10 per click, 20 per minute and 100 per day (server memory, reset on restart), 2000 output tokens, 30 s timeout.
+The guard is a word and number check, not proof of accuracy. It can also flag harmless wording. English only.

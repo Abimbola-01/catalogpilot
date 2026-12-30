@@ -4,6 +4,7 @@ import type { Catalogue } from "../csv/parse";
 import { analyse, type Finding } from "../quality/analyse";
 import { applyChanges, suggestChanges, type Approvals } from "../quality/cleanup";
 import { findDuplicates } from "../quality/duplicates";
+import { AiContent } from "./AiContent";
 import { Cleanup } from "./Cleanup";
 
 const rowList = (rows: number[]) => `${rows.slice(0, 15).join(", ")}${rows.length > 15 ? ` and ${rows.length - 15} more` : ""}`;
@@ -135,6 +136,9 @@ export function QualityReport({ catalogue, mapping }: { catalogue: Catalogue; ma
       </div>
 
       <Cleanup suggestions={suggestions} approvals={approvals} onChange={setApprovals} />
+
+      {/* Uses the approved values, so cleanup happens before writing. */}
+      <AiContent catalogue={current} mapping={mapping} />
     </section>
   );
 }
