@@ -68,3 +68,6 @@ Runs in the browser. Flow: uploaded `Catalogue` -> `applyChanges(approvals)` -> 
 
 Limits: one product per request, 10 per click, 20 per minute and 100 per day (server memory, reset on restart), 2000 output tokens, 30 s timeout.
 The guard is a word and number check, not proof of accuracy. It can also flag harmless wording. English only.
+
+## Review and export (Phase 5)
+`client/src/review/export.ts` holds the rules; `components/Review.tsx` the screen. An approval stores a signature of row data, text and issues, so any change cancels it. The client reuses `server/src/ai/guard.ts` to recheck edited text.

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { GenerateResponse } from "@catalogpilot/shared";
 import { FIELDS, type FieldKey, type Mapping } from "../csv/mapping";
 import type { Catalogue } from "../csv/parse";
 import { analyse, type Finding } from "../quality/analyse";
@@ -6,6 +7,7 @@ import { applyChanges, suggestChanges, type Approvals } from "../quality/cleanup
 import { findDuplicates } from "../quality/duplicates";
 import { AiContent } from "./AiContent";
 import { Cleanup } from "./Cleanup";
+import { Review } from "./Review";
 
 const rowList = (rows: number[]) => `${rows.slice(0, 15).join(", ")}${rows.length > 15 ? ` and ${rows.length - 15} more` : ""}`;
 
@@ -34,6 +36,8 @@ function FindingList({ title, findings }: { title: string; findings: Finding[] }
 export function QualityReport({ catalogue, mapping }: { catalogue: Catalogue; mapping: Mapping }) {
   const [required, setRequired] = useState<ReadonlySet<FieldKey>>(new Set());
   const [approvals, setApprovals] = useState<Approvals>({});
+
+  const [generated, setGenerated] = useState<Record<number, GenerateResponse>>({});
 
   const current = useMemo(() => applyChanges(catalogue, approvals), [catalogue, approvals]);
   const { findings, fields, notes } = useMemo(() => analyse(current, mapping, required), [current, mapping, required]);
@@ -138,7 +142,10 @@ export function QualityReport({ catalogue, mapping }: { catalogue: Catalogue; ma
       <Cleanup suggestions={suggestions} approvals={approvals} onChange={setApprovals} />
 
       {/* Uses the approved values, so cleanup happens before writing. */}
-      <AiContent catalogue={current} mapping={mapping} />
+      <AiContent catalogue={current} mapping={mapping}
+        onData={(row, data) => setGenerated((all) => ({ ...all, [row]: data }))} />
+
+      <Review catalogue={current} original={catalogue} mapping={mapping} findings={findings} duplicates={duplicates} suggestions={generated} />
     </section>
   );
 }

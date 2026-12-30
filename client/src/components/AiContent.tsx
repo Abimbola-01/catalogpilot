@@ -22,7 +22,7 @@ interface Result {
   sent?: { kinds: ContentKind[]; facts: string };
 }
 
-export function AiContent({ catalogue, mapping }: { catalogue: Catalogue; mapping: Mapping }) {
+export function AiContent({ catalogue, mapping, onData }: { catalogue: Catalogue; mapping: Mapping; onData?: (row: number, data: GenerateResponse) => void }) {
   const [status, setStatus] = useState<AiStatus | null>(null);
   const [kinds, setKinds] = useState<ContentKind[]>(["title", "description", "seoTitle", "metaDescription"]);
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set());
@@ -57,6 +57,7 @@ export function AiContent({ catalogue, mapping }: { catalogue: Catalogue; mappin
       try {
         const data = await generate({ product: facts, kinds });
         if (redacted) data.warnings.unshift("A phone number or email address was removed before sending.");
+        onData?.(row.number, data);
         set(row.number, () => ({ data, sent: { kinds, facts: JSON.stringify(facts) } }));
       } catch (e) {
         // Earlier suggestions stay when a new attempt fails.

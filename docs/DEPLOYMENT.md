@@ -8,3 +8,5 @@ Secrets go in environment variables, never in Git.
 Copy `.env.example` to `.env` and set `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`. Set a spending limit in the provider's account. Restart the server after changes.
 
 The API has no login. Do not put it on the public internet until accounts and per-user limits exist.
+
+Phase 5 adds no settings. Export runs in the browser.

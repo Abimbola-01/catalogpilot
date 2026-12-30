@@ -32,3 +32,9 @@
 | 18 | One product per request, 10 per click, no automatic retry | Cost control | Decided |
 
 Risk: word checks miss inventions outside their lists, wrong word order or swapped meanings. Human review stays mandatory.
+
+## Phase 5 (proposed)
+- Export approved products only; new text goes in `catalogpilot_*` columns, originals are not overwritten.
+- Approved cleanups do apply to original columns.
+- Same separator, UTF-8 with BOM, CRLF, all cells quoted. Blank rows are left out; extra cells get “Extra column N”.
+- Formula-like cells get a leading apostrophe, listed in the report.
