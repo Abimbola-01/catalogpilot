@@ -41,3 +41,6 @@ React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Supabase, Papa Parse, Z
 - [Deployment](docs/DEPLOYMENT.md)
 - [Decisions](docs/DECISIONS.md)
 - [Handover](docs/HANDOVER.md)
+
+## Review and export
+Review each product, approve it, then download the approved CSV and a validation report.

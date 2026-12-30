@@ -62,3 +62,6 @@ Set `AI_PROVIDER=mock`, restart the server, upload `samples/quality-catalogue.cs
 - `npm ci` (0 vulnerabilities), typecheck and build: passed. Tests: 80 passed (51 client, 29 server).
 - Browser check with the mock provider: passed (owner confirmed).
 - Not checked: Safari, any real AI service.
+
+## Phase 5 manual check
+Upload `samples/quality-catalogue.csv`, map the name column, edit a title, approve, change it (approval cancels), approve again, download both files and compare.

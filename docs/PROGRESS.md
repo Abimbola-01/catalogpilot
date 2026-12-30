@@ -33,3 +33,6 @@ Missing information, quality rules, duplicate candidates, approvable cleanup wit
 
 ## Phase 4: complete and approved (2026-12-30)
 AI provider adapter, structured suggestions, factual guard, limits, side-by-side view. Results in TESTING.md. Verified on the owner's Mac. Not yet run against a real AI service.
+
+## Phase 5: review, approval, export (checks passed)
+Review workspace, editing, approval, approved-only CSV, validation report. Container: 82 tests, typecheck and build passed. Mac (Node 24): 82 tests, build and browser check passed.
