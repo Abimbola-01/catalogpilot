@@ -4,44 +4,44 @@
 CatalogPilot turns messy product spreadsheets into accurate, consistent, SEO-friendly catalogues. Initial market: Nigerian gadget retailers and online sellers. Service first; first milestone $1,000 gross revenue.
 
 ## State
-- Completed and approved: Phases 0, 1, 2, 3 (Phase 2 is d05c59d on main).
-- Phase 3: approved for commit and push. Merge into main is a separate step; check `git log`.
+- Completed and approved: Phases 0 to 4.
+- Phase 4: built on branch phase-4-ai, approved by the owner. Check `git log` for commit and merge status.
 - Repository: https://github.com/Abimbola-01/catalogpilot (public). Local: ~/Projects/catalogpilot
-- Branch: phase-3-quality, from main d05c59d. Check `git log` for commit and merge status.
 
 ## Directory structure
-    client/src/  App.tsx, csv/ (parse, mapping), quality/ (analyse, duplicates, cleanup, text), components/ (Workspace, Upload, Preview, ColumnMapping, QualityReport, Cleanup)
-    server/src/  unchanged since Phase 1
+    client/src/  App.tsx, ai/ (facts, api), csv/, quality/, components/
+    server/src/  app, config, errors, index, ai/
     shared/      index.d.ts
-    samples/     messy-catalogue.csv, quality-catalogue.csv (made-up data)
-    docs/
+    samples/  docs/
 
 ## Versions and dependencies
-Owner's Mac: Node 24.18.0, npm 11.16.0, macOS 12.7.6. TypeScript 6, React 19, Vite 8, Vitest 5, Tailwind 4, Papa Parse 5.7, Zod 4.6. No dependencies added in Phase 3. Exact versions in package-lock.json.
+Owner's Mac: Node 24.18.0, npm 11.16.0, macOS 12.7.6. TypeScript 6, React 19, Vite 8, Vitest 5, Tailwind 4, Papa Parse 5.7, Zod 4.6, Express 5. No dependencies added in Phase 4.
 
 ## Implemented
-Upload, preview, column mapping (Phase 2). Phase 3: required/optional fields, missing information, quality rules, duplicate candidates, approvable cleanup with undo, quality report. No database, auth, AI or export.
+Upload, preview, mapping, quality report, approvable cleanup, AI suggestions. No database, auth, approval of AI text, or export.
 
 ## Decisions and limitations
-DECISIONS.md 7 to 13 (proposed). "Catalogue quality (Phase 3)" in ARCHITECTURE.md.
+DECISIONS.md 7 to 18. "AI suggestions (Phase 4)" in ARCHITECTURE.md.
 
 ## Files changed
-Added: client/src/quality/, components/QualityReport(.test).tsx, components/Cleanup.tsx, samples/quality-catalogue.csv.
-Updated: csv/mapping(.test).ts, csv/parse.ts, components/ (ColumnMapping, Preview, Workspace, Workspace.test), README.md, docs/ (ARCHITECTURE, TESTING, PROGRESS, DECISIONS, HANDOVER).
+Added: server/src/ai/, client/src/ai/, client/src/components/AiContent(.test).tsx.
+Updated: server/src/ (app, config, errors, index, app.test), server/package.json, shared/index.d.ts, QualityReport.tsx, .env.example, README.md, docs/.
 
 ## Setup and tests
-`nvm use`, `npm ci`, `npm run dev:server`, `npm run dev:client`. Checks: `npm run typecheck`, `npm test`, `npm run build`. Container: 52 tests passed (Node 22). Mac (Node 24): 52 tests, build and browser check passed. No secrets yet.
+`nvm use`, `npm ci`, `cp .env.example .env`, `npm run dev:server`, `npm run dev:client`. Checks: `npm run typecheck`, `npm test`, `npm run build`. Container: 80 tests passed. Mac: 80 tests, build and browser check passed. AI settings: DEPLOYMENT.md.
 
 ## Outstanding bugs
 None known.
 
-## Next: Phase 4 (after Phase 3 is merged and the owner asks to start): review, approval and export
-- Lift `approvals` and `required` out of QualityReport so an export screen can use them.
-- Export `applyChanges(catalogue, approvals)`: all columns, original order. Decide how to treat blank rows, extra cells and the separator.
-- Guard against spreadsheet formula injection (cells starting =, +, -, @) and make any such change visible.
-- Allow manual edits to flagged values, kept separate from the original like approvals.
-- Export a validation report. Require explicit approval before export.
-- No AI yet (Phase 5).
+## Known limitations
+Guard misses claims outside its word lists. Suggestions, approvals and counters are in memory. Real providers untested.
+
+## Next: Phase 5, review, approval and export (only when the owner asks)
+- Lift `approvals`, `required` and AI `results` out of their components so an export screen can use them.
+- Edit and approve each suggestion; a suggestion with problems cannot be approved without editing and rechecking. Out-of-date suggestions cannot be approved.
+- Export with all columns in original order; decide blank rows, extra cells, separator.
+- Guard against spreadsheet formula injection (cells starting =, +, -, @), especially in AI text, and show any change.
+- Export a validation report.
 
 ## Do not change
-Qorvi projects, ~/Projects/catalogpilot-old, Git history. Uploaded cell values. No commit, push or X post without approval.
+Qorvi projects, ~/Projects/catalogpilot-old, Git history, uploaded cell values. No commit, push or X post without approval.

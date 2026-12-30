@@ -30,3 +30,6 @@ CSV/TSV upload, parsing, preview, column mapping and validation on branch phase-
 
 ## Phase 3: verified and approved (2026-12-28)
 Missing information, quality rules, duplicate candidates, approvable cleanup with undo, quality report. Fixed the extra-column label mismatch from Phase 2. Results in TESTING.md.
+
+## Phase 4: complete and approved (2026-12-30)
+AI provider adapter, structured suggestions, factual guard, limits, side-by-side view. Results in TESTING.md. Verified on the owner's Mac. Not yet run against a real AI service.

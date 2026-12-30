@@ -2,8 +2,10 @@ import express from "express";
 import request from "supertest";
 import { expect, test } from "vitest";
 import { z } from "zod";
-import { app } from "./app.js";
+import { createApp } from "./app.js";
 import { errorHandler, validateBody } from "./errors.js";
+
+const app = createApp();
 
 test("health check responds", async () => {
   const res = await request(app).get("/api/health");

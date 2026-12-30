@@ -22,3 +22,13 @@
 - VS Code is deprecating macOS 12; updates are expected to stop.
 - If Node 24 misbehaves, fall back to Node 22, which reaches end of life on 30 April 2027.
 - The repository is public: no customer data, keys or private business files.
+
+| # | Decision (Phase 4) | Reason | Status |
+|---|---|---|---|
+| 14 | AI before review and export | Owner instruction | Decided |
+| 15 | Own provider interface, plain fetch, no AI SDK | Replaceable, no new dependencies | Decided |
+| 16 | Unsupported claims are shown and marked, not silently edited | The person can see what the AI got wrong | Decided |
+| 17 | SKU, URL, unmapped columns never sent; price only for captions | Send as little as possible | Decided |
+| 18 | One product per request, 10 per click, no automatic retry | Cost control | Decided |
+
+Risk: word checks miss inventions outside their lists, wrong word order or swapped meanings. Human review stays mandatory.

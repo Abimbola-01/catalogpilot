@@ -16,3 +16,6 @@ Never invent specifications, prices, model numbers, warranties, storage, availab
 
 ## Business
 Service first: sell catalogue cleanup, use the tool to deliver it, then automate what repeats. First milestone: $1,000 gross revenue.
+
+## AI suggestions (Phase 4)
+Title, description, SEO title, meta description, optional WhatsApp and social captions. One or up to 10 selected products. Shown beside the original; never applied automatically.

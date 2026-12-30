@@ -6,7 +6,7 @@ CatalogPilot is an AI-powered e-commerce catalogue improvement tool. It aims to 
 
 ## Status
 
-Phases 0 to 3 are complete, including the quality report, duplicate candidates and approvable cleanup. Try it with `samples/quality-catalogue.csv`. There is no export yet.
+Phases 0 to 4 are complete, including AI suggestions. Try it with `samples/quality-catalogue.csv`. There is no approval of AI text or export yet.
 
 ## Run locally
 
@@ -17,6 +17,8 @@ Needs Node 24 (`nvm use`). From the project folder:
     npm run dev:client   # Terminal window 2, then open http://localhost:5173
 
 Checks: `npm run typecheck`, `npm test`, `npm run build`.
+
+To try AI suggestions for free: `cp .env.example .env`, set `AI_PROVIDER=mock`, restart the server. For real AI see [Deployment](docs/DEPLOYMENT.md).
 
 ## Stack
 

@@ -49,3 +49,16 @@ Upload `samples/messy-catalogue.csv`. Expect 5 rows, 8 columns and 5 parsing war
 ## Manual check for Phase 3
 Upload `samples/quality-catalogue.csv` and match every column except Storage capacity (Name, Brand, Model, SKU, Category, Description, Price, Currency, Condition, Warranty, Availability, Link).
 Expect: 5 products, 6 missing values, 6 quality issues, 3 products in duplicate candidates (rows 2 and 3 exact; rows 2, 3, 4 same brand and model), 5 suggestions. Approve one, check the original is shown, then undo it.
+
+## Phase 4 results (2026-12-30, Linux container, Node 22, not the owner's Mac)
+- Typecheck and build passed. Tests: 80 passed (51 client, 29 server). Providers are mocked.
+- Headless Chromium at 390 px, mock provider: generated 2 selected products, no sideways scroll, no console errors.
+- Not checked: macOS 12, Node 24, Safari, any real AI service.
+
+## Manual check for Phase 4
+Set `AI_PROVIDER=mock`, restart the server, upload `samples/quality-catalogue.csv`, map Name, Description and Price. Select rows 2 and 3, generate, compare, regenerate one. The preview table must not change. Stop the server and generate again: an error appears and earlier suggestions stay.
+
+## Phase 4 results on the owner's Mac (2026-12-30)
+- `npm ci` (0 vulnerabilities), typecheck and build: passed. Tests: 80 passed (51 client, 29 server).
+- Browser check with the mock provider: passed (owner confirmed).
+- Not checked: Safari, any real AI service.

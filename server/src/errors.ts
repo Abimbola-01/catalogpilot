@@ -1,6 +1,7 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import type { ApiError } from "@catalogpilot/shared";
 import { z } from "zod";
+import { AiError } from "./ai/provider.js";
 
 /** Checks req.body against a schema before a route runs. */
 export const validateBody = (schema: z.ZodType): RequestHandler => (req, _res, next) => {
@@ -16,6 +17,10 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof z.ZodError) {
     const details = err.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
     res.status(400).json({ error: { message: "Invalid request", details } } satisfies ApiError);
+    return;
+  }
+  if (err instanceof AiError) {
+    res.status(err.status).json({ error: { message: err.message } } satisfies ApiError);
     return;
   }
   const status = typeof err?.status === "number" && err.status < 500 ? err.status : 500;
