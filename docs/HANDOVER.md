@@ -1,29 +1,29 @@
 # Handover
 
-## Project and purpose
-CatalogPilot turns messy product spreadsheets into accurate, consistent, SEO-friendly catalogues. Initial market: Nigerian gadget retailers and online sellers. Service first; first milestone $1,000 gross revenue.
+## Project
+CatalogPilot turns messy product spreadsheets into accurate, consistent, SEO-friendly catalogues for Nigerian gadget sellers. Service first; first milestone $1,000 gross revenue.
+Repository: https://github.com/Abimbola-01/catalogpilot. Local: ~/Projects/catalogpilot
 
 ## State
-- Phases 0 to 4 approved. Phase 4 is d6874e9 on phase-4-ai; main is at 5c8241c (Phase 3).
-- Phase 5: on branch phase-5-review (from phase-4-ai), check `git log` for commit and merge status.
-- Repository: https://github.com/Abimbola-01/catalogpilot. Local: ~/Projects/catalogpilot
+- Phases 0-5 merged into main (e2efa81).
+- Phase 6 (paid service workflow): patch for branch phase-6-service, Mac checks passed. Check `git log`.
 
-## Structure, versions, setup
-client/src/ (ai, csv, quality, review, components), server/src/, shared/, samples/, docs/. Owner's Mac: Node 24.18.0, npm 11.16.0, macOS 12.7.6. No new dependencies.
-`nvm use`, `npm ci`, `cp .env.example .env` (only if no .env), `npm run dev:server`, `npm run dev:client`.
+## Structure, stack, setup
+client/src (ai, csv, quality, review, jobs, components), server/src, shared, samples, docs. React, TypeScript, Vite, Tailwind, Express, Zod, Papa Parse; no new dependencies. Owner's Mac: macOS 12.7.6, Node 24.18.0, npm 11.16.0.
+`nvm use`, `npm ci`, `cp .env.example .env` (only if missing), `npm run dev:server`, `npm run dev:client`.
 
-## Implemented
-Upload, mapping, quality report, cleanup, AI suggestions, review, approval, CSV export, validation report.
-Files added: client/src/review/, components/Review.tsx. Updated: AiContent, QualityReport, README, docs. Decisions: DECISIONS.md.
+## Phase 6 changes
+New: client/src/jobs/ (job.ts, job.test.ts), components/JobPanel.tsx, docs/SERVICE.md, samples/demo-*. Changed: components/Workspace.tsx, README.md, docs/PROGRESS.md, this file.
+Decisions: the job sheet holds no product data and is kept in browser storage; one job at a time, archived by downloading its record; no accounts.
 
 ## Tests
-`npm run typecheck`, `npm test`, `npm run build`: passed in container (Node 22), 82 tests. Mac (Node 24): 82 tests, build and browser check passed.
+`npm run typecheck`, `npm test`, `npm run build`: passed in a container (Node 22), 84 tests. Passed on the Mac (Node 24), including the seven-step browser check.
 
-## Limitations
-Work is lost on reload, and if the name column is unmatched. No search or filter in review (5 per page). Report counts filled content fields, not AI-written ones separately. Real AI providers untested. No known bugs.
+## Limitations and bugs
+Review edits are lost on reload. No search in review. Real AI providers untested. Checklist is ticked by hand and is not linked to the uploaded file, so start a New job before each upload. No known bugs.
 
-## Next: Phase 6 (scope to be set by the owner)
-Suggested: trial with one real seller's catalogue, then fix what slows you down.
+## Next: Phase 7
+Contact 30 sellers using docs/SERVICE.md, run paid pilots, record real metrics, then fix only what slowed delivery. No customers or revenue yet.
 
 ## Do not change
 Qorvi projects, ~/Projects/catalogpilot-old, Git history, uploaded cell values. No commit, push or X post without approval.

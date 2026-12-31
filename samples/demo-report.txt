@@ -1,0 +1,22 @@
+SAMPLE DATA - NOT A REAL CUSTOMER RESULT
+
+CatalogPilot validation report
+Total products processed: 3
+Approved: 1
+Rejected: 0
+Not decided: 2
+Products with warnings or critical issues: 3
+Content fields filled: 3 (3 approved)
+
+Missing information:
+- Warranty is missing: 2
+
+Duplicate candidates:
+- rows 3, 4: Every cell is identical
+
+Outstanding issues (including ones accepted on approval):
+- Row 2 [approved]: Unexpected spaces or hidden characters | Very short description
+- Row 3 [pending]: Duplicate candidate: rows 3, 4 | Warranty is missing
+- Row 4 [pending]: Duplicate candidate: rows 3, 4 | Warranty is missing
+
+Cells given a leading apostrophe to block spreadsheet formulas:
