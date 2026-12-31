@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { validateMapping, type Mapping } from "../csv/mapping";
 import { CsvError, DELIMITERS, readCatalogue, type Catalogue } from "../csv/parse";
+import { JobPanel } from "./JobPanel";
 import { ColumnMapping } from "./ColumnMapping";
 import { Preview } from "./Preview";
 import { QualityReport } from "./QualityReport";
@@ -33,6 +34,7 @@ export function Workspace() {
 
   return (
     <div className="space-y-8">
+      <JobPanel file={loaded?.file.name} rows={loaded?.catalogue.rows.length} />
       {!loaded && (
         <p className="text-slate-600"><strong className="text-slate-900">No catalogue yet.</strong> Add your product spreadsheet to begin.</p>
       )}

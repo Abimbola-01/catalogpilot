@@ -44,3 +44,6 @@ React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Supabase, Papa Parse, Z
 
 ## Review and export
 Review each product, approve it, then download the approved CSV and a validation report.
+
+## Paid service
+See [docs/SERVICE.md](docs/SERVICE.md). Prices are untested hypotheses.

@@ -36,3 +36,6 @@ AI provider adapter, structured suggestions, factual guard, limits, side-by-side
 
 ## Phase 5: review, approval, export (checks passed)
 Review workspace, editing, approval, approved-only CSV, validation report. Container: 82 tests, typecheck and build passed. Mac (Node 24): 82 tests, build and browser check passed.
+
+## Phase 6: paid service workflow (awaiting approval)
+Job sheet, service playbook and sample demo added. 84 tests, typecheck and build passed in a container; Mac and browser checks passed. No sellers contacted through this plan yet; no revenue recorded.
